@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NOIR &amp; CREMA — Beauty, Barber &amp; Coffee Space</title>
+  <meta name="description" content="Мультиформатний простір: косметологія, барбершоп та спешелті-кав'ярня в одному місці. Онлайн-запис та кава у подарунок до візиту." />
+  <link rel="stylesheet" href="../assets/fonts.css" />
+  <link rel="stylesheet" href="../assets/noir-and-crema.css" />
+  <style>
+    html, body {
+      background-color: #0B0B0D;
+      color: #F6F3EE;
+      font-family: 'Manrope', sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle editorial grain */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .glass-gold {
+      background: linear-gradient(135deg, rgba(212, 180, 131, 0.11), rgba(140, 90, 50, 0.05));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 180, 131, 0.28);
+    }
+
+    /* Word-mask reveal */
+    .w {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+
+    .w > span {
+      display: inline-block;
+      will-change: transform;
+    }
+
+    /* CSS 3D Cube */
+    .cube-scene {
+      perspective: 1000px;
+      width: 210px;
+      height: 210px;
+    }
+
+    @media (min-width: 768px) {
+      .cube-scene {
+        width: 276px;
+        height: 276px;
+      }
+    }
+
+    .cube-wrapper {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spinCube 20s linear infinite;
+    }
+
+    @keyframes spinCube {
+      0% { transform: rotateX(-16deg) rotateY(0deg); }
+      100% { transform: rotateX(-16deg) rotateY(360deg); }
+    }
+
+    .cube-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(212, 180, 131, 0.16), rgba(11, 11, 13, 0.88));
+      border: 1px solid rgba(212, 180, 131, 0.42);
+      box-shadow: inset 0 0 32px rgba(212, 180, 131, 0.1), 0 24px 60px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      backface-visibility: visible;
+    }
+
+    .face-front  { transform: rotateY(0deg) translateZ(105px); }
+    .face-back   { transform: rotateY(180deg) translateZ(105px); }
+    .face-right  { transform: rotateY(90deg) translateZ(105px); }
+    .face-left   { transform: rotateY(-90deg) translateZ(105px); }
+    .face-top    { transform: rotateX(90deg) translateZ(105px); }
+    .face-bottom { transform: rotateX(-90deg) translateZ(105px); }
+
+    @media (min-width: 768px) {
+      .face-front  { transform: rotateY(0deg) translateZ(138px); }
+      .face-back   { transform: rotateY(180deg) translateZ(138px); }
+      .face-right  { transform: rotateY(90deg) translateZ(138px); }
+      .face-left   { transform: rotateY(-90deg) translateZ(138px); }
+      .face-top    { transform: rotateX(90deg) translateZ(138px); }
+      .face-bottom { transform: rotateX(-90deg) translateZ(138px); }
+    }
+
+    /* 3D Tilt Cards */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform;
+    }
+
+    .tilt-card:hover {
+      border-color: rgba(212, 180, 131, 0.55);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(212, 180, 131, 0.08);
+    }
+
+    .tilt-pop {
+      transform: translateZ(16px);
+    }
+
+    /* Prevent iOS auto-zoom on form focus */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+
+    .hero-deco { position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; overflow: hidden; pointer-events: none; z-index: 0; }
+    .hero-deco canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-deco .wm { position: absolute; right: -2vw; top: 2%; font: 900 min(46vw, 420px)/1 'Unbounded', sans-serif; color: transparent; -webkit-text-stroke: 1.5px rgba(212,180,131,.09); user-select: none; }
+    .cube-scene { position: relative; z-index: 2; }
+    .halo { position: absolute; inset: -14% -6%; display: grid; place-items: center; pointer-events: none; z-index: 0; }
+    .halo .ring { position: absolute; aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(212,180,131,.38); }
+    .halo .r1 { width: 62%; animation: spin 40s linear infinite; }
+    .halo .r2 { width: 80%; border-style: solid; border-color: rgba(212,180,131,.16); animation: spin 60s linear infinite reverse; }
+    .halo .r3 { width: 96%; border-color: rgba(212,180,131,.1); animation: spin 90s linear infinite; }
+    .halo .arm { position: absolute; aspect-ratio: 1; border-radius: 50%; animation: spin var(--tt) linear infinite; animation-direction: var(--dir, normal); animation-delay: var(--dd, 0s); }
+    .halo .ico { position: absolute; top: -17px; left: 50%; margin-left: -17px; width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: rgba(11,11,13,.78); border: 1px solid rgba(212,180,131,.45); box-shadow: 0 0 18px rgba(212,180,131,.25); animation: spin var(--tt) linear infinite; animation-direction: var(--dir2, reverse); animation-delay: var(--dd, 0s); }
+    .halo .ico svg { width: 100%; height: 100%; display: block; fill: none; stroke: #D4B483; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .halo .glow { position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(212,180,131,.28), transparent 68%); filter: blur(10px); animation: glowp 5s ease-in-out infinite; }
+    @keyframes glowp { 0%,100% { opacity: .6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.18); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .halo *, .halo { animation: none !important; } }
+
+    html { scroll-padding-top: 80px; }
+    main section { min-width: 0; }
+    h1, h2, h3 { overflow-wrap: anywhere; }
+    #mobile-menu { max-height: calc(100dvh - 80px); overflow-y: auto; }
+    body.dialog-open { overflow: hidden; }
+
+    .w { max-width: 100%; padding-block: .08em .16em; margin-block: -.08em -.16em; }
+    #top > section:first-child h1 { font-size: clamp(24px, 5vw, 60px); }
+    #mobile-menu { position: absolute; inset-inline: 0; top: 100%; }
+    @media (max-width: 639px) { html { scroll-padding-bottom: 74px; } }
+  </style>
+</head>
+<body class="bg-obsidian text-cream selection:bg-gold selection:text-obsidian">
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Ambient Glows -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-gold/10 blur-[130px]"></div>
+    <div class="absolute top-1/2 -right-32 h-96 w-96 rounded-full bg-coffee/20 blur-[140px]"></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-3">
+        <span class="grid h-9 w-9 place-items-center rounded-xl border border-gold/40 bg-gold/10 font-display text-xs font-black text-gold">N&amp;C</span>
+        <div>
+          <div class="font-display text-sm font-black tracking-tight text-cream sm:text-base">NOIR &amp; CREMA</div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold/80">Beauty · Barber · Coffee</div>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-bold text-cream/75 lg:flex">
+        <a href="#services" data-filter-link="cosmetology" class="transition hover:text-gold">Косметологія</a>
+        <a href="#services" data-filter-link="barber" class="transition hover:text-gold">Барбершоп</a>
+        <a href="#coffee" class="transition hover:text-gold">Кав'ярня</a>
+        <a href="#team" class="transition hover:text-gold">Майстри</a>
+        <a href="#contacts" class="transition hover:text-gold">Контакти</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" data-open-modal class="hidden rounded-full bg-gold px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-obsidian transition hover:bg-cream sm:inline-flex sm:text-sm">
+          Записатись онлайн
+        </button>
+        <button id="menu-toggle" type="button" aria-label="Меню" aria-controls="mobile-menu" aria-expanded="false" class="grid h-10 w-10 place-items-center rounded-xl border border-white/15 text-cream lg:hidden">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-obsidian/95 px-4 py-4 lg:hidden">
+      <div class="flex flex-col gap-2 text-sm font-bold">
+        <a href="#services" data-filter-link="cosmetology" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-gold">Косметологія</a>
+        <a href="#services" data-filter-link="barber" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-gold">Барбершоп</a>
+        <a href="#coffee" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-gold">Кав'ярня</a>
+        <a href="#team" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-gold">Майстри</a>
+        <a href="#contacts" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-gold">Контакти</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="relative mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 md:pb-24 md:pt-20 lg:px-8">
+      <div class="hero-deco" aria-hidden="true"><div class="wm">N&amp;C</div><canvas id="sea"></canvas></div>
+      <div class="relative z-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-12">
+        <div>
+          <div class="mb-5 inline-flex items-center gap-2.5 rounded-full border border-gold/35 bg-gold/10 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-gold" data-reveal>
+            <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
+            <span>Beauty · Barber · Coffee Space</span>
+          </div>
+          <h1 class="font-display text-[30px] font-black leading-[1.03] tracking-tight text-cream sm:text-5xl lg:text-6xl" data-words>
+            Догляд, стиль та спешелті-кава в одному просторі
+          </h1>
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-cream/70 sm:mt-6 sm:text-lg" data-reveal>
+            Мультиформатне місце, де поєднані естетична косметологія, брутальний барбершоп та авторська кав'ярня. Обирайте процедуру або стрижку — а улюблена кава вже чекатиме на вас.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3.5 sm:mt-8 sm:gap-4" data-reveal>
+            <a href="#services" class="rounded-full bg-cream px-6 py-3.5 text-sm font-extrabold text-obsidian transition hover:bg-gold sm:px-7">
+              Обрати послугу
+            </a>
+            <button type="button" data-open-modal class="rounded-full border border-gold/50 px-6 py-3.5 text-sm font-extrabold text-gold transition hover:bg-gold hover:text-obsidian sm:px-7">
+              Записатись онлайн
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive CSS 3D Cube -->
+        <div class="relative flex justify-center py-4 lg:py-0" data-reveal>
+          <div class="halo" aria-hidden="true">
+            <i class="glow"></i><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>
+            <div class="arm" style="width:80%;--tt:24s"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16L19 3M16 16L5 3"/></svg></span></div>
+            <div class="arm" style="width:62%;--tt:30s;--dir:reverse;--dir2:normal;--dd:-8s"><span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(25 12 12)"/><path d="M9 4C6 9 15 15 15 20"/></svg></span></div>
+            <div class="arm" style="width:96%;--tt:38s;--dd:-15s"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3C12 3 5 11 5 15a7 7 0 0 0 14 0C19 11 12 3 12 3Z"/></svg></span></div>
+          </div>
+          <div id="cube-scene" class="cube-scene">
+            <div id="cube-wrapper" class="cube-wrapper">
+              <div class="cube">
+                <div class="cube-face face-front">
+                  <span class="font-display text-xl font-black text-gold md:text-2xl">BEAUTY</span>
+                  <span class="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-cream/70 md:text-xs">Косметологія</span>
+                </div>
+                <div class="cube-face face-back">
+                  <span class="font-display text-xl font-black text-gold md:text-2xl">BARBER</span>
+                  <span class="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-cream/70 md:text-xs">Стрижка &amp; Борода</span>
+                </div>
+                <div class="cube-face face-right">
+                  <span class="font-display text-xl font-black text-gold md:text-2xl">COFFEE</span>
+                  <span class="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-cream/70 md:text-xs">Спешелті-бар</span>
+                </div>
+                <div class="cube-face face-left">
+                  <span class="font-display text-xl font-black text-gold md:text-2xl">N&amp;C</span>
+                  <span class="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-cream/70 md:text-xs">3-in-1 Space</span>
+                </div>
+                <div class="cube-face face-top">
+                  <span class="font-display text-lg font-black text-gold md:text-xl">EST · 2026</span>
+                </div>
+                <div class="cube-face face-bottom">
+                  <span class="font-display text-lg font-black text-gold md:text-xl">VIP CARE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES WITH ZONE SWITCHER -->
+    <section id="services" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+      <div class="flex flex-col justify-between gap-6 border-b border-white/10 pb-7 md:flex-row md:items-end">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-gold" data-reveal>Послуги та прайс</p>
+          <h2 class="mt-2 font-display text-2xl font-black sm:text-4xl" data-words>Оберіть напрямок</h2>
+        </div>
+
+        <!-- Zone Filter Tabs -->
+        <div class="inline-flex w-full flex-wrap gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 sm:w-auto" data-reveal>
+          <button type="button" class="zone-tab flex-1 whitespace-nowrap rounded-xl bg-gold px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-obsidian transition sm:flex-none" data-zone="all">
+            Усі послуги
+          </button>
+          <button type="button" class="zone-tab flex-1 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-cream/70 transition hover:text-cream sm:flex-none" data-zone="cosmetology">
+            Косметологія
+          </button>
+          <button type="button" class="zone-tab flex-1 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-cream/70 transition hover:text-cream sm:flex-none" data-zone="barber">
+            Барбершоп
+          </button>
+        </div>
+      </div>
+
+      <div id="services-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-6">
+        <!-- Cosmetology 1 -->
+        <article class="service-card tilt-card glass flex flex-col justify-between rounded-3xl p-6" data-category="cosmetology" data-reveal>
+          <div class="tilt-pop">
+            <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-gold">
+              <span>Косметологія</span>
+              <span>60 хв</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-black leading-snug">Доглядові процедури</h3>
+            <p class="mt-2 text-sm text-cream/65">Глибоке зволоження, живлення та відновлення бар'єру шкіри преміальною косметикою.</p>
+          </div>
+          <div class="tilt-pop mt-6 border-t border-white/10 pt-4">
+            <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-coffee/20 px-3 py-1 text-[11px] font-bold text-gold">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>Кава у подарунок до візиту
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-lg font-black text-cream">від 1 200 грн</span>
+              <button type="button" data-book-direction="cosmetology" data-book-service="Доглядові процедури" class="rounded-full border border-gold/50 px-4 py-2 text-xs font-extrabold text-gold transition hover:bg-gold hover:text-obsidian">
+                Записатись
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cosmetology 2 -->
+        <article class="service-card tilt-card glass flex flex-col justify-between rounded-3xl p-6" data-category="cosmetology" data-reveal>
+          <div class="tilt-pop">
+            <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-gold">
+              <span>Косметологія</span>
+              <span>45 хв</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-black leading-snug">Ін'єкційна косметологія</h3>
+            <p class="mt-2 text-sm text-cream/65">Біоревіталізація, мезотерапія та корекція з сертифікованими препаратами.</p>
+          </div>
+          <div class="tilt-pop mt-6 border-t border-white/10 pt-4">
+            <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-coffee/20 px-3 py-1 text-[11px] font-bold text-gold">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>Кава у подарунок до візиту
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-lg font-black text-cream">від 2 400 грн</span>
+              <button type="button" data-book-direction="cosmetology" data-book-service="Ін'єкційна косметологія" class="rounded-full border border-gold/50 px-4 py-2 text-xs font-extrabold text-gold transition hover:bg-gold hover:text-obsidian">
+                Записатись
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cosmetology 3 -->
+        <article class="service-card tilt-card glass flex flex-col justify-between rounded-3xl p-6" data-category="cosmetology" data-reveal>
+          <div class="tilt-pop">
+            <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-gold">
+              <span>Косметологія</span>
+              <span>30 хв</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-black leading-snug">Лазерна епіляція</h3>
+            <p class="mt-2 text-sm text-cream/65">Безболісне видалення небажаного волосся на діодному лазері нового покоління.</p>
+          </div>
+          <div class="tilt-pop mt-6 border-t border-white/10 pt-4">
+            <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-coffee/20 px-3 py-1 text-[11px] font-bold text-gold">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>Кава у подарунок до візиту
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-lg font-black text-cream">від 650 грн</span>
+              <button type="button" data-book-direction="cosmetology" data-book-service="Лазерна епіляція" class="rounded-full border border-gold/50 px-4 py-2 text-xs font-extrabold text-gold transition hover:bg-gold hover:text-obsidian">
+                Записатись
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cosmetology 4 -->
+        <article class="service-card tilt-card glass flex flex-col justify-between rounded-3xl p-6" data-category="cosmetology" data-reveal>
+          <div class="tilt-pop">
+            <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-gold">
+              <span>Косметологія</span>
+              <span>70 хв</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-black leading-snug">Чистка та пілінги</h3>
+            <p class="mt-2 text-sm text-cream/65">Комбінована чистка, делікатні кислотні пілінги та заспокійлива маска.</p>
+          </div>
+          <div class="tilt-pop mt-6 border-t border-white/10 pt-4">
+            <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-coffee/20 px-3 py-1 text-[11px] font-bold text-gold">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>Кава у подарунок до візиту
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-lg font-black text-cream">від 1 100 грн</span>
+              <button type="button" data-book-direction="cosmetology" data-book-service="Чистка та пілінги" class="rounded-full border border-gold/50 px-4 py-2 text-xs font-extrabold text-gold transition hover:bg-gold hover:text-obsidian">
+                Записатись
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Barber 1 -->
+        <article class="service-card tilt-card glass flex flex-col justify-between rounded-3xl p-6" data-category="barber" data-reveal>
+          <div class="tilt-pop">
+            <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-gold">
+              <span>Барбершоп</span>
+              <span>50 хв</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-black leading-snug">Чоловіча стрижка</h3>
+            <p class="mt-2 text-sm text-cream/65">Підбір форми під тип обличчя, миття голови, укладка преміальним стайлінгом.</p>
+          </div>
+          <div class="tilt-pop mt-6 border-t border-white/10 pt-4">
+            <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-coffee/20 px-3 py-1 text-[11px] font-bold text-gold">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>Кава у подарунок до візиту
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-lg font-black text-cream">від 600 грн</span>
+              <button type="button" data-book-direction="barber" data-book-service="Чоловіча стрижка" class="rounded-full border border-gold/50 px-4 py-2 text-xs font-extrabold text-gold transition hover:bg-gold hover:text-obsidian">
+                Записатись
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Barber 2 -->
+        <article class="service-card tilt-card glass flex flex-col justify-between rounded-3xl p-6" data-category="barber" data-reveal>
+          <div class="tilt-pop">
+            <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-gold">
+              <span>Барбершоп</span>
+              <span>75 хв</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-black leading-snug">Стрижка + Борода</h3>
+            <p class="mt-2 text-sm text-cream/65">Комплексний догляд: ідеальний фейд або класика + чіткі контури бороди.</p>
+          </div>
+          <div class="tilt-pop mt-6 border-t border-white/10 pt-4">
+            <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-coffee/20 px-3 py-1 text-[11px] font-bold text-gold">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>Кава у подарунок до візиту
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-lg font-black text-cream">від 950 грн</span>
+              <button type="button" data-book-direction="barber" data-book-service="Стрижка + Борода" class="rounded-full border border-gold/50 px-4 py-2 text-xs font-extrabold text-gold transition hover:bg-gold hover:text-obsidian">
+                Записатись
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Barber 3 -->
+        <article class="service-card tilt-card glass flex flex-col justify-between rounded-3xl p-6" data-category="barber" data-reveal>
+          <div class="tilt-pop">
+            <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-gold">
+              <span>Барбершоп</span>
+              <span>45 хв</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-black leading-snug">Королівське гоління</h3>
+            <p class="mt-2 text-sm text-cream/65">Розпарювання гарячим рушником, гоління небезпечною бритвою та заспокійливий бальзам.</p>
+          </div>
+          <div class="tilt-pop mt-6 border-t border-white/10 pt-4">
+            <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-coffee/20 px-3 py-1 text-[11px] font-bold text-gold">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>Кава у подарунок до візиту
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-lg font-black text-cream">від 550 грн</span>
+              <button type="button" data-book-direction="barber" data-book-service="Королівське гоління" class="rounded-full border border-gold/50 px-4 py-2 text-xs font-extrabold text-gold transition hover:bg-gold hover:text-obsidian">
+                Записатись
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Barber 4 -->
+        <article class="service-card tilt-card glass flex flex-col justify-between rounded-3xl p-6" data-category="barber" data-reveal>
+          <div class="tilt-pop">
+            <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-gold">
+              <span>Барбершоп</span>
+              <span>90 хв</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-black leading-snug">Батько + Син</h3>
+            <p class="mt-2 text-sm text-cream/65">Дві стильні стрижки одночасно в комфортній атмосфері — для тата та сина до 12 років.</p>
+          </div>
+          <div class="tilt-pop mt-6 border-t border-white/10 pt-4">
+            <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-coffee/20 px-3 py-1 text-[11px] font-bold text-gold">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>Кава або какао у подарунок
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-lg font-black text-cream">від 1 050 грн</span>
+              <button type="button" data-book-direction="barber" data-book-service="Батько + Син" class="rounded-full border border-gold/50 px-4 py-2 text-xs font-extrabold text-gold transition hover:bg-gold hover:text-obsidian">
+                Записатись
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- COFFEE BAR -->
+    <section id="coffee" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+      <div class="glass-gold rounded-3xl p-6 sm:p-10" data-reveal>
+        <div class="flex flex-col justify-between gap-4 border-b border-gold/25 pb-6 md:flex-row md:items-end">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-gold">Coffee Bar</p>
+            <h2 class="mt-2 font-display text-2xl font-black sm:text-4xl" data-words>Спешелті-кав'ярня</h2>
+          </div>
+          <p class="max-w-md text-sm text-cream/75">
+            Заходьте просто за кавою з собою або обирайте напій безкоштовно під час запису на будь-яку процедуру.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div class="glass rounded-2xl p-5 transition hover:border-gold/50">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display text-base font-black">Еспресо</h3>
+              <span class="font-display text-sm font-black text-gold">65 грн</span>
+            </div>
+            <p class="mt-2 text-xs text-cream/65">100% арабіка свіжого обсмаження, ноти темного шоколаду.</p>
+          </div>
+
+          <div class="glass rounded-2xl p-5 transition hover:border-gold/50">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display text-base font-black">Флет-вайт</h3>
+              <span class="font-display text-sm font-black text-gold">95 грн</span>
+            </div>
+            <p class="mt-2 text-xs text-cream/65">Подвійний еспресо з ніжною шовковистою мікропінкою.</p>
+          </div>
+
+          <div class="glass rounded-2xl p-5 transition hover:border-gold/50">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display text-base font-black">Капучино</h3>
+              <span class="font-display text-sm font-black text-gold">85 грн</span>
+            </div>
+            <p class="mt-2 text-xs text-cream/65">Класичний баланс еспресо та солодкого молока (є безлактозне).</p>
+          </div>
+
+          <div class="glass rounded-2xl p-5 transition hover:border-gold/50">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display text-base font-black">Айс-лате</h3>
+              <span class="font-display text-sm font-black text-gold">105 грн</span>
+            </div>
+            <p class="mt-2 text-xs text-cream/65">Охолоджена кава на льоду з вершковою текстурою.</p>
+          </div>
+
+          <div class="glass rounded-2xl p-5 transition hover:border-gold/50">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display text-base font-black">Авторський раф</h3>
+              <span class="font-display text-sm font-black text-gold">115 грн</span>
+            </div>
+            <p class="mt-2 text-xs text-cream/65">Вершковий раф із солоною карамеллю та бурбонською ваніллю.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM & ADVANTAGES -->
+    <section id="team" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+      <div class="mb-10 flex flex-col justify-between gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-gold" data-reveal>Команда простору</p>
+          <h2 class="mt-2 font-display text-2xl font-black sm:text-4xl" data-words>Наші майстри</h2>
+        </div>
+        <p class="max-w-md text-sm text-cream/70" data-reveal>Сертифіковані косметологи з медичною освітою та топ-барбери з досвідом від 5 років.</p>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <div class="glass rounded-3xl p-6" data-reveal>
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/15 font-display text-lg font-black text-gold">АК</div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-gold">Лікар-косметолог</div>
+          <h3 class="mt-1 font-display text-lg font-black">Аліна Коваль</h3>
+          <p class="mt-2 text-sm text-cream/65">Ін'єкційна та естетична косметологія, 6 років досвіду.</p>
+        </div>
+
+        <div class="glass rounded-3xl p-6" data-reveal>
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/15 font-display text-lg font-black text-gold">МС</div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-gold">Косметолог-естетист</div>
+          <h3 class="mt-1 font-display text-lg font-black">Марія Савченко</h3>
+          <p class="mt-2 text-sm text-cream/65">Чистки, пілінги, лазерна епіляція та персональний підбір догляду.</p>
+        </div>
+
+        <div class="glass rounded-3xl p-6" data-reveal>
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-coffee/30 font-display text-lg font-black text-gold">ДМ</div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-gold">Топ-барбер</div>
+          <h3 class="mt-1 font-display text-lg font-black">Дмитро Мельник</h3>
+          <p class="mt-2 text-sm text-cream/65">Фейди, класичні стрижки та королівське гоління, 7 років досвіду.</p>
+        </div>
+
+        <div class="glass rounded-3xl p-6" data-reveal>
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-coffee/30 font-display text-lg font-black text-gold">ТГ</div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-gold">Старший барбер</div>
+          <h3 class="mt-1 font-display text-lg font-black">Тарас Гнатюк</h3>
+          <p class="mt-2 text-sm text-cream/65">Моделювання бороди, текстурні стрижки та комплекси «Батько + Син».</p>
+        </div>
+      </div>
+
+      <!-- 4 Advantages -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
+        <div class="glass rounded-2xl p-5" data-reveal>
+          <div class="font-display text-sm font-black text-gold">Стерильність</div>
+          <p class="mt-2 text-xs text-cream/70">Автоклавна стерилізація інструментів та одноразові витратники.</p>
+        </div>
+        <div class="glass rounded-2xl p-5" data-reveal>
+          <div class="font-display text-sm font-black text-gold">Сертифікація</div>
+          <p class="mt-2 text-xs text-cream/70">Тільки оригінальні сертифіковані препарати та преміальний стайлінг.</p>
+        </div>
+        <div class="glass rounded-2xl p-5" data-reveal>
+          <div class="font-display text-sm font-black text-gold">Спешелті-зерно</div>
+          <p class="mt-2 text-xs text-cream/70">Професійна кавомашина та свіжообсмажена арабіка від локальних обсмажчиків.</p>
+        </div>
+        <div class="glass rounded-2xl p-5" data-reveal>
+          <div class="font-display text-sm font-black text-gold">Без черг</div>
+          <p class="mt-2 text-xs text-cream/70">Зручний онлайн-запис за 30 секунд із нагадуванням перед візитом.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS / FOOTER CTA -->
+    <section id="contacts" class="mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 md:pb-20 lg:px-8">
+      <div class="glass flex flex-col items-start justify-between gap-8 rounded-3xl p-7 md:flex-row md:items-center md:p-12" data-reveal>
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-gold">Щодня · 09:00 – 21:00</p>
+          <h2 class="mt-2 font-display text-2xl font-black sm:text-4xl" data-words>Чекаємо у NOIR &amp; CREMA</h2>
+          <p class="mt-3 text-sm text-cream/70">м. Дніпро, центральний проспект · Паркінг для гостей · Wi-Fi</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" data-open-modal class="rounded-full bg-gold px-7 py-3.5 text-sm font-extrabold text-obsidian transition hover:bg-cream">
+            Записатись онлайн
+          </button>
+          <a href="https://t.me/E1loy" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/20 px-6 py-3.5 text-sm font-extrabold text-cream transition hover:border-gold hover:text-gold">
+            Telegram
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 pb-24 pt-8 text-center text-xs text-cream/50 sm:pb-8">
+    © 2026 NOIR &amp; CREMA · Beauty, Barber &amp; Coffee Space
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="fixed inset-x-0 bottom-0 z-30 border-t border-white/15 bg-obsidian/90 px-4 py-3 backdrop-blur-xl sm:hidden">
+    <div class="flex items-center gap-2.5">
+      <button type="button" data-open-modal class="flex-1 rounded-full bg-gold py-3 text-xs font-extrabold uppercase tracking-wider text-obsidian">
+        Записатись онлайн
+      </button>
+      <a href="#coffee" class="rounded-full border border-white/20 px-4 py-3 text-xs font-extrabold text-cream">
+        Кав'ярня
+      </a>
+    </div>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/80 p-0 backdrop-blur-md sm:items-center sm:p-4">
+    <div id="modal-panel" class="glass relative max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-[#111115] p-6 sm:rounded-3xl sm:p-8">
+      <button id="modal-close" type="button" aria-label="Закрити" class="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-full border border-white/15 text-cream/70 hover:border-gold hover:text-gold">
+        ✕
+      </button>
+
+      <div id="modal-form-wrap">
+        <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-gold">Онлайн-запис</p>
+        <h3 class="mt-1 font-display text-2xl font-black">Бронювання візиту</h3>
+
+        <form id="booking-form" class="mt-6 space-y-4">
+          <div class="grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-white/5 p-1">
+            <button type="button" class="dir-btn rounded-xl bg-gold py-2.5 text-xs font-extrabold text-obsidian" data-dir="cosmetology">Косметологія</button>
+            <button type="button" class="dir-btn rounded-xl py-2.5 text-xs font-extrabold text-cream/70" data-dir="barber">Барбершоп</button>
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-bold text-cream/75" for="f-service">Послуга</label>
+            <select id="f-service" class="w-full rounded-xl border border-white/15 bg-obsidian px-4 py-3 text-cream outline-none focus:border-gold"></select>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1.5 block text-xs font-bold text-cream/75" for="f-master">Майстер</label>
+              <select id="f-master" class="w-full rounded-xl border border-white/15 bg-obsidian px-4 py-3 text-cream outline-none focus:border-gold"></select>
+            </div>
+            <div>
+              <label class="mb-1.5 block text-xs font-bold text-cream/75" for="f-coffee">Яку каву приготувати?</label>
+              <select id="f-coffee" class="w-full rounded-xl border border-white/15 bg-obsidian px-4 py-3 text-cream outline-none focus:border-gold">
+                <option value="Флет-вайт (у подарунок)">Флет-вайт (у подарунок)</option>
+                <option value="Капучино (у подарунок)">Капучино (у подарунок)</option>
+                <option value="Еспресо (у подарунок)">Еспресо (у подарунок)</option>
+                <option value="Айс-лате (у подарунок)">Айс-лате (у подарунок)</option>
+                <option value="Без кави">Без кави</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1.5 block text-xs font-bold text-cream/75" for="f-date">Дата</label>
+              <input id="f-date" type="date" required class="w-full rounded-xl border border-white/15 bg-obsidian px-4 py-3 text-cream outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label class="mb-1.5 block text-xs font-bold text-cream/75" for="f-time">Час</label>
+              <select id="f-time" class="w-full rounded-xl border border-white/15 bg-obsidian px-4 py-3 text-cream outline-none focus:border-gold">
+                <option>10:00</option>
+                <option>12:00</option>
+                <option>14:30</option>
+                <option>17:00</option>
+                <option>19:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1.5 block text-xs font-bold text-cream/75" for="f-name">Ваше ім'я</label>
+              <input id="f-name" type="text" required minlength="2" placeholder="Олександр" class="w-full rounded-xl border border-white/15 bg-obsidian px-4 py-3 text-cream outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label class="mb-1.5 block text-xs font-bold text-cream/75" for="f-phone">Телефон</label>
+              <input id="f-phone" type="tel" required pattern="[\+\d\s\-\(\)]{10,}" placeholder="+380 (XX) XXX-XX-XX" class="w-full rounded-xl border border-white/15 bg-obsidian px-4 py-3 text-cream outline-none focus:border-gold" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full rounded-full bg-gold py-3.5 text-sm font-extrabold uppercase tracking-wider text-obsidian transition hover:bg-cream">
+            Підтвердити запис
+          </button>
+        </form>
+      </div>
+
+      <!-- Success State -->
+      <div id="modal-success" class="hidden py-6 text-center">
+        <div class="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-gold/20 text-2xl text-gold">✓</div>
+        <h3 class="font-display text-2xl font-black">Запис підтверджено!</h3>
+        <p id="success-summary" class="mt-3 text-sm text-cream/75"></p>
+        <button id="success-close" type="button" class="mt-6 rounded-full bg-gold px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-obsidian">
+          Чудово
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/motion.js"></script>
+  <script>
+    const { animate, inView, stagger } = PortfolioMotion;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Word-mask reveal
+    if (!reducedMotion) document.querySelectorAll('[data-words]').forEach((el) => {
+      const words = el.textContent.trim().split(/\s+/);
+      el.innerHTML = words.map((w) => `<span class="w"><span>${w}</span></span>`).join(' ');
+      const spans = el.querySelectorAll('.w > span');
+      inView(
+        el,
+        () => {
+          animate(
+            spans,
+            { transform: ['translateY(115%)', 'translateY(0%)'] },
+            { duration: 0.72, delay: stagger(0.05), ease: [0.22, 1, 0.36, 1] }
+          );
+        },
+        { amount: 0.2 }
+      );
+    });
+
+    // Scroll reveal
+    if (!reducedMotion) inView(
+      '[data-reveal]',
+      ({ target }) => {
+        animate(
+          target,
+          { opacity: [0, 1], transform: ['translateY(22px)', 'translateY(0px)'] },
+          { duration: 0.65, ease: [0.22, 1, 0.36, 1] }
+        );
+      },
+      { amount: 0.1 }
+    );
+
+    // Mobile menu
+    const menuButton = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    function setMenu(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      menuButton.setAttribute('aria-expanded', String(open));
+    }
+    menuButton.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
+    mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      if (!mobileMenu.classList.contains('hidden') && menuButton.getClientRects().length) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+
+    // 3D Cube mouse tilt (desktop)
+    const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const cubeScene = document.getElementById('cube-scene');
+    const cubeWrapper = document.getElementById('cube-wrapper');
+    if (isDesktop && cubeScene && cubeWrapper) {
+      cubeScene.addEventListener('mousemove', (e) => {
+        const r = cubeScene.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        cubeWrapper.style.transform = `rotateY(${x * 26}deg) rotateX(${-y * 26}deg)`;
+      });
+      cubeScene.addEventListener('mouseleave', () => {
+        cubeWrapper.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    // 3D Tilt Cards (desktop)
+    if (isDesktop) {
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${-y * 10}deg) rotateY(${x * 10}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+    }
+
+    // Zone Filter
+    const zoneTabs = document.querySelectorAll('.zone-tab');
+    const serviceCards = document.querySelectorAll('.service-card');
+
+    function setZone(zone) {
+      zoneTabs.forEach((btn) => {
+        const active = btn.dataset.zone === zone;
+        btn.classList.toggle('bg-gold', active);
+        btn.classList.toggle('text-obsidian', active);
+        btn.classList.toggle('text-cream/70', !active);
+      });
+      serviceCards.forEach((card) => {
+        const show = zone === 'all' || card.dataset.category === zone;
+        card.classList.toggle('hidden', !show);
+        if (show) {
+          animate(card, { opacity: [0, 1], transform: ['translateY(14px)', 'translateY(0px)'] }, { duration: 0.35 });
+        }
+      });
+    }
+
+    zoneTabs.forEach((btn) => btn.addEventListener('click', () => setZone(btn.dataset.zone)));
+    document.querySelectorAll('[data-filter-link]').forEach((link) => {
+      link.addEventListener('click', () => setZone(link.dataset.filterLink));
+    });
+
+    // Booking Modal
+    const DATA = {
+      cosmetology: {
+        services: ['Доглядові процедури', "Ін'єкційна косметологія", 'Лазерна епіляція', 'Чистка та пілінги'],
+        masters: ['Аліна Коваль (Лікар-косметолог)', 'Марія Савченко (Естетист)']
+      },
+      barber: {
+        services: ['Чоловіча стрижка', 'Стрижка + Борода', 'Королівське гоління', 'Батько + Син'],
+        masters: ['Дмитро Мельник (Топ-барбер)', 'Тарас Гнатюк (Старший барбер)']
+      }
+    };
+
+    const modal = document.getElementById('booking-modal');
+    const modalPanel = document.getElementById('modal-panel');
+    const formWrap = document.getElementById('modal-form-wrap');
+    const successWrap = document.getElementById('modal-success');
+    const form = document.getElementById('booking-form');
+    const serviceSelect = document.getElementById('f-service');
+    const masterSelect = document.getElementById('f-master');
+    const dirBtns = document.querySelectorAll('.dir-btn');
+
+    function setDirection(dir, preselectService = null) {
+      dirBtns.forEach((b) => {
+        const active = b.dataset.dir === dir;
+        b.classList.toggle('bg-gold', active);
+        b.classList.toggle('text-obsidian', active);
+        b.classList.toggle('text-cream/70', !active);
+      });
+      serviceSelect.innerHTML = DATA[dir].services.map((s) => `<option value="${s}">${s}</option>`).join('');
+      masterSelect.innerHTML = DATA[dir].masters.map((m) => `<option value="${m}">${m}</option>`).join('');
+      if ([...serviceSelect.options].some((option) => option.value === preselectService)) serviceSelect.value = preselectService;
+    }
+
+    function openModal(dir = 'cosmetology', service = null) {
+      formWrap.classList.remove('hidden');
+      successWrap.classList.add('hidden');
+      setDirection(dir, service);
+      const dateInput = document.getElementById('f-date');
+      if (!dateInput.value) dateInput.value = new Date().toISOString().split('T')[0];
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('dialog-open');
+      animate(modalPanel, { opacity: [0, 1], transform: ['translateY(24px)', 'translateY(0px)'] }, { duration: 0.32, ease: [0.22, 1, 0.36, 1] });
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('dialog-open');
+    }
+
+    dirBtns.forEach((b) => b.addEventListener('click', () => setDirection(b.dataset.dir)));
+    document.querySelectorAll('[data-open-modal]').forEach((b) => b.addEventListener('click', () => openModal()));
+    document.querySelectorAll('[data-book-direction]').forEach((b) => {
+      b.addEventListener('click', () => openModal(b.dataset.bookDirection, b.dataset.bookService));
+    });
+    document.getElementById('modal-close')?.addEventListener('click', closeModal);
+    document.getElementById('success-close')?.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+    modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value.trim();
+      const date = document.getElementById('f-date').value;
+      const time = document.getElementById('f-time').value;
+      const coffee = document.getElementById('f-coffee').value;
+      document.getElementById('success-summary').textContent =
+        `${name}, чекаємо вас ${date} о ${time} на «${serviceSelect.value}». Напій: ${coffee}.`;
+      formWrap.classList.add('hidden');
+      successWrap.classList.remove('hidden');
+      form.reset();
+    });
+  </script>
+<script>
+    // ===== Themed hero canvas: particles + liquid waves that react to the cursor =====
+    (() => {
+      const CFG = {"kinds": ["ember", "spark", "spark"], "col": "212,180,131", "col2": "246,243,238", "rmin": 1.4, "rmax": 4, "count": 38, "foam": null, "waves": []};
+      const cvs = document.getElementById('sea');
+      if (!cvs) return;
+      const ctx = cvs.getContext('2d');
+      const hero = cvs.closest('section') || cvs.parentElement;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let W = 0, H = 0, t = 0, vis = true;
+      const M = { x: -999, y: -999, k: 0 };
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      const spawn = (init) => ({
+        kind: CFG.kinds[(Math.random() * CFG.kinds.length) | 0],
+        x: Math.random(), y: init ? Math.random() : 1.05 + Math.random() * 0.1,
+        r: rnd(CFG.rmin, CFG.rmax), s: rnd(0.00025, 0.0007), ph: rnd(0, 6.28),
+        c: Math.random() < 0.3 ? CFG.col2 : CFG.col, ox: 0, oy: 0
+      });
+      const count = window.innerWidth < 768 ? Math.round(CFG.count * 0.6) : CFG.count;
+      const ps = Array.from({ length: count }, () => spawn(true));
+      const bursts = [];
+
+      function resize() {
+        W = cvs.offsetWidth; H = cvs.offsetHeight;
+        cvs.width = W * dpr; cvs.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize); resize();
+
+      hero.addEventListener('pointermove', (e) => {
+        const r = cvs.getBoundingClientRect(); M.x = e.clientX - r.left; M.y = e.clientY - r.top;
+      });
+      hero.addEventListener('pointerleave', () => { M.x = M.y = -999; });
+      hero.addEventListener('pointerdown', (e) => {
+        const r = cvs.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        for (let i = 0; i < 14; i++) {
+          const a = rnd(0, 6.28), v = rnd(1, 4);
+          bursts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, life: 1, r: rnd(2, 6), kind: CFG.kinds[0], c: CFG.col, ph: 0 });
+        }
+      });
+
+      function star(x, y, r, a, c) {
+        ctx.save(); ctx.translate(x, y); ctx.globalAlpha = a; ctx.fillStyle = `rgb(${c})`;
+        const k = r * 2.2;
+        ctx.beginPath(); ctx.moveTo(0, -k);
+        ctx.quadraticCurveTo(0, 0, k, 0); ctx.quadraticCurveTo(0, 0, 0, k);
+        ctx.quadraticCurveTo(0, 0, -k, 0); ctx.quadraticCurveTo(0, 0, 0, -k);
+        ctx.fill(); ctx.restore();
+      }
+      function part(p, x, y, a) {
+        const r = p.r;
+        if (p.kind === 'ring') {
+          ctx.globalAlpha = a * 0.6; ctx.strokeStyle = `rgb(${p.c})`; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(x, y, r * 1.6, 0, 6.283); ctx.stroke();
+          ctx.beginPath(); ctx.arc(x, y, r * 1.05, 3.5, 4.6); ctx.stroke();
+        } else if (p.kind === 'spark') {
+          star(x, y, r * 0.7, a * (0.35 + 0.65 * Math.abs(Math.sin(t * 1.6 + p.ph))), p.c);
+        } else if (p.kind === 'ember') {
+          const g = ctx.createRadialGradient(x, y, 0, x, y, r * 3.2);
+          g.addColorStop(0, `rgba(${p.c},${0.9 * a})`); g.addColorStop(1, `rgba(${p.c},0)`);
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, 6.283); ctx.fill();
+        } else {
+          const rr = r * 5, g = ctx.createRadialGradient(x, y, 0, x, y, rr);
+          g.addColorStop(0, `rgba(${p.c},${0.2 * a})`); g.addColorStop(1, `rgba(${p.c},0)`);
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rr, 0, 6.283); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function frame() {
+        ctx.clearRect(0, 0, W, H); t += 0.016;
+        for (const p of ps) {
+          p.y -= p.s; p.x += Math.sin(t * 0.8 + p.ph) * 0.0002;
+          const x = p.x * W + p.ox, y = p.y * H + p.oy;
+          const dx = x - M.x, dy = y - M.y, d2 = dx * dx + dy * dy;
+          if (d2 < 14400) { const d = Math.sqrt(d2) || 1, f = (120 - d) / 120; p.ox += (dx / d) * f * 3; p.oy += (dy / d) * f * 3; }
+          p.ox *= 0.94; p.oy *= 0.94;
+          if (p.y < -0.06) Object.assign(p, spawn(false));
+          part(p, x, y, Math.max(0, Math.min(1, p.y * 5 + 0.3, (1.08 - p.y) * 8)));
+        }
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i]; b.x += b.vx; b.y += b.vy; b.vy += 0.05; b.life -= 0.02;
+          if (b.life <= 0) { bursts.splice(i, 1); continue; }
+          part(b, b.x, b.y, b.life);
+        }
+        M.k += ((M.y > H * 0.45 ? 1 : 0) - M.k) * 0.05;
+        CFG.waves.forEach((w, i) => {
+          const ys = [];
+          ctx.beginPath(); ctx.moveTo(0, H);
+          for (let x = 0; x <= W + 24; x += 24) {
+            let y = H * w.base + Math.sin(x * w.f + t * w.sp + i * 1.4) * w.amp + Math.cos(x * w.f * 0.5 - t * w.sp * 0.7) * w.amp * 0.5;
+            y -= M.k * 28 * Math.exp(-(((x - M.x) / 150) ** 2)) * (1 - i * 0.2);
+            ys.push(y); ctx.lineTo(x, y);
+          }
+          ctx.lineTo(W + 24, H); ctx.closePath(); ctx.fillStyle = w.color; ctx.fill();
+          if (CFG.foam && i === CFG.waves.length - 1) {
+            ctx.beginPath(); ys.forEach((y, k) => (k ? ctx.lineTo(k * 24, y) : ctx.moveTo(0, y)));
+            ctx.strokeStyle = CFG.foam; ctx.lineWidth = 2; ctx.stroke();
+          }
+        });
+      }
+
+      new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(hero);
+      if (reduce) frame();
+      else (function loop() { if (vis && !document.hidden) frame(); requestAnimationFrame(loop); })();
+    })();
+
+</script>
+</body>
+</html>
