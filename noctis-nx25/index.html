@@ -1,0 +1,2267 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOCTIS NX-25 — Formula 1 3D Студия</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Saira+Extra+Condensed:ital,wght@0,800;1,800;1,900&family=Saira:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap">
+<style>
+/* Layout: full-bleed WebGL stage; quiet UI pinned to the corners like a studio monitor overlay */
+:root {
+  color-scheme: dark;
+  --bg: #050608;
+  --ink: #eceef2;
+  --muted: #8b919b;
+  --faint: rgba(236, 238, 242, 0.48);
+  --line: rgba(236, 238, 242, 0.14);
+  --glass: rgba(13, 15, 19, 0.62);
+  --glass-hi: rgba(28, 31, 38, 0.82);
+  --ember: #ff5a1f;
+  --gold: #d2a64e;
+  --f-display: "Michroma", "Saira", "Segoe UI", system-ui, sans-serif;
+  --f-ui: "Saira", "Segoe UI", system-ui, sans-serif;
+  --f-num: "Saira Extra Condensed", "Saira", "Arial Narrow", sans-serif;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body {
+  font-family: var(--f-ui);
+  -webkit-font-smoothing: antialiased;
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+  user-select: none;
+  -webkit-user-select: none;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  background: var(--bg);
+  touch-action: none;
+}
+#stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+  cursor: grab;
+}
+#stage canvas:active { cursor: grabbing; }
+
+.brand {
+  position: fixed;
+  z-index: 4;
+  pointer-events: none;
+  top: calc(env(safe-area-inset-top, 0px) + 20px);
+  left: calc(var(--gutter-l) + 8px);
+  display: grid;
+  gap: 6px;
+  max-width: min(540px, calc(100vw - var(--gutter-l) - var(--gutter-r) - 24px));
+}
+.back-link {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 36px;
+  padding: 7px 14px;
+  margin-bottom: 4px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  font: 600 12px/1 var(--f-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.back-link:hover {
+  background: var(--glass-hi);
+  border-color: rgba(236, 238, 242, 0.34);
+  transform: translateX(-2px);
+}
+.back-link:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+.eyebrow b { color: var(--ember); font-weight: 600; }
+.name {
+  font-family: var(--f-display);
+  font-size: clamp(20px, 2.6vw, 30px);
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  margin: 0;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.name span { color: var(--gold); }
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.specs div { display: flex; gap: 6px; align-items: baseline; }
+.specs dt {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 10px;
+  color: var(--muted);
+}
+.specs dd {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--f-num);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.dock {
+  position: fixed;
+  z-index: 4;
+  left: var(--gutter-l);
+  right: var(--gutter-r);
+  margin-inline: auto;
+  width: fit-content;
+  max-width: calc(100vw - var(--gutter-l) - var(--gutter-r));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+.dock::-webkit-scrollbar { display: none; }
+.dock .sep { width: 1px; height: 22px; flex-shrink: 0; background: var(--line); margin: 0 4px; }
+.dock button {
+  flex-shrink: 0;
+  scroll-snap-align: center;
+  min-height: 36px;
+  font: 500 12.5px/1 var(--f-ui);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 9px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+}
+.dock button:hover { color: var(--ink); background: var(--glass-hi); }
+.dock button:focus-visible { outline: 2px solid var(--ember); outline-offset: 1px; }
+.dock button[aria-pressed="true"] { color: var(--ink); border-color: var(--line); background: var(--glass-hi); }
+.dock button.spin { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.dock button.spin i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+  box-shadow: 0 0 0 0 transparent;
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+.dock button.spin[aria-pressed="true"] i {
+  background: var(--ember);
+  box-shadow: 0 0 10px 1px rgba(255, 90, 31, 0.55);
+}
+
+.hint {
+  position: fixed;
+  z-index: 4;
+  pointer-events: none;
+  right: calc(var(--gutter-r) + 12px);
+  top: calc(env(safe-area-inset-top, 0px) + 24px);
+  text-align: right;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--faint);
+  letter-spacing: 0.04em;
+}
+.hint kbd {
+  font: 600 10.5px/1 var(--f-ui);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 2px 6px;
+  margin-left: 6px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  transition: opacity .9s ease, visibility .9s ease;
+}
+.loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader .box { display: grid; gap: 14px; justify-items: center; width: min(320px, 80vw); }
+.loader .ttl { font-family: var(--f-display); letter-spacing: 0.18em; font-size: 15px; color: var(--ink); }
+.loader .bar { width: 100%; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.loader .bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--ember)); transition: width .25s ease; }
+.loader .msg { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+.loader .err { color: var(--ember); font-size: 13px; letter-spacing: 0.02em; text-transform: none; max-width: 60ch; text-align: center; line-height: 1.5; }
+
+@media (max-width: 760px) {
+  .hint { display: none; }
+  .brand {
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    left: var(--gutter-l);
+    right: var(--gutter-r);
+    max-width: none;
+    gap: 4px;
+  }
+  .back-link {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 11.5px;
+    margin-bottom: 2px;
+  }
+  .eyebrow {
+    font-size: 9.5px;
+    letter-spacing: 0.24em;
+  }
+  .name {
+    font-size: clamp(17px, 5vw, 22px);
+    letter-spacing: 0.06em;
+  }
+  .specs {
+    gap: 2px 10px;
+    margin-top: 2px;
+  }
+  .specs div { gap: 4px; }
+  .specs dt { font-size: 8.5px; letter-spacing: 0.12em; }
+  .specs dd { font-size: 13px; }
+
+  .dock {
+    width: auto;
+    left: var(--gutter-l);
+    right: var(--gutter-r);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    padding: 5px;
+    gap: 4px;
+    border-radius: 14px;
+  }
+  .dock button {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .dock .sep {
+    height: 20px;
+    margin: 0 2px;
+  }
+}
+
+/* телефон в горизонтали: ширина часто > 760px, поэтому мобильные правила не срабатывают */
+@media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  .hint, .eyebrow, .specs { display: none; }
+  .brand {
+    top: calc(env(safe-area-inset-top, 0px) + 8px);
+    left: max(var(--gutter-l), env(safe-area-inset-left, 0px));
+    gap: 2px;
+  }
+  .name { font-size: clamp(15px, 3.2vw, 20px); letter-spacing: 0.06em; }
+  .back-link { min-height: 44px; padding: 8px 14px; font-size: 11.5px; }
+  .dock {
+    width: auto;
+    left: max(var(--gutter-l), env(safe-area-inset-left, 0px));
+    right: max(var(--gutter-r), env(safe-area-inset-right, 0px));
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+    padding: 4px; gap: 4px; border-radius: 12px;
+  }
+  .dock button { min-height: 44px; padding: 8px 12px; font-size: 12px; }
+  .dock .sep { height: 18px; margin: 0 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader, .dock button, .back-link { transition: none; }
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+
+<div id="stage"></div>
+
+<header class="brand">
+  <a class="back-link" href="../index.html#projects" aria-label="Назад в портфолио">← Назад в портфолио</a>
+  <div class="eyebrow">Formula 1 · <b>студия</b></div>
+  <h1 class="name">NOCTIS <span>NX-25</span></h1>
+  <dl class="specs">
+    <div><dt>Длина</dt><dd>5 630 мм</dd></div>
+    <div><dt>Ширина</dt><dd>2 000 мм</dd></div>
+    <div><dt>База</dt><dd>3 600 мм</dd></div>
+    <div><dt>Диски</dt><dd>18″</dd></div>
+    <div><dt>Масса</dt><dd>798 кг</dd></div>
+  </dl>
+</header>
+
+<div class="hint" aria-hidden="true">
+  <div>Обзор 360°<kbd>ЛКМ</kbd></div>
+  <div>Приближение<kbd>колесо</kbd></div>
+  <div>Сдвиг<kbd>ПКМ</kbd></div>
+  <div>Фокус на детали<kbd>двойной клик</kbd></div>
+</div>
+
+<nav class="dock" id="dock" aria-label="Ракурсы">
+  <button id="btnSpin" class="spin" aria-pressed="true" title="Автоматический облёт камерой"><i></i>360°</button>
+  <span class="sep"></span>
+  <button data-view="hero" id="v-hero">3/4</button>
+  <button data-view="side" id="v-side">Профиль</button>
+  <button data-view="front" id="v-front">Анфас</button>
+  <button data-view="rear" id="v-rear">Корма</button>
+  <button data-view="top" id="v-top">Сверху</button>
+  <span class="sep"></span>
+  <button data-view="fwing" id="v-fwing">Переднее крыло</button>
+  <button data-view="rwing" id="v-rwing">Заднее крыло</button>
+  <button data-view="wheel" id="v-wheel">Колесо</button>
+  <button data-view="halo" id="v-halo">Halo</button>
+</nav>
+
+<div class="loader" id="loader">
+  <div class="box">
+    <div class="ttl">NOCTIS NX-25</div>
+    <div class="bar"><i id="loadBar"></i></div>
+    <div class="msg" id="loadMsg">Подготовка студии</div>
+  </div>
+</div>
+
+<script type="module">
+// ---- 00_imports.js ----
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+// ---- 01_util.js ----
+const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const sstep = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+const DEG = Math.PI / 180;
+
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function pchip(pts) {
+  const p = pts.map(q => [q[0], q[1]]).sort((a, b) => a[0] - b[0]);
+  const n = p.length, xs = p.map(q => q[0]), ys = p.map(q => q[1]);
+  if (n === 1) return () => ys[0];
+  const h = [], d = [];
+  for (let i = 0; i < n - 1; i++) { h.push(xs[i + 1] - xs[i]); d.push((ys[i + 1] - ys[i]) / h[i]); }
+  const m = new Array(n).fill(0);
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) {
+    if (d[i - 1] * d[i] > 0) {
+      const w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1];
+      m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+    }
+  }
+  return (x) => {
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[n - 1]) return ys[n - 1];
+    let lo = 0, hi = n - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (xs[mid] <= x) lo = mid; else hi = mid; }
+    const t = (x - xs[lo]) / h[lo], t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * ys[lo] + (t3 - 2 * t2 + t) * h[lo] * m[lo]
+      + (-2 * t3 + 3 * t2) * ys[lo + 1] + (t3 - t2) * h[lo] * m[lo + 1];
+  };
+}
+
+function curve(pts, sigma = 0.035) {
+  if (typeof pts === 'number') return () => pts;
+  const f = pchip(pts);
+  if (!sigma || pts.length < 2) return f;
+  let x0 = Infinity, x1 = -Infinity;
+  for (const q of pts) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); }
+  const N = 1400, dx = (x1 - x0) / (N - 1);
+  const raw = new Float64Array(N);
+  for (let i = 0; i < N; i++) raw[i] = f(x0 + i * dx);
+  const r = Math.max(1, Math.ceil(3 * sigma / dx));
+  const w = new Float64Array(2 * r + 1); let ws = 0;
+  for (let k = -r; k <= r; k++) { const v = Math.exp(-0.5 * (k * dx / sigma) ** 2); w[k + r] = v; ws += v; }
+  const at = (j) => j < 0 ? 2 * raw[0] - raw[Math.min(N - 1, -j)]
+    : j >= N ? 2 * raw[N - 1] - raw[Math.max(0, 2 * (N - 1) - j)] : raw[j];
+  const sm = new Float64Array(N);
+  for (let i = 0; i < N; i++) { let s = 0; for (let k = -r; k <= r; k++) s += at(i + k) * w[k + r]; sm[i] = s / ws; }
+  return (x) => {
+    const t = clamp((x - x0) / dx, 0, N - 1);
+    const i = Math.min(N - 2, t | 0), fr = t - i;
+    return sm[i] + (sm[i + 1] - sm[i]) * fr;
+  };
+}
+
+// ---- 02_geom.js ----
+function gridGeo(nu, nv, fn, opt = {}) {
+  const closeU = !!opt.closeU, flip = !!opt.flip;
+  const cols = nu + 1, rows = nv + 1, N = cols * rows;
+  const P = new Float32Array(N * 3), UV = new Float32Array(N * 2);
+  const t = new THREE.Vector3();
+  for (let j = 0; j < rows; j++) {
+    const v = nv === 0 ? 0 : j / nv;
+    for (let i = 0; i < cols; i++) {
+      const u = closeU && i === nu ? 0 : i / nu;
+      fn(u, v, t, i, j);
+      const k = (j * cols + i) * 3;
+      P[k] = t.x; P[k + 1] = t.y; P[k + 2] = t.z;
+    }
+  }
+  if (opt.uvMode === 'param') {
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const k = (j * cols + i) * 2; UV[k] = i / nu; UV[k + 1] = j / nv;
+    }
+  } else {
+    for (let j = 0; j < rows; j++) {
+      let acc = 0;
+      for (let i = 0; i < cols; i++) {
+        const k = j * cols + i;
+        if (i > 0) { const a = (k - 1) * 3, b = k * 3; acc += Math.hypot(P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]); }
+        UV[k * 2] = acc;
+      }
+    }
+    for (let i = 0; i < cols; i++) {
+      let acc = 0;
+      for (let j = 0; j < rows; j++) {
+        const k = j * cols + i;
+        if (j > 0) { const a = (k - cols) * 3, b = k * 3; acc += Math.hypot(P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]); }
+        UV[k * 2 + 1] = acc;
+      }
+    }
+  }
+  const idx = new Uint32Array(nu * nv * 6); let q = 0;
+  for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
+    const a = j * cols + i, b = a + 1, c = a + cols, d = c + 1;
+    if (!flip) { idx[q++] = a; idx[q++] = b; idx[q++] = c; idx[q++] = b; idx[q++] = d; idx[q++] = c; }
+    else { idx[q++] = a; idx[q++] = c; idx[q++] = b; idx[q++] = b; idx[q++] = c; idx[q++] = d; }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(P, 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(UV, 2));
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
+  g.computeVertexNormals();
+  const Nn = g.attributes.normal.array;
+  const norm = (k) => { const l = Math.hypot(Nn[k], Nn[k + 1], Nn[k + 2]) || 1; Nn[k] /= l; Nn[k + 1] /= l; Nn[k + 2] /= l; };
+  if (closeU && opt.seam !== false) {
+    for (let j = 0; j < rows; j++) {
+      const a = j * cols * 3, b = (j * cols + nu) * 3;
+      for (let c = 0; c < 3; c++) { const s = Nn[a + c] + Nn[b + c]; Nn[a + c] = s; Nn[b + c] = s; }
+      norm(a); norm(b);
+    }
+  }
+  for (const j of [0, nv]) {
+    const a0 = j * cols * 3; let deg = true;
+    for (let i = 1; i < cols && deg; i++) {
+      const b = (j * cols + i) * 3;
+      if (Math.abs(P[b] - P[a0]) + Math.abs(P[b + 1] - P[a0 + 1]) + Math.abs(P[b + 2] - P[a0 + 2]) > 1e-6) deg = false;
+    }
+    if (deg) {
+      let sx = 0, sy = 0, sz = 0;
+      for (let i = 0; i < cols; i++) { const b = (j * cols + i) * 3; sx += Nn[b]; sy += Nn[b + 1]; sz += Nn[b + 2]; }
+      const l = Math.hypot(sx, sy, sz) || 1;
+      for (let i = 0; i < cols; i++) { const b = (j * cols + i) * 3; Nn[b] = sx / l; Nn[b + 1] = sy / l; Nn[b + 2] = sz / l; }
+    }
+  }
+  g.userData.grid = { nu, nv, cols, rows };
+  return g;
+}
+
+function gridGroups(g, ranges) {
+  const { nu } = g.userData.grid;
+  g.clearGroups();
+  for (const [r0, r1, mi] of ranges) if (r1 > r0) g.addGroup(r0 * nu * 6, (r1 - r0) * nu * 6, mi);
+  return g;
+}
+
+function flipGeo(g) {
+  if (g.index) { const ix = g.index.array; for (let i = 0; i < ix.length; i += 3) { const t = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t; } }
+  const a = g.attributes.normal.array; for (let i = 0; i < a.length; i++) a[i] = -a[i];
+  return g;
+}
+
+function mirrorZGeo(g) {
+  const m = g.clone();
+  m.userData = { ...g.userData };
+  const p = m.attributes.position.array; for (let i = 2; i < p.length; i += 3) p[i] = -p[i];
+  const n = m.attributes.normal.array; for (let i = 2; i < n.length; i += 3) n[i] = -n[i];
+  const ix = m.index.array; for (let i = 0; i < ix.length; i += 3) { const t = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t; }
+  return m;
+}
+
+function orientUp(g) {
+  const p = g.attributes.position.array, n = g.attributes.normal.array;
+  let bi = 1, by = -Infinity;
+  for (let i = 1; i < p.length; i += 3) if (p[i] > by + 1e-7) { by = p[i]; bi = i; }
+  if (n[bi] < 0) flipGeo(g);
+  return g;
+}
+
+function sectionPoint(S, u, out) {
+  const a = u * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+  const ac = Math.abs(c), as = Math.abs(s);
+  let z, y;
+  if (s >= 0) {
+    if (c >= 0) { const e = 2 / S.nTO; z = S.zT + (S.zO - S.zT) * Math.pow(ac, e); y = S.yMO + (S.yT - S.yMO) * Math.pow(as, e); }
+    else { const e = 2 / S.nTI; z = S.zT - (S.zT - S.zI) * Math.pow(ac, e); y = S.yMI + (S.yT - S.yMI) * Math.pow(as, e); }
+  } else {
+    if (c < 0) { const e = 2 / S.nBI; z = S.zB - (S.zB - S.zI) * Math.pow(ac, e); y = S.yMI - (S.yMI - S.yB) * Math.pow(as, e); }
+    else { const e = 2 / S.nBO; z = S.zB + (S.zO - S.zB) * Math.pow(ac, e); y = S.yMO - (S.yMO - S.yB) * Math.pow(as, e); }
+  }
+  out[0] = z; out[1] = y;
+  return out;
+}
+function symSec(w, yT, yB, yM, nT, nB, zc = 0) {
+  return { zO: zc + w, zI: zc - w, zT: zc, zB: zc, yT, yB, yMO: yM, yMI: yM, nTO: nT, nTI: nT, nBO: nB, nBI: nB };
+}
+
+function capStations(x0, x1, nMid, o = {}) {
+  const { capA = 0, capB = 0, nCap = 8, mode = 's' } = o;
+  const key = mode === 'z' ? 'sz' : mode === 'y' ? 'sy' : 's';
+  const dir = Math.sign(x1 - x0) || -1, st = [];
+  if (capA > 0) for (let k = 0; k < nCap; k++) {
+    const ps = (k / nCap) * Math.PI / 2;
+    st.push({ x: x0 + dir * capA * (1 - Math.cos(ps)), [key]: Math.sin(ps) });
+  }
+  const xa = x0 + dir * capA, xb = x1 - dir * capB;
+  for (let k = 0; k <= nMid; k++) st.push({ x: lerp(xa, xb, k / nMid) });
+  if (capB > 0) for (let k = 1; k <= nCap; k++) {
+    const ps = (1 - k / nCap) * Math.PI / 2;
+    st.push({ x: x1 - dir * capB * (1 - Math.cos(ps)), [key]: Math.sin(ps) });
+  }
+  return st;
+}
+
+function loftGeo(stations, nu, sectionAt, opt = {}) {
+  const nv = stations.length - 1;
+  const cache = stations.map(st => sectionAt(st.sx !== undefined ? st.sx : st.x));
+  const p = [0, 0], pa = [0, 0], pb = [0, 0];
+  return gridGeo(nu, nv, (u, v, out) => {
+    const j = Math.round(v * nv), st = stations[j], S = cache[j];
+    sectionPoint(S, u, p);
+    let z = p[0], y = p[1];
+    if (st.d) {
+      const e = 1.5e-3;
+      sectionPoint(S, (u + e) % 1, pa); sectionPoint(S, (u - e + 1) % 1, pb);
+      let tz = pa[0] - pb[0], ty = pa[1] - pb[1];
+      const L = Math.hypot(tz, ty) || 1; tz /= L; ty /= L;
+      z += ty * st.d; y += -tz * st.d;
+    }
+    const s = st.s === undefined ? 1 : st.s;
+    const sz = st.sz === undefined ? s : st.sz, sy = st.sy === undefined ? s : st.sy;
+    if (sz !== 1 || sy !== 1) {
+      const zc = S.cz !== undefined ? S.cz : (S.zO + S.zI) / 2;
+      const yc = S.cy !== undefined ? S.cy : (S.yT + S.yB) / 2;
+      z = zc + (z - zc) * sz; y = yc + (y - yc) * sy;
+    }
+    out.set(st.x, y, z);
+  }, { closeU: true, flip: !!opt.flip });
+}
+
+function loftCustom(stations, nu, secFn, centerFn, opt = {}) {
+  const nv = stations.length - 1, p = [0, 0], c = [0, 0];
+  return gridGeo(nu, nv, (u, v, out) => {
+    const j = Math.round(v * nv), st = stations[j], x = st.sx !== undefined ? st.sx : st.x;
+    secFn(u, x, p);
+    const s = st.s === undefined ? 1 : st.s;
+    const sz = st.sz === undefined ? s : st.sz, sy = st.sy === undefined ? s : st.sy;
+    let z = p[0], y = p[1];
+    if (sz !== 1 || sy !== 1) { centerFn(x, c); z = c[0] + (z - c[0]) * sz; y = c[1] + (y - c[1]) * sy; }
+    out.set(st.x, y, z);
+  }, { closeU: true, flip: !!opt.flip, uvMode: opt.uvMode });
+}
+
+function stadium(u, zc, yb, yt, h, out, nArcFrac = 0.18) {
+  const fa = nArcFrac / 2;
+  const hFace = (1 - 2 * fa) / 2;
+  let t = u;
+  if (t < hFace) { const k = t / hFace; out[0] = zc + h; out[1] = lerp(yb + h, yt - h, k); return out; }
+  t -= hFace;
+  if (t < fa) { const a = (t / fa) * Math.PI; out[0] = zc + h * Math.cos(a); out[1] = yt - h + h * Math.sin(a); return out; }
+  t -= fa;
+  if (t < hFace) { const k = t / hFace; out[0] = zc - h; out[1] = lerp(yt - h, yb + h, k); return out; }
+  t -= hFace;
+  const a = Math.PI + (t / fa) * Math.PI; out[0] = zc + h * Math.cos(a); out[1] = yb + h + h * Math.sin(a); return out;
+}
+
+function plateX(x0, x1, nMid, sec, o = {}) {
+  const st = capStations(x0, x1, nMid, { capA: o.capA ?? 0.012, capB: o.capB ?? 0.012, nCap: o.nCap ?? 5, mode: 'z' });
+  return loftCustom(st, o.nu ?? 28, (u, x, out) => { const s = sec(x); return stadium(u, s.z, s.yb, s.yt, s.h, out); },
+    (x, c) => { const s = sec(x); c[0] = s.z; c[1] = (s.yb + s.yt) / 2; }, { flip: x1 > x0 });
+}
+
+function sweepGeo(points, nAlong, nAround, profile, o = {}) {
+  const curveObj = typeof points.getPointAt === 'function' ? points : new THREE.CatmullRomCurve3(points, !!o.closed, 'centripetal');
+  const P = [], T = [], N = [];
+  const hint = o.hint || V3(0, 1, 0);
+  for (let j = 0; j <= nAlong; j++) {
+    const t = j / nAlong;
+    P.push(curveObj.getPointAt(t)); T.push(curveObj.getTangentAt(t).normalize());
+  }
+  if (o.transport) {
+    let n = (typeof hint === 'function' ? hint(0) : hint).clone();
+    n.sub(T[0].clone().multiplyScalar(n.dot(T[0]))).normalize();
+    N.push(n.clone());
+    for (let j = 1; j <= nAlong; j++) {
+      const ax = new THREE.Vector3().crossVectors(T[j - 1], T[j]); const l = ax.length();
+      if (l > 1e-9) n.applyAxisAngle(ax.divideScalar(l), Math.atan2(l, T[j - 1].dot(T[j])));
+      n.sub(T[j].clone().multiplyScalar(n.dot(T[j]))).normalize();
+      N.push(n.clone());
+    }
+  } else {
+    for (let j = 0; j <= nAlong; j++) {
+      const h = (typeof hint === 'function' ? hint(j / nAlong) : hint).clone();
+      h.sub(T[j].clone().multiplyScalar(h.dot(T[j])));
+      if (h.lengthSq() < 1e-10) h.set(1, 0, 0);
+      N.push(h.normalize());
+    }
+  }
+  const B = T.map((t, j) => new THREE.Vector3().crossVectors(t, N[j]).normalize());
+  const g = gridGeo(nAround, nAlong, (u, v, out) => {
+    const j = Math.round(v * nAlong);
+    const [px, py] = profile(u, v);
+    out.copy(P[j]).addScaledVector(B[j], px).addScaledVector(N[j], py);
+  }, { closeU: o.closeProfile !== false, flip: o.flip !== undefined ? o.flip : true, uvMode: o.uvMode });
+  g.userData.curve = curveObj;
+  return g;
+}
+const ellipseProfile = (a, b, n = 2) => (u) => {
+  const t = u * Math.PI * 2, c = Math.cos(t), s = Math.sin(t);
+  return [a * Math.sign(c) * Math.pow(Math.abs(c), 2 / n), b * Math.sign(s) * Math.pow(Math.abs(s), 2 / n)];
+};
+
+function latheGeo(profile, nSeg, o = {}) {
+  const np = profile.length, a0 = o.phi0 || 0, span = o.span || Math.PI * 2;
+  return gridGeo(nSeg, np - 1, (u, v, out) => {
+    const k = Math.round(v * (np - 1)), a = profile[k][1], ph = a0 + u * span;
+    const r = profile[k][0] * (o.rMod ? o.rMod(ph, k) : 1);
+    out.set(r * Math.cos(ph), r * Math.sin(ph), a);
+  }, { closeU: span >= Math.PI * 2 - 1e-6, flip: !!o.flip, uvMode: o.uvMode || 'param' });
+}
+
+function naca(m, p, t, n = 36) {
+  const xs = []; for (let i = 0; i <= n; i++) xs.push(0.5 * (1 - Math.cos((i / n) * Math.PI)));
+  const yc = (x) => m === 0 ? 0 : x < p ? m / (p * p) * (2 * p * x - x * x) : m / ((1 - p) * (1 - p)) * ((1 - 2 * p) + 2 * p * x - x * x);
+  const dy = (x) => m === 0 ? 0 : x < p ? 2 * m / (p * p) * (p - x) : 2 * m / ((1 - p) * (1 - p)) * (p - x);
+  const yt = (x) => 5 * t * (0.2969 * Math.sqrt(x) - 0.1260 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4);
+  const up = [], lo = [];
+  for (const x of xs) {
+    const th = Math.atan(dy(x)), c = yc(x), h = Math.max(yt(x), 0.0012);
+    up.push([x - h * Math.sin(th), c + h * Math.cos(th)]);
+    lo.push([x + h * Math.sin(th), c - h * Math.cos(th)]);
+  }
+  const pts = [];
+  for (let i = n; i >= 0; i--) pts.push(up[i]);
+  for (let i = 1; i <= n; i++) pts.push(lo[i]);
+  return pts;
+}
+const invertProfile = (pts) => pts.map(([x, y]) => [x, -y]).reverse();
+
+function wingGeo(prof, z0, z1, nSpan, f) {
+  const np = prof.length;
+  const capL = f.cap ?? Math.min(0.006, Math.abs(z1 - z0) * 0.1), nC = 5, st = [];
+  const dz = Math.sign(z1 - z0);
+  for (let k = 0; k < nC; k++) { const ps = (k / nC) * Math.PI / 2; st.push([z0 + dz * capL * (1 - Math.cos(ps)), Math.sin(ps)]); }
+  for (let k = 0; k <= nSpan; k++) st.push([lerp(z0 + dz * capL, z1 - dz * capL, k / nSpan), 1]);
+  for (let k = 1; k <= nC; k++) { const ps = (1 - k / nC) * Math.PI / 2; st.push([z1 - dz * capL * (1 - Math.cos(ps)), Math.sin(ps)]); }
+  return gridGeo(np - 1, st.length - 1, (u, v, out) => {
+    const k = Math.round(u * (np - 1)), cx = prof[k][0];
+    const [z, sc] = st[Math.round(v * (st.length - 1))];
+    const cy = prof[k][1] * (f.thick ? f.thick(z) : 1) * Math.max(sc, 0.0);
+    const c = f.chord(z), a = f.aoa(z);
+    out.set(f.xle(z) + c * (-cx * Math.cos(a) + cy * Math.sin(a)), f.yle(z) + c * (cx * Math.sin(a) + cy * Math.cos(a)), z);
+  }, { closeU: false, flip: true, uvMode: f.uvMode });
+}
+
+function strutGeo(p0, p1, chord, thick, o = {}) {
+  const T = new THREE.Vector3().subVectors(p1, p0); const L = T.length(); T.normalize();
+  const cd = (o.chordDir || V3(1, 0, 0)).clone();
+  const C = cd.sub(T.clone().multiplyScalar(cd.dot(T))).normalize();
+  const Bn = new THREE.Vector3().crossVectors(T, C).normalize();
+  const capL = Math.min(thick * 0.55, L * 0.25), nCap = 5, nMid = o.nMid || 4;
+  const st = [];
+  for (let k = 0; k < nCap; k++) { const ps = (k / nCap) * Math.PI / 2; st.push({ d: capL * (1 - Math.cos(ps)), s: Math.sin(ps) }); }
+  for (let k = 0; k <= nMid; k++) st.push({ d: lerp(capL, L - capL, k / nMid), s: 1 });
+  for (let k = 1; k <= nCap; k++) { const ps = (1 - k / nCap) * Math.PI / 2; st.push({ d: L - capL * (1 - Math.cos(ps)), s: Math.sin(ps) }); }
+  const nv = st.length - 1;
+  const round = o.round;
+  return gridGeo(o.nA || 20, nv, (u, v, out) => {
+    const s = st[Math.round(v * nv)];
+    const t = u * Math.PI * 2, c = Math.cos(t), sn = Math.sin(t);
+    const a = 0.5 * chord * c, b = round ? 0.5 * thick * sn : 0.5 * thick * sn * (0.74 + 0.26 * c);
+    const tp = o.taper ? lerp(1, o.taper, s.d / L) : 1;
+    out.copy(p0).addScaledVector(T, s.d).addScaledVector(C, a * s.s * tp).addScaledVector(Bn, b * s.s * tp);
+  }, { closeU: true });
+}
+
+// ---- 03_textures.js ----
+function mkCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+let MAX_ANISO = 8;
+
+function canvasTex(c, srgb, repeat) {
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  t.anisotropy = MAX_ANISO;
+  if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; }
+  t.needsUpdate = true;
+  return t;
+}
+
+function makeCarbon() {
+  const S = 512, NT = 16, cell = S / NT;
+  const c1 = mkCanvas(S, S), c2 = mkCanvas(S, S), c3 = mkCanvas(S, S);
+  const x1 = c1.getContext('2d'), x2 = c2.getContext('2d'), x3 = c3.getContext('2d');
+  const i1 = x1.createImageData(S, S), i2 = x2.createImageData(S, S), i3 = x3.createImageData(S, S);
+  const R = rng(11), cr = []; for (let i = 0; i < NT * NT; i++) cr.push(R());
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const i = (x / cell) | 0, j = (y / cell) | 0;
+    const fx = (x % cell + 0.5) / cell, fy = (y % cell + 0.5) / cell;
+    const ph = (i + j) & 3, warp = ph < 2;
+    const across = warp ? fy : fx, along = warp ? fx : fy;
+    const k = warp ? ph : ph - 2;
+    const c = (across - 0.5) * 2;
+    const bump = Math.sqrt(Math.max(0.02, 1 - c * c * 0.94));
+    const sAcross = clamp(-c / bump * 0.42, -0.9, 0.9);
+    const sAlong = -0.22 * Math.cos(Math.PI * (k + along) / 2);
+    const fib = 0.5 + 0.5 * Math.sin((across * 9.0 + cr[j * NT + i] * 3.0) * Math.PI * 2);
+    const gap = sstep(0.86, 1.0, Math.abs(c));
+    let nx, ny;
+    if (warp) { nx = sAlong; ny = -sAcross; } else { nx = sAcross; ny = -sAlong; }
+    const nz = 1; const l = Math.hypot(nx, ny, nz);
+    const o = (y * S + x) * 4;
+    i2.data[o] = (nx / l * 0.5 + 0.5) * 255; i2.data[o + 1] = (ny / l * 0.5 + 0.5) * 255; i2.data[o + 2] = (nz / l * 0.5 + 0.5) * 255; i2.data[o + 3] = 255;
+    const base = (warp ? 1.0 : 0.82) * (0.86 + 0.14 * bump) * (0.93 + 0.07 * fib) * (1 - 0.45 * gap) * (0.95 + 0.1 * cr[j * NT + i]);
+    const v = 15 + 10 * base;
+    i1.data[o] = v; i1.data[o + 1] = v * 1.02; i1.data[o + 2] = v * 1.08; i1.data[o + 3] = 255;
+    const rg = 0.30 + 0.10 * (1 - fib) + 0.25 * gap;
+    i3.data[o] = i3.data[o + 1] = i3.data[o + 2] = rg * 255; i3.data[o + 3] = 255;
+  }
+  x1.putImageData(i1, 0, 0); x2.putImageData(i2, 0, 0); x3.putImageData(i3, 0, 0);
+  return { map: canvasTex(c1, true, true), normal: canvasTex(c2, false, true), rough: canvasTex(c3, false, true), tile: 0.068 };
+}
+
+function tileNoise(size, octaves, seed, base = 4) {
+  const R = rng(seed), out = new Float32Array(size * size);
+  let amp = 1, tot = 0;
+  for (let o = 0; o < octaves; o++) {
+    const g = base << o, lat = new Float32Array(g * g);
+    for (let i = 0; i < g * g; i++) lat[i] = R();
+    for (let y = 0; y < size; y++) {
+      const fy = y / size * g, iy = fy | 0, ty = fy - iy, sy = ty * ty * (3 - 2 * ty);
+      const r0 = (iy % g) * g, r1 = ((iy + 1) % g) * g;
+      for (let x = 0; x < size; x++) {
+        const fx = x / size * g, ix = fx | 0, tx = fx - ix, sx = tx * tx * (3 - 2 * tx);
+        const a = lat[r0 + ix % g], b = lat[r0 + (ix + 1) % g], c = lat[r1 + ix % g], d = lat[r1 + (ix + 1) % g];
+        out[y * size + x] += amp * ((a + (b - a) * sx) * (1 - sy) + (c + (d - c) * sx) * sy);
+      }
+    }
+    tot += amp; amp *= 0.55;
+  }
+  for (let i = 0; i < out.length; i++) out[i] /= tot;
+  return out;
+}
+
+function makeFloorTextures() {
+  const S = 512, n1 = tileNoise(S, 6, 3, 3), n2 = tileNoise(S, 4, 9, 8);
+  const c = mkCanvas(S, S), x = c.getContext('2d'), im = x.createImageData(S, S);
+  for (let i = 0; i < S * S; i++) {
+    const r = clamp(0.5 + (n1[i] - 0.5) * 1.6 + (n2[i] - 0.5) * 0.35, 0, 1);
+    im.data[i * 4] = r * 255; im.data[i * 4 + 1] = clamp(0.5 + (n2[i] - 0.5) * 1.2, 0, 1) * 255; im.data[i * 4 + 2] = n1[i] * 255; im.data[i * 4 + 3] = 255;
+  }
+  x.putImageData(im, 0, 0);
+  return canvasTex(c, false, true);
+}
+
+const FONT_MICRO = 'Michroma, "Saira", sans-serif';
+const FONT_SAIRA = 'Saira, "Segoe UI", sans-serif';
+const FONT_COND = '"Saira Extra Condensed", Saira, sans-serif';
+
+function star4(c, x, y, r) {
+  c.beginPath();
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 - Math.PI / 2, rr = k % 2 ? r * 0.28 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  c.closePath(); c.fill();
+}
+function hexPath(c, x, y, r) { c.beginPath(); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + Math.PI / 6; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); }
+function spaced(c, font, ls) { c.font = font; c.letterSpacing = ls + 'px'; }
+function word(c, txt, x, y) { c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(txt, x, y); }
+function wordW(c, txt) { return c.measureText(txt).width; }
+
+const LOGOS = {
+  noctis(P, S, h) {
+    const fs = h * 0.78; spaced(P, `400 ${fs}px ${FONT_MICRO}`, fs * 0.12);
+    const tw = wordW(P, 'NOCTIS') - fs * 0.12, e = h * 1.18, gap = h * 0.42;
+    const x0 = -(e + gap + tw) / 2, cx = x0 + e / 2;
+    S.save(); S.beginPath(); S.arc(cx, 0, e / 2, 0, Math.PI * 2); S.fill();
+    S.globalCompositeOperation = 'destination-out'; S.beginPath(); S.arc(cx + e * 0.25, -e * 0.10, e * 0.41, 0, Math.PI * 2); S.fill(); S.restore();
+    star4(S, cx + e * 0.20, -e * 0.16, e * 0.17);
+    word(P, 'NOCTIS', x0 + e + gap, h * 0.03);
+  },
+  korvex(P, S, h) {
+    const fs = h * 1.12; spaced(P, `italic 900 ${fs}px ${FONT_SAIRA}`, fs * 0.01);
+    const tw = wordW(P, 'KORVEX'), cw = h * 0.95, gap = h * 0.22, x0 = -(cw + gap + tw) / 2;
+    for (let k = 0; k < 2; k++) {
+      const ox = x0 + k * cw * 0.42;
+      S.beginPath(); S.moveTo(ox, -h * 0.46); S.lineTo(ox + cw * 0.30, -h * 0.46); S.lineTo(ox + cw * 0.58, 0);
+      S.lineTo(ox + cw * 0.30, h * 0.46); S.lineTo(ox, h * 0.46); S.lineTo(ox + cw * 0.28, 0); S.closePath(); S.fill();
+    }
+    word(P, 'KORVEX', x0 + cw + gap, h * 0.06);
+  },
+  lumera(P, S, h) {
+    const fs = h * 0.92; spaced(P, `300 ${fs}px ${FONT_SAIRA}`, fs * 0.34);
+    const tw = wordW(P, 'LUMERA') - fs * 0.34, e = h * 0.95, gap = h * 0.45, x0 = -(e + gap + tw) / 2;
+    S.lineWidth = h * 0.11; S.beginPath(); S.arc(x0 + e / 2, 0, e / 2 - S.lineWidth / 2, 0, Math.PI * 2); S.stroke();
+    S.beginPath(); S.arc(x0 + e / 2, 0, e * 0.15, 0, Math.PI * 2); S.fill();
+    word(P, 'LUMERA', x0 + e + gap, h * 0.04);
+  },
+  arventa(P, S, h) {
+    const fs = h * 0.95; spaced(P, `600 ${fs}px ${FONT_SAIRA}`, fs * 0.14);
+    const tw = wordW(P, 'ARVENTA') - fs * 0.14, e = h * 1.05, gap = h * 0.38, x0 = -(e + gap + tw) / 2;
+    S.beginPath(); S.moveTo(x0, h * 0.5); S.lineTo(x0 + e * 0.5, -h * 0.5); S.lineTo(x0 + e, h * 0.5); S.lineTo(x0 + e * 0.72, h * 0.5);
+    S.lineTo(x0 + e * 0.5, h * 0.02); S.lineTo(x0 + e * 0.28, h * 0.5); S.closePath(); S.fill();
+    word(P, 'ARVENTA', x0 + e + gap, h * 0.05);
+  },
+  solariq(P, S, h) {
+    const fs = h * 0.92; spaced(P, `700 ${fs}px ${FONT_SAIRA}`, fs * 0.06);
+    const tw = wordW(P, 'SOLARIQ'), e = h * 1.1, gap = h * 0.34, x0 = -(e + gap + tw) / 2, cx = x0 + e / 2;
+    S.beginPath(); S.arc(cx, 0, e * 0.26, 0, Math.PI * 2); S.fill();
+    S.lineWidth = h * 0.09; S.lineCap = 'round';
+    for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; S.beginPath(); S.moveTo(cx + Math.cos(a) * e * 0.36, Math.sin(a) * e * 0.36); S.lineTo(cx + Math.cos(a) * e * 0.5, Math.sin(a) * e * 0.5); S.stroke(); }
+    word(P, 'SOLARIQ', x0 + e + gap, h * 0.05);
+  },
+  tessara(P, S, h) {
+    const fs = h * 0.9; spaced(P, `500 ${fs}px ${FONT_SAIRA}`, fs * 0.24);
+    const tw = wordW(P, 'TESSARA') - fs * 0.24, r = h * 0.26, e = r * 3.6, gap = h * 0.32, x0 = -(e + gap + tw) / 2;
+    const hx = [[x0 + r, -r * 0.88], [x0 + r * 2.73, -r * 0.88], [x0 + r * 1.86, r * 0.62]];
+    for (const [a, b] of hx) { hexPath(S, a, b, r * 0.92); S.fill(); }
+    word(P, 'TESSARA', x0 + e + gap, h * 0.04);
+  },
+  petryx(P, S, h) {
+    const fs = h * 1.08; spaced(P, `italic 800 ${fs}px ${FONT_SAIRA}`, fs * 0.03);
+    const tw = wordW(P, 'PETRYX'), e = h * 0.72, gap = h * 0.28, x0 = -(e + gap + tw) / 2, cx = x0 + e / 2;
+    S.beginPath(); S.moveTo(cx, -h * 0.52); S.bezierCurveTo(cx + e * 0.55, -h * 0.05, cx + e * 0.55, h * 0.48, cx, h * 0.48);
+    S.bezierCurveTo(cx - e * 0.55, h * 0.48, cx - e * 0.55, -h * 0.05, cx, -h * 0.52); S.fill();
+    word(P, 'PETRYX', x0 + e + gap, h * 0.06);
+  },
+  num(P, S, h, txt = '42') {
+    const fs = h * 1.32; spaced(P, `italic 900 ${fs}px ${FONT_COND}`, fs * 0.02); spaced(S, `italic 900 ${fs}px ${FONT_COND}`, fs * 0.02);
+    const tw = wordW(P, txt);
+    S.lineWidth = h * 0.10; S.lineJoin = 'round'; S.textBaseline = 'middle'; S.textAlign = 'left';
+    S.strokeText(txt, -tw / 2, h * 0.06);
+    word(P, txt, -tw / 2, h * 0.06);
+  },
+  nx(P, S, h) {
+    const fs = h; spaced(P, `400 ${fs}px ${FONT_MICRO}`, fs * 0.1); spaced(S, `400 ${fs}px ${FONT_MICRO}`, fs * 0.1);
+    const t1 = 'NX', t2 = '-25', w1 = wordW(P, t1), w2 = wordW(S, t2), x0 = -(w1 + w2) / 2;
+    word(P, t1, x0, h * 0.04); word(S, t2, x0 + w1, h * 0.04);
+  },
+  mark(P, S, h) {
+    const e = h;
+    S.save(); S.beginPath(); S.arc(0, 0, e / 2, 0, Math.PI * 2); S.fill();
+    S.globalCompositeOperation = 'destination-out'; S.beginPath(); S.arc(e * 0.25, -e * 0.10, e * 0.41, 0, Math.PI * 2); S.fill(); S.restore();
+    star4(S, e * 0.20, -e * 0.16, e * 0.17);
+  }
+};
+
+class MaskSheet {
+  constructor(w, h, toPx, pxPerM) {
+    this.w = w; this.h = h; this.toPx = toPx; this.ppm = pxPerM;
+    this.P = mkCanvas(w, h).getContext('2d'); this.S = mkCanvas(w, h).getContext('2d');
+    for (const c of [this.P, this.S]) { c.fillStyle = '#fff'; c.strokeStyle = '#fff'; }
+  }
+  draw(name, a, b, hm, o = {}) {
+    const [px, py] = this.toPx(a, b), h = hm * this.ppm;
+    for (const c of [this.P, this.S]) {
+      c.save(); c.translate(px, py); if (o.rot) c.rotate(o.rot); if (o.mirror) c.scale(-1, 1); if (o.sx) c.scale(o.sx, 1);
+      c.fillStyle = '#fff'; c.strokeStyle = '#fff';
+    }
+    LOGOS[name](this.P, this.S, h, o.txt);
+    for (const c of [this.P, this.S]) { c.letterSpacing = '0px'; c.restore(); }
+  }
+  texture() {
+    const { w, h } = this, a = this.P.getImageData(0, 0, w, h).data, b = this.S.getImageData(0, 0, w, h).data;
+    const out = new Uint8Array(w * h * 2);
+    for (let y = 0; y < h; y++) {
+      const src = y * w * 4, dst = (h - 1 - y) * w * 2;
+      for (let x = 0; x < w; x++) { out[dst + x * 2] = a[src + x * 4 + 3]; out[dst + x * 2 + 1] = b[src + x * 4 + 3]; }
+    }
+    const t = new THREE.DataTexture(out, w, h, THREE.RGFormat, THREE.UnsignedByteType);
+    t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
+    t.anisotropy = MAX_ANISO; t.needsUpdate = true;
+    return t;
+  }
+}
+
+const LV = {
+  side: { x0: -2.70, x1: 3.10, y0: 0.0, y1: 1.0 },
+  top: { x0: -2.70, x1: 3.10, z0: -1.0, z1: 1.0 },
+  back: { z0: -1.0, z1: 1.0, y0: 0.0, y1: 1.0 }
+};
+
+function makeLiveryMasks() {
+  const s = LV.side, sw = 4096, sppm = sw / (s.x1 - s.x0), sh = Math.round((s.y1 - s.y0) * sppm / 2) * 2;
+  const sideMap = (x, y) => [(x - s.x0) * sppm, (s.y1 - y) * sppm];
+  const L = new MaskSheet(sw, sh, sideMap, sppm), Rr = new MaskSheet(sw, sh, sideMap, sppm);
+  const both = (name, x, y, hm, o = {}) => { L.draw(name, x, y, hm, o); Rr.draw(name, x, y, hm, { ...o, mirror: true }); };
+  both('noctis', -1.02, 0.648, 0.052);
+  both('korvex', -0.42, 0.468, 0.060);
+  both('lumera', 1.00, 0.330, 0.032);
+  both('num', 2.08, 0.262, 0.074);
+  both('arventa', 0.16, 0.866, 0.020);
+  both('tessara', 2.70, 0.082, 0.026);
+  both('petryx', -2.40, 0.640, 0.050);
+  both('nx', -2.40, 0.505, 0.030);
+  both('mark', -2.40, 0.795, 0.070);
+  both('num', -1.10, 0.838, 0.062);
+
+  const t = LV.top, tw = 4096, tppm = tw / (t.x1 - t.x0), th = Math.round((t.z1 - t.z0) * tppm / 2) * 2;
+  const T = new MaskSheet(tw, th, (x, z) => [(x - t.x0) * tppm, (z - t.z0) * tppm], tppm);
+  T.draw('num', 2.56, 0.0, 0.088, { rot: -Math.PI / 2 });
+  T.draw('noctis', 2.05, 0.0, 0.034, { rot: -Math.PI / 2 });
+  T.draw('solariq', -0.20, 0.465, 0.046);
+  T.draw('solariq', -0.20, -0.465, 0.046, { rot: Math.PI });
+  T.draw('solariq', 0.46, 0.0, 0.030, { rot: -Math.PI / 2 });
+  T.draw('arventa', -2.268, 0.0, 0.050, { rot: Math.PI / 2 });
+  T.draw('korvex', 2.532, 0.60, 0.036, { rot: -Math.PI / 2 });
+  T.draw('korvex', 2.532, -0.60, 0.036, { rot: -Math.PI / 2 });
+
+  const b = LV.back, bw = 2048, bppm = bw / (b.z1 - b.z0), bh = Math.round((b.y1 - b.y0) * bppm / 2) * 2;
+  const B = new MaskSheet(bw, bh, (z, y) => [(z - b.z0) * bppm, (b.y1 - y) * bppm], bppm);
+  B.draw('noctis', 0.0, 0.868, 0.058);
+  B.draw('num', 0.0, 0.372, 0.040);
+
+  return { sideL: L.texture(), sideR: Rr.texture(), top: T.texture(), back: B.texture() };
+}
+
+const TYRE_R0 = 0.21, TYRE_R1 = 0.37;
+function makeTyreTextures(compound) {
+  const W = 4096, H = 512, ppmV = H / (TYRE_R1 - TYRE_R0);
+  const rToY = (r) => (1 - (r - TYRE_R0) / (TYRE_R1 - TYRE_R0)) * H;
+  const c = mkCanvas(W, H), x = c.getContext('2d');
+  const g = mkCanvas(W, H), y = g.getContext('2d');
+  x.fillStyle = '#1d1d1e'; x.fillRect(0, 0, W, H);
+  y.fillStyle = 'rgb(150,150,150)'; y.fillRect(0, 0, W, H);
+  y.fillStyle = 'rgb(205,205,205)'; y.fillRect(0, 0, W, rToY(0.343));
+  x.fillStyle = compound.color; x.fillRect(0, rToY(0.312), W, rToY(0.304) - rToY(0.312));
+  y.fillStyle = 'rgb(110,110,110)'; y.fillRect(0, rToY(0.312), W, rToY(0.304) - rToY(0.312));
+  const ppmU = W / (2 * Math.PI * 0.268), sy = ppmV / ppmU;
+  const text = (txt, u, r, hm, font, color, ls = 0) => {
+    for (const [ctx, col] of [[x, color], [y, 'rgb(96,96,96)']]) {
+      ctx.save(); ctx.translate(u * W, rToY(r)); ctx.scale(1, sy);
+      ctx.font = font.replace('$', (hm * ppmU).toFixed(1)); ctx.letterSpacing = (ls * hm * ppmU).toFixed(1) + 'px';
+      ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 0);
+      ctx.restore();
+    }
+  };
+  for (const u0 of [0.125, 0.625]) {
+    text('VELTRO', u0, 0.272, 0.040, `italic 800 $px ${FONT_SAIRA}`, '#ededeb', 0.04);
+    text(compound.name, u0 + 0.155, 0.274, 0.024, `700 $px ${FONT_SAIRA}`, compound.color, 0.18);
+    text('STRADA RACE · ' + compound.size, u0 + 0.30, 0.270, 0.012, `500 $px ${FONT_SAIRA}`, '#bdbdbb', 0.2);
+    text(compound.code, u0 - 0.10, 0.274, 0.022, `800 $px ${FONT_COND}`, compound.color, 0.06);
+  }
+  const map = canvasTex(c, true), rough = canvasTex(g, false);
+  return { map, rough };
+}
+
+function makeHeatTint() {
+  const c = mkCanvas(4, 256), x = c.getContext('2d');
+  for (let y = 0; y < 256; y++) {
+    const v = 1 - (y + 0.5) / 256, t = v < 0.45 ? lerp(1.0, 0.12, v / 0.45) : 0.12;
+    const g = Math.round(t * 255); x.fillStyle = `rgb(${g},${g},${g})`; x.fillRect(0, y, 4, 1);
+  }
+  return canvasTex(c, false);
+}
+
+function makeCoverTexture() {
+  const S = 1024, c = mkCanvas(S, S), x = c.getContext('2d'), m = S / 2;
+  x.fillStyle = '#0c0d10'; x.fillRect(0, 0, S, S);
+  const g = x.createRadialGradient(m, m, S * 0.05, m, m, S * 0.5);
+  g.addColorStop(0, '#15171c'); g.addColorStop(1, '#0a0b0d'); x.fillStyle = g; x.beginPath(); x.arc(m, m, m, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = '#ff4f1a'; x.lineWidth = S * 0.012; x.beginPath(); x.arc(m, m, m * 0.905, 0, Math.PI * 2); x.stroke();
+  x.strokeStyle = '#c9a14a'; x.lineWidth = S * 0.003; x.beginPath(); x.arc(m, m, m * 0.88, 0, Math.PI * 2); x.stroke();
+  x.fillStyle = '#d8d9dc'; x.font = `600 ${S * 0.040}px ${FONT_SAIRA}`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  const txt = 'NOCTIS  RACING  ·  NX-25  ·  ';
+  const chars = (txt + txt).split('');
+  const R = m * 0.79; let ang = -Math.PI / 2;
+  for (const ch of chars) { const w = x.measureText(ch).width + S * 0.006; x.save(); x.translate(m + Math.cos(ang) * R, m + Math.sin(ang) * R); x.rotate(ang + Math.PI / 2); x.fillText(ch, 0, 0); x.restore(); ang += w / R; if (ang > Math.PI * 1.5 - 0.02) break; }
+  x.fillStyle = 'rgba(255,255,255,0.05)';
+  for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2; x.save(); x.translate(m, m); x.rotate(a); x.fillRect(m * 0.30, -S * 0.004, m * 0.36, S * 0.008); x.restore(); }
+  return canvasTex(c, true);
+}
+
+// ---- 04_materials.js ----
+const LIVERY_GLSL = /* glsl */`
+uniform sampler2D tSideL; uniform sampler2D tSideR; uniform sampler2D tTop; uniform sampler2D tBack;
+uniform vec4 uSideRect; uniform vec4 uTopRect; uniform vec4 uBackRect;
+uniform float uMode; uniform vec2 uLogoY;
+uniform vec3 cBase; uniform vec3 cAccA; uniform vec3 cAccB; uniform vec3 cGold; uniform vec3 cInkL; uniform vec3 cInkD;
+float lvSlot = 0.0;
+float lvIn(float d) { float w = max(fwidth(d), 1e-5); return clamp(0.5 + d / w, 0.0, 1.0); }
+float lvBand(float d, float hw) { float w = max(fwidth(d), 1e-5); return clamp(0.5 + (hw - abs(d)) / w, 0.0, 1.0); }
+vec3 liveryColor(vec3 P, vec3 N, inout float met, inout float rgh) {
+  float az = abs(P.z);
+  float acc = 0.0, pin = 0.0;
+  if (uMode > 1.5) acc = 1.0;
+  else if (uMode < 0.5) {
+    float swk = pow(smoothstep(-1.78, 0.72, P.x), 1.28);
+    float sw = 0.07 + mix(0.36, 0.56, smoothstep(0.285, 0.335, az)) * swk;
+    float fwd = smoothstep(0.62, 0.95, P.x);
+    sw = mix(sw, 0.318 - 0.10 * (P.x - 0.95), fwd);
+    float dS = sw - P.y;
+    float xn = 2.24 - 1.35 * (P.y - 0.15) + 0.55 * smoothstep(0.02, 0.16, az);
+    float dN = P.x - xn;
+    float ws = mix(0.016, 0.050, smoothstep(-0.30, -1.95, P.x));
+    float spine = lvIn(ws - az) * lvIn(-0.22 - P.x) * lvIn(P.y - 0.47) * smoothstep(0.30, 0.62, N.y);
+    acc = max(max(lvIn(dS), lvIn(dN)), spine);
+    pin = max(lvBand(dS + 0.021, 0.0032), lvBand(dN + 0.024, 0.0032) * step(0.18, P.y + 0.0 * az));
+    pin *= 1.0 - spine;
+  }
+  vec3 accCol = mix(cAccB, cAccA, smoothstep(-1.9, 1.2, P.x));
+  vec3 col = mix(cBase, accCol, acc);
+  met = mix(met, 0.0, acc); rgh = mix(rgh, 0.24, acc);
+  col = mix(col, cGold, pin); met = mix(met, 1.0, pin); rgh = mix(rgh, 0.30, pin);
+  if (uMode < 0.5) {
+    float zone = lvIn(P.x + 0.93) * lvIn(-0.47 - P.x) * smoothstep(0.55, 0.8, N.y);
+    float zz = (az - 0.392) / 0.068;
+    float ends = 1.0 - smoothstep(0.78, 1.0, abs(zz));
+    float f = (P.x + 0.93) / 0.032;
+    float fw = max(fwidth(f), 1e-4) * 1.2;
+    float fr = fract(f);
+    float slot = smoothstep(0.30 - fw, 0.30 + fw, fr) * (1.0 - smoothstep(0.62 - fw, 0.62 + fw, fr));
+    float lip = smoothstep(0.62 - fw, 0.62 + fw, fr) * (1.0 - smoothstep(0.74 - fw, 0.74 + fw, fr));
+    float fade = 1.0 - smoothstep(0.25, 0.5, fw);
+    lvSlot = slot * zone * ends * fade;
+    col = mix(col, vec3(0.0015), lvSlot);
+    col += lip * zone * ends * fade * 0.010;
+  }
+  vec3 an = abs(N);
+  float wS = pow(an.z, 6.0), wT = pow(an.y, 6.0), wX = pow(an.x, 6.0);
+  float sum = wS + wT + wX + 1e-5;
+  vec2 uvS = vec2((P.x - uSideRect.x) / (uSideRect.y - uSideRect.x), (P.y - uSideRect.z) / (uSideRect.w - uSideRect.z));
+  vec2 lS = mix(texture2D(tSideR, uvS).rg, texture2D(tSideL, uvS).rg, step(0.0, N.z));
+  float inY = step(uLogoY.x, P.y) * step(P.y, uLogoY.y);
+  vec2 uvT = vec2((P.x - uTopRect.x) / (uTopRect.y - uTopRect.x), (uTopRect.w - P.z) / (uTopRect.w - uTopRect.z));
+  vec2 lT = texture2D(tTop, uvT).rg * step(0.0, N.y) * inY;
+  vec2 uvB = vec2((P.z - uBackRect.x) / (uBackRect.y - uBackRect.x), (P.y - uBackRect.z) / (uBackRect.w - uBackRect.z));
+  vec2 lB = texture2D(tBack, uvB).rg * step(N.x, 0.0) * inY;
+  vec2 ink = (lS * wS + lT * wT + lB * wX) / sum;
+  vec3 ink1 = mix(cInkL, cInkD, acc);
+  vec3 ink2 = mix(accCol, cInkL, acc);
+  col = mix(col, ink1, ink.r); col = mix(col, ink2, ink.g);
+  float ia = max(ink.r, ink.g);
+  met = mix(met, 0.0, ia); rgh = mix(rgh, 0.32, ia);
+  return col;
+}
+`;
+
+const AO_VARYINGS = 'varying float vAO;\nvarying vec3 vCarPos;\nvarying vec3 vCarNrm;\n';
+
+function patchCarMaterial(mat, livery) {
+  const aoAmt = { value: 1.0 };
+  mat.userData.aoAmt = aoAmt;
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uAOAmt = aoAmt;
+    if (livery) for (const k in livery) sh.uniforms[k] = livery[k];
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute float ao;\n' + AO_VARYINGS)
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAO = ao;\nvCarPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvCarNrm = normalize(mat3(modelMatrix) * objectNormal);');
+    let f = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + AO_VARYINGS + 'uniform float uAOAmt;\n' + (livery ? LIVERY_GLSL : ''));
+    if (livery) {
+      f = f.replace('#include <color_fragment>', '#include <color_fragment>\nfloat lvMet = metalness; float lvRgh = roughness;\ndiffuseColor.rgb = liveryColor(vCarPos, normalize(vCarNrm), lvMet, lvRgh);')
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = lvRgh;')
+        .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = lvMet;')
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat *= 1.0 - lvSlot;\n#endif\nmaterial.roughness = mix(material.roughness, 0.9, lvSlot);');
+    }
+    const aoChunk = THREE.ShaderChunk.aomap_fragment
+      .replace('#ifdef USE_AOMAP', '#if 1')
+      .replace(/float ambientOcclusion = [^;]*;/, 'float ambientOcclusion = mix(1.0, clamp(vAO, 0.0, 1.0), uAOAmt);');
+    f = f.replace('#include <aomap_fragment>', aoChunk);
+    sh.fragmentShader = f;
+  };
+  mat.customProgramCacheKey = () => (livery ? 'car-livery-3' : 'car-ao-3');
+  return mat;
+}
+
+function lin(hex) { return new THREE.Color(hex); }
+
+function buildMaterials(tex) {
+  const carbon = tex.carbon;
+  const rep = 1 / carbon.tile;
+  const carbonMaps = (repScale = 1) => {
+    const m = carbon.map.clone(), n = carbon.normal.clone(), r = carbon.rough.clone();
+    for (const t of [m, n, r]) { t.repeat.set(rep * repScale, rep * repScale); t.needsUpdate = true; }
+    return { map: m, normalMap: n, roughnessMap: r };
+  };
+  const liv = (mode, logoY = [0.0, 0.79]) => ({
+    tSideL: { value: tex.masks.sideL }, tSideR: { value: tex.masks.sideR }, tTop: { value: tex.masks.top }, tBack: { value: tex.masks.back },
+    uSideRect: { value: new THREE.Vector4(LV.side.x0, LV.side.x1, LV.side.y0, LV.side.y1) },
+    uTopRect: { value: new THREE.Vector4(LV.top.x0, LV.top.x1, LV.top.z0, LV.top.z1) },
+    uBackRect: { value: new THREE.Vector4(LV.back.z0, LV.back.z1, LV.back.y0, LV.back.y1) },
+    uMode: { value: mode }, uLogoY: { value: new THREE.Vector2(logoY[0], logoY[1]) },
+    cBase: { value: lin('#0d1322') }, cAccA: { value: lin('#ff4d16') }, cAccB: { value: lin('#c8102e') },
+    cGold: { value: lin('#c9a14a') }, cInkL: { value: lin('#f1f1ee') }, cInkD: { value: lin('#08090c') }
+  });
+  const paint = (mode, logoY) => patchCarMaterial(new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, metalness: 0.45, roughness: 0.36, clearcoat: 1.0, clearcoatRoughness: 0.035, envMapIntensity: 1.0
+  }), liv(mode, logoY));
+
+  const M = {
+    paint: paint(0, [0.0, 0.79]),
+    paintBase: paint(1, [0.0, 0.79]),
+    paintHalo: paint(1, [0.80, 1.2]),
+    paintWing: paint(1, [0.0, 1.2]),
+    paintAccent: paint(2, [0.0, 1.2]),
+    carbon: patchCarMaterial(new THREE.MeshPhysicalMaterial({
+      color: 0xd0d0d0, ...carbonMaps(), normalScale: new THREE.Vector2(0.6, 0.6), metalness: 0.2, roughness: 1.0,
+      clearcoat: 1.0, clearcoatRoughness: 0.06
+    })),
+    carbonSatin: patchCarMaterial(new THREE.MeshPhysicalMaterial({
+      color: 0x8c8c8c, ...carbonMaps(), normalScale: new THREE.Vector2(0.45, 0.45), metalness: 0.2, roughness: 1.3,
+      clearcoat: 0.3, clearcoatRoughness: 0.3
+    })),
+    black: patchCarMaterial(new THREE.MeshStandardMaterial({ color: lin('#050506'), roughness: 0.85, metalness: 0.0, side: THREE.DoubleSide })),
+    foam: patchCarMaterial(new THREE.MeshPhysicalMaterial({ color: lin('#141518'), roughness: 0.92, sheen: 1.0, sheenRoughness: 0.6, sheenColor: lin('#3a3d44') })),
+    rimMetal: patchCarMaterial(new THREE.MeshPhysicalMaterial({ color: lin('#2b2e33'), metalness: 1.0, roughness: 0.32, clearcoat: 0.4, clearcoatRoughness: 0.12 })),
+    machined: patchCarMaterial(new THREE.MeshPhysicalMaterial({ color: lin('#9a9da3'), metalness: 1.0, roughness: 0.22 })),
+    nut: patchCarMaterial(new THREE.MeshPhysicalMaterial({ color: lin('#ff6a2a'), metalness: 1.0, roughness: 0.28 })),
+    nutRing: patchCarMaterial(new THREE.MeshPhysicalMaterial({ color: lin('#d4af5a'), metalness: 1.0, roughness: 0.25 })),
+    cover: patchCarMaterial(new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: tex.cover, metalness: 0.2, roughness: 0.35, clearcoat: 1.0, clearcoatRoughness: 0.04 })),
+    mirror: patchCarMaterial(new THREE.MeshPhysicalMaterial({ color: lin('#e8ecf2'), metalness: 1.0, roughness: 0.02 })),
+    titanium: patchCarMaterial(new THREE.MeshPhysicalMaterial({
+      color: lin('#8e8679'), metalness: 1.0, roughness: 0.34, iridescence: 1.0, iridescenceIOR: 1.9, iridescenceThicknessRange: [35, 115], iridescenceThicknessMap: tex.heat
+    })),
+    led: patchCarMaterial(new THREE.MeshPhysicalMaterial({ color: lin('#2a0204'), emissive: lin('#ff1426'), emissiveIntensity: 3.2, roughness: 0.2, clearcoat: 1.0 })),
+    fluoro: patchCarMaterial(new THREE.MeshPhysicalMaterial({ color: lin('#e6ff1f'), emissive: lin('#c8f000'), emissiveIntensity: 0.10, roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.1 })),
+    lens: patchCarMaterial(new THREE.MeshPhysicalMaterial({ color: lin('#08080a'), metalness: 0.0, roughness: 0.05, clearcoat: 1.0 })),
+    plank: patchCarMaterial(new THREE.MeshStandardMaterial({ color: lin('#6f5f45'), roughness: 0.8 })),
+    tyreF: null, tyreR: null
+  };
+  const tyre = (t) => patchCarMaterial(new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, map: t.map, roughnessMap: t.rough, roughness: 1.0, metalness: 0.0, sheen: 0.35, sheenRoughness: 0.75, sheenColor: lin('#2a2a2a')
+  }));
+  M.tyreF = tyre(tex.tyreF); M.tyreR = tyre(tex.tyreR);
+  return M;
+}
+
+// ---- 05_studio.js ----
+function buildEnvironment(renderer) {
+  const es = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.BoxGeometry(34, 14, 34), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.006, 0.0065, 0.0075), side: THREE.BackSide }));
+  room.position.y = 6.5; es.add(room);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(34, 34), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.016, 0.017, 0.019) }));
+  fl.rotation.x = -Math.PI / 2; fl.position.y = -0.02; es.add(fl);
+  const panel = (w, h, pos, look, intensity, tint = [1, 1, 1], round = false) => {
+    const g = round ? new THREE.CircleGeometry(w / 2, 48) : new THREE.PlaneGeometry(w, h);
+    const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(tint[0] * intensity, tint[1] * intensity, tint[2] * intensity), side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(g, m); mesh.position.set(...pos); mesh.lookAt(new THREE.Vector3(...look)); es.add(mesh);
+    return mesh;
+  };
+  for (const z of [-1.25, 0, 1.25]) panel(9.0, 1.0, [0.2, 5.2, z], [0.2, 0, z], 5.2, [1.0, 0.985, 0.96]);
+  for (const s of [-1, 1]) {
+    panel(11, 0.34, [0.3, 0.95, s * 5.2], [0.3, 0.95, 0], 9.0, [0.96, 0.98, 1.0]);
+    panel(11, 0.24, [0.3, 2.55, s * 5.6], [0.3, 0.8, 0], 6.5, [1.0, 0.98, 0.95]);
+  }
+  panel(4.2, 1.8, [8.5, 1.6, 0], [0, 0.4, 0], 2.4, [1.0, 0.97, 0.93]);
+  panel(6.0, 2.2, [-8.0, 2.0, 0], [0, 0.6, 0], 3.6, [0.92, 0.96, 1.0]);
+  panel(7.0, 0.30, [-6.2, 0.85, 0], [0, 0.85, 0], 6.0, [1.0, 1.0, 1.0]);
+  panel(7.0, 0.30, [6.6, 0.75, 0], [0, 0.75, 0], 4.0, [1.0, 1.0, 1.0]);
+  panel(1.6, 6.0, [-4.5, 3.2, -6.5], [0, 0.5, 0], 3.0, [1.0, 0.82, 0.62]);
+  panel(1.6, 6.0, [5.5, 3.2, 6.5], [0, 0.5, 0], 1.8, [0.78, 0.88, 1.0]);
+  panel(2.6, 2.6, [-2.0, 6.5, 3.0], [0, 0, 0], 3.0, [1, 1, 1], true);
+
+  const cubeRT = new THREE.WebGLCubeRenderTarget(512, { type: THREE.HalfFloatType, generateMipmaps: false });
+  const cam = new THREE.CubeCamera(0.05, 60, cubeRT);
+  cam.position.set(0.2, 0.55, 0);
+  cam.update(renderer, es);
+  const pm = new THREE.PMREMGenerator(renderer);
+  const env = pm.fromCubemap(cubeRT.texture).texture;
+  pm.dispose(); cubeRT.dispose();
+  es.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+  return env;
+}
+
+const BG = { horizon: new THREE.Color(0.0060, 0.0064, 0.0074), top: new THREE.Color(0.0008, 0.0009, 0.0011), glow: new THREE.Color(0.010, 0.010, 0.012) };
+BG.floorFar = BG.horizon.clone().add(BG.glow.clone().multiplyScalar(0.6));
+
+function buildBackdrop() {
+  const m = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false,
+    uniforms: { cH: { value: BG.horizon }, cT: { value: BG.top }, cG: { value: BG.glow } },
+    vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); vec4 p = modelViewMatrix * vec4(position,1.0); gl_Position = projectionMatrix * p; }`,
+    fragmentShader: `uniform vec3 cH; uniform vec3 cT; uniform vec3 cG; varying vec3 vD;
+      void main(){ float y = vD.y; vec3 c = mix(cH, cT, smoothstep(0.0, 0.55, y));
+        c += cG * exp(-pow(max(y, 0.0) * 7.0, 2.0)) * 0.6;
+        gl_FragColor = vec4(c, 1.0); }`
+  });
+  const s = new THREE.Mesh(new THREE.SphereGeometry(70, 64, 32), m);
+  s.frustumCulled = false; s.renderOrder = -10;
+  return s;
+}
+
+class StudioFloor {
+  constructor(renderer, noiseTex) {
+    this.renderer = renderer;
+    this.aoRect = new THREE.Vector4(-4.6, -4.6, 9.2, 9.2);
+    this.U = {
+      tAO: { value: null }, uAORect: { value: this.aoRect },
+      tRefl: { value: null }, tReflBlur: { value: null }, tReflDepth: { value: null },
+      uReflMat: { value: new THREE.Matrix4() }, uVirtView: { value: new THREE.Matrix4() }, uInvProj: { value: new THREE.Matrix4() },
+      uReflOn: { value: 0 }, uReflStr: { value: 0.9 }, uBlurK: { value: 2.2 },
+      uFadeColor: { value: BG.floorFar }, uFade: { value: new THREE.Vector2(5.5, 17.0) },
+      uPool: { value: new THREE.Vector4(0.2, 0.0, 4.6, 0.05) }, tNoise: { value: noiseTex }
+    };
+    const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(0.0072, 0.0076, 0.0085), roughness: 0.30, metalness: 0.0 });
+    const U = this.U;
+    mat.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, U);
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nuniform mat4 uReflMat; uniform mat4 uVirtView;\nvarying vec3 vWP; varying vec4 vRU; varying vec3 vVV;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvec4 wp4 = modelMatrix * vec4(transformed, 1.0); vWP = wp4.xyz; vRU = uReflMat * wp4; vVV = (uVirtView * wp4).xyz;');
+      let f = sh.fragmentShader.replace('#include <common>', `#include <common>
+        uniform sampler2D tAO; uniform vec4 uAORect; uniform sampler2D tRefl; uniform sampler2D tReflBlur; uniform sampler2D tReflDepth;
+        uniform mat4 uInvProj; uniform float uReflOn; uniform float uReflStr; uniform float uBlurK; uniform vec3 uFadeColor; uniform vec2 uFade;
+        uniform vec4 uPool; uniform sampler2D tNoise;
+        varying vec3 vWP; varying vec4 vRU; varying vec3 vVV;
+        float floorAO() { vec2 q = (vWP.xz - uAORect.xy) / uAORect.zw; if (any(lessThan(q, vec2(0.0))) || any(greaterThan(q, vec2(1.0)))) return 1.0; return texture2D(tAO, q).r; }
+        float floorPool() { vec2 d = vWP.xz - uPool.xy; float r2 = dot(d, d); return mix(uPool.w, 1.0, exp(-r2 / (uPool.z * uPool.z))); }
+      `);
+      f = f.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        vec3 nz = texture2D(tNoise, vWP.xz * 0.11).rgb; vec3 nz2 = texture2D(tNoise, vWP.xz * 0.53 + 0.37).rgb;
+        roughnessFactor = clamp(roughnessFactor * (0.78 + 0.5 * nz.r) + (nz2.g - 0.5) * 0.08, 0.12, 0.9);`);
+      f = f.replace('#include <color_fragment>', `#include <color_fragment>
+        diffuseColor.rgb *= 0.85 + 0.3 * texture2D(tNoise, vWP.xz * 0.07 + 0.11).b;`);
+      const aoChunk = THREE.ShaderChunk.aomap_fragment.replace('#ifdef USE_AOMAP', '#if 1')
+        .replace(/float ambientOcclusion = [^;]*;/, 'float ambientOcclusion = floorAO();');
+      f = f.replace('#include <aomap_fragment>', aoChunk + '\n{ float pl = floorPool(); reflectedLight.indirectDiffuse *= pl; reflectedLight.indirectSpecular *= mix(pl, 1.0, 0.35); }');
+      f = f.replace('#include <opaque_fragment>', `{
+          vec3 V = normalize(cameraPosition - vWP);
+          float fres = 0.04 + 0.96 * pow(1.0 - clamp(V.y, 0.0, 1.0), 5.0);
+          vec4 rr = vec4(0.0);
+          if (uReflOn > 0.5) {
+            vec2 ruv = vRU.xy / vRU.w;
+            vec2 jit = (texture2D(tNoise, vWP.xz * 1.7).rg - 0.5) * 0.0025;
+            vec4 sharp = texture2D(tRefl, ruv + jit);
+            vec4 blur = texture2D(tReflBlur, ruv + jit);
+            float dep = texture2D(tReflDepth, ruv).r;
+            vec4 vp = uInvProj * vec4(ruv * 2.0 - 1.0, dep * 2.0 - 1.0, 1.0); vp /= vp.w;
+            float dist = length(vp.xyz - vVV);
+            float bl = smoothstep(0.0, 1.0, dist * uBlurK);
+            rr = mix(sharp, blur, bl);
+            rr *= floorAO() * 0.4 + 0.6;
+          }
+          float k = fres * uReflStr;
+          outgoingLight = outgoingLight * (1.0 - rr.a * k) + rr.rgb * k;
+          float fd = smoothstep(uFade.x, uFade.y, length(vWP.xz));
+          outgoingLight = mix(outgoingLight, uFadeColor, fd);
+        }
+        #include <opaque_fragment>`);
+      sh.fragmentShader = f;
+    };
+    mat.customProgramCacheKey = () => 'studio-floor-2';
+    this.material = mat;
+    const geo = new THREE.CircleGeometry(40, 128); geo.rotateX(-Math.PI / 2);
+    this.mesh = new THREE.Mesh(geo, mat);
+    this.mesh.renderOrder = -5;
+
+    this.virtualCam = new THREE.PerspectiveCamera();
+    this.rt = null; this.blurA = null; this.blurB = null;
+    this.blurMat = new THREE.ShaderMaterial({
+      uniforms: { tDiffuse: { value: null }, uDir: { value: new THREE.Vector2() } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+      fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uDir; varying vec2 vUv;
+        void main(){ vec4 s = texture2D(tDiffuse, vUv) * 0.2270270270;
+          s += (texture2D(tDiffuse, vUv + uDir * 1.3846153846) + texture2D(tDiffuse, vUv - uDir * 1.3846153846)) * 0.3162162162;
+          s += (texture2D(tDiffuse, vUv + uDir * 3.2307692308) + texture2D(tDiffuse, vUv - uDir * 3.2307692308)) * 0.0702702703;
+          gl_FragColor = s; }`,
+      depthTest: false, depthWrite: false
+    });
+    this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.blurMat);
+    this.quad.frustumCulled = false;
+    this.quadScene = new THREE.Scene(); this.quadScene.add(this.quad);
+    this.quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    this.enabled = true;
+  }
+  setAO(tex) { this.U.tAO.value = tex; }
+  setSize(w, h) {
+    const rw = Math.max(64, Math.round(w * 0.5)), rh = Math.max(64, Math.round(h * 0.5));
+    if (this.rt && this.rt.width === rw && this.rt.height === rh) return;
+    for (const t of [this.rt, this.blurA, this.blurB]) if (t) { if (t.depthTexture) t.depthTexture.dispose(); t.dispose(); }
+    this.rt = new THREE.WebGLRenderTarget(rw, rh, { type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(rw, rh) });
+    const bw = Math.max(32, Math.round(rw / 2)), bh = Math.max(32, Math.round(rh / 2));
+    this.blurA = new THREE.WebGLRenderTarget(bw, bh, { type: THREE.HalfFloatType, depthBuffer: false });
+    this.blurB = new THREE.WebGLRenderTarget(bw, bh, { type: THREE.HalfFloatType, depthBuffer: false });
+    this.U.tRefl.value = this.rt.texture; this.U.tReflDepth.value = this.rt.depthTexture; this.U.tReflBlur.value = this.blurA.texture;
+  }
+  update(scene, camera, hide) {
+    const U = this.U;
+    if (!this.enabled || !this.rt) { U.uReflOn.value = 0; return; }
+    const r = this.renderer, vc = this.virtualCam;
+    const n = V3(0, 1, 0), camPos = V3().setFromMatrixPosition(camera.matrixWorld);
+    if (camPos.y <= 0.001) { U.uReflOn.value = 0; return; }
+    const rot = new THREE.Matrix4().extractRotation(camera.matrixWorld);
+    const look = V3(0, 0, -1).applyMatrix4(rot).add(camPos);
+    const view = camPos.clone(); view.y = -view.y;
+    const target = look.clone(); target.y = -target.y;
+    vc.position.copy(view);
+    vc.up.set(0, 1, 0).applyMatrix4(rot).reflect(n);
+    vc.lookAt(target);
+    vc.far = camera.far; vc.near = camera.near;
+    vc.updateMatrixWorld();
+    vc.projectionMatrix.copy(camera.projectionMatrix);
+    const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(n, V3(0, 0, 0)).applyMatrix4(vc.matrixWorldInverse);
+    const cp = new THREE.Vector4(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant);
+    const pm = vc.projectionMatrix, q = new THREE.Vector4();
+    q.x = (Math.sign(cp.x) + pm.elements[8]) / pm.elements[0];
+    q.y = (Math.sign(cp.y) + pm.elements[9]) / pm.elements[5];
+    q.z = -1.0; q.w = (1.0 + pm.elements[10]) / pm.elements[14];
+    cp.multiplyScalar(2.0 / cp.dot(q));
+    pm.elements[2] = cp.x; pm.elements[6] = cp.y; pm.elements[10] = cp.z + 1.0 - 0.0005; pm.elements[14] = cp.w;
+    vc.projectionMatrixInverse.copy(pm).invert();
+    const bias = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
+    U.uReflMat.value.copy(bias).multiply(pm).multiply(vc.matrixWorldInverse);
+    U.uVirtView.value.copy(vc.matrixWorldInverse);
+    U.uInvProj.value.copy(vc.projectionMatrixInverse);
+
+    for (const o of hide) o.visible = false;
+    const prevT = r.getRenderTarget(), prevClear = r.getClearColor(new THREE.Color()), prevA = r.getClearAlpha();
+    const bg = scene.background; scene.background = null;
+    r.setRenderTarget(this.rt); r.setClearColor(0x000000, 0); r.clear(true, true, true);
+    r.render(scene, vc);
+    scene.background = bg;
+    for (const o of hide) o.visible = true;
+    const bm = this.blurMat;
+    const pass = (src, dst, dx, dy) => { bm.uniforms.tDiffuse.value = src.texture; bm.uniforms.uDir.value.set(dx / src.width, dy / src.height); r.setRenderTarget(dst); r.render(this.quadScene, this.quadCam); };
+    pass(this.rt, this.blurA, 1.6, 0); pass(this.blurA, this.blurB, 0, 1.0);
+    pass(this.blurB, this.blurA, 2.2, 0); pass(this.blurA, this.blurB, 0, 2.2);
+    pass(this.blurB, this.blurA, 3.4, 0); pass(this.blurA, this.blurB, 0, 3.4);
+    U.tReflBlur.value = this.blurB.texture;
+    r.setRenderTarget(prevT); r.setClearColor(prevClear, prevA);
+    U.uReflOn.value = 1;
+  }
+}
+
+// ---- 06_bake.js ----
+const BAKE_PTS_VS = /* glsl */`
+uniform sampler2D uDepth; uniform mat4 uLightVP; uniform vec3 uDir; uniform float uBias;
+uniform float uOffset; uniform vec2 uRes; uniform float uTexel; uniform float uScale;
+varying vec2 vAcc;
+float tap(vec2 uv, float d) { return step(d, texture2D(uDepth, uv).r + 0.00035); }
+void main() {
+  vec3 wp = (modelMatrix * vec4(position, 1.0)).xyz;
+  vec3 wn = normalize(mat3(modelMatrix) * normal);
+  float L = uDir.y > 0.0 ? (0.30 + 0.70 * uDir.y) : 0.10;
+  float w = max(dot(wn, uDir), 0.0) * L;
+  float vis = 0.0;
+  if (w > 0.0) {
+    vec4 lp = uLightVP * vec4(wp + wn * uBias + uDir * uBias * 0.5, 1.0);
+    vec3 ndc = lp.xyz / lp.w; vec2 uv = ndc.xy * 0.5 + 0.5; float d = ndc.z * 0.5 + 0.5;
+    float t = uTexel * 1.5;
+    vis = (tap(uv, d) * 2.0 + tap(uv + vec2(t, 0.0), d) + tap(uv - vec2(t, 0.0), d) + tap(uv + vec2(0.0, t), d) + tap(uv - vec2(0.0, t), d)) / 6.0;
+  }
+  vAcc = vec2(vis * w, w) * uScale;
+  float idx = float(gl_VertexID) + uOffset;
+  float py = floor(idx / uRes.x), px = idx - py * uRes.x;
+  gl_Position = vec4((px + 0.5) / uRes.x * 2.0 - 1.0, (py + 0.5) / uRes.y * 2.0 - 1.0, 0.0, 1.0);
+  gl_PointSize = 1.0;
+}`;
+const BAKE_PTS_FS = /* glsl */`varying vec2 vAcc; void main() { gl_FragColor = vec4(vAcc, 0.0, 1.0); }`;
+const QUAD_VS = /* glsl */`varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+const BAKE_FLOOR_FS = /* glsl */`
+uniform sampler2D uDepth; uniform mat4 uLightVP; uniform vec3 uDir; uniform float uTexel; uniform vec4 uRect; uniform float uScale;
+varying vec2 vUv;
+float tap(vec2 uv, float d) { return step(d, texture2D(uDepth, uv).r + 0.00035); }
+void main() {
+  vec3 wp = vec3(uRect.x + vUv.x * uRect.z, 0.0025, uRect.y + vUv.y * uRect.w);
+  float w = pow(max(uDir.y, 0.0), 2.2);
+  vec4 lp = uLightVP * vec4(wp, 1.0);
+  vec3 ndc = lp.xyz / lp.w; vec2 uv = ndc.xy * 0.5 + 0.5; float d = ndc.z * 0.5 + 0.5;
+  float vis = 1.0;
+  if (all(greaterThan(uv, vec2(0.0))) && all(lessThan(uv, vec2(1.0)))) {
+    float t = uTexel * 1.5;
+    vis = (tap(uv, d) * 2.0 + tap(uv + vec2(t, 0.0), d) + tap(uv - vec2(t, 0.0), d) + tap(uv + vec2(0.0, t), d) + tap(uv - vec2(0.0, t), d)) / 6.0;
+  }
+  gl_FragColor = vec4(vec2(vis * w, w) * uScale, 0.0, 1.0);
+}`;
+const RESOLVE_FS = /* glsl */`
+uniform sampler2D tAcc; uniform vec2 uTex; varying vec2 vUv;
+void main() {
+  float s = 0.0, ws = 0.0;
+  for (int y = -3; y <= 3; y++) for (int x = -3; x <= 3; x++) {
+    vec2 o = vec2(float(x), float(y)); float w = exp(-dot(o, o) / 5.0);
+    vec4 a = texture2D(tAcc, vUv + o * uTex);
+    s += (a.g > 1e-6 ? a.r / a.g : 1.0) * w; ws += w;
+  }
+  float ao = s / ws;
+  gl_FragColor = vec4(ao, ao, ao, 1.0);
+}`;
+
+function fibSphere(n) {
+  const out = [], ga = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + 0.5) / n, r = Math.sqrt(1 - y * y), p = i * ga; out.push(V3(r * Math.cos(p), y, r * Math.sin(p))); }
+  return out;
+}
+const nextFrame = () => new Promise(res => {
+  let done = false;
+  const go = () => { if (!done) { done = true; res(); } };
+  const ch = new MessageChannel(); ch.port1.onmessage = go; ch.port2.postMessage(0);
+  requestAnimationFrame(go);
+});
+
+async function bakeAO(renderer, scene, meshes, floor, hide, onProgress, nDirs = 300) {
+  const r = renderer, dirs = fibSphere(nDirs), S = 2048;
+  const box = new THREE.Box3(); for (const m of meshes) box.expandByObject(m);
+  const C = box.getCenter(V3()), R = box.getSize(V3()).length() * 0.5 * 1.03;
+  const dt = new THREE.DepthTexture(S, S, THREE.FloatType); dt.minFilter = dt.magFilter = THREE.NearestFilter;
+  const depthRT = new THREE.WebGLRenderTarget(S, S, { depthTexture: dt });
+  const depthMat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, colorWrite: false });
+  const cam = new THREE.OrthographicCamera(-R, R, R, -R, 0.05, R * 3.6);
+
+  let total = 0; const offsets = [];
+  for (const m of meshes) { offsets.push(total); total += m.geometry.attributes.position.count; }
+  const W = 2048, H = Math.max(1, Math.ceil(total / W));
+  const accType = r.extensions.has('EXT_float_blend') ? THREE.FloatType : THREE.HalfFloatType;
+  const floatOpts = { type: accType, depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false };
+  const vRT = new THREE.WebGLRenderTarget(W, H, floatOpts);
+  const add = { blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+    blendEquationAlpha: THREE.AddEquation, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneFactor, transparent: true, depthTest: false, depthWrite: false };
+  const shared = { uDepth: { value: dt }, uLightVP: { value: new THREE.Matrix4() }, uDir: { value: V3() }, uBias: { value: 0.011 }, uRes: { value: new THREE.Vector2(W, H) }, uTexel: { value: 1 / S }, uScale: { value: 4 / nDirs } };
+  const ptsScene = new THREE.Scene();
+  meshes.forEach((m, i) => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', m.geometry.attributes.position); g.setAttribute('normal', m.geometry.attributes.normal);
+    const mat = new THREE.ShaderMaterial({ uniforms: { ...shared, uOffset: { value: offsets[i] } }, vertexShader: BAKE_PTS_VS, fragmentShader: BAKE_PTS_FS, ...add });
+    const p = new THREE.Points(g, mat); p.frustumCulled = false; p.matrixAutoUpdate = false;
+    m.updateWorldMatrix(true, false); p.matrix.copy(m.matrixWorld);
+    ptsScene.add(p);
+  });
+
+  const FS = 1024;
+  const fRT = new THREE.WebGLRenderTarget(FS, FS, floatOpts);
+  const fMat = new THREE.ShaderMaterial({ uniforms: { uDepth: shared.uDepth, uLightVP: shared.uLightVP, uDir: shared.uDir, uTexel: shared.uTexel, uScale: shared.uScale, uRect: { value: floor.aoRect } }, vertexShader: QUAD_VS, fragmentShader: BAKE_FLOOR_FS, ...add });
+  const quadGeo = new THREE.PlaneGeometry(2, 2);
+  const fQuad = new THREE.Mesh(quadGeo, fMat); fQuad.frustumCulled = false;
+  const fScene = new THREE.Scene(); fScene.add(fQuad);
+  const qCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+  const prevAuto = r.autoClear, prevT = r.getRenderTarget();
+  const prevClear = r.getClearColor(new THREE.Color()), prevA = r.getClearAlpha();
+  r.autoClear = false;
+  r.setClearColor(0x000000, 0);
+  r.setRenderTarget(vRT); r.clear(true, false, false);
+  r.setRenderTarget(fRT); r.clear(true, false, false);
+  for (const o of hide) o.visible = false;
+  const bg = scene.background; scene.background = null; scene.overrideMaterial = depthMat;
+
+  for (let i = 0; i < dirs.length; i++) {
+    const d = dirs[i];
+    cam.position.copy(C).addScaledVector(d, R * 1.75);
+    cam.up.set(0, 1, 0); if (Math.abs(d.y) > 0.97) cam.up.set(1, 0, 0);
+    cam.lookAt(C); cam.updateMatrixWorld();
+    shared.uLightVP.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+    shared.uDir.value.copy(d);
+    r.setRenderTarget(depthRT); r.clear(false, true, false); r.render(scene, cam);
+    r.setRenderTarget(vRT); r.render(ptsScene, qCam);
+    if (d.y > 0.02) { r.setRenderTarget(fRT); r.render(fScene, qCam); }
+    if (i % 6 === 5) { onProgress((i + 1) / dirs.length); r.setRenderTarget(prevT); await nextFrame(); }
+  }
+  scene.overrideMaterial = null; scene.background = bg;
+  for (const o of hide) o.visible = true;
+
+  let buf;
+  if (accType === THREE.FloatType) { buf = new Float32Array(W * H * 4); r.readRenderTargetPixels(vRT, 0, 0, W, H, buf); }
+  else { const hb = new Uint16Array(W * H * 4); r.readRenderTargetPixels(vRT, 0, 0, W, H, hb); buf = Float32Array.from(hb, THREE.DataUtils.fromHalfFloat); }
+  meshes.forEach((m, i) => {
+    const attr = m.geometry.attributes.ao, n = attr.count, o0 = offsets[i];
+    for (let k = 0; k < n; k++) {
+      const o = (o0 + k) * 4, a = buf[o], b = buf[o + 1];
+      const v = b > 1e-6 ? a / b : 1.0;
+      attr.array[k] = clamp(Math.pow(v, 1.35), 0.035, 1.0);
+    }
+    attr.needsUpdate = true;
+  });
+
+  const fOut = new THREE.WebGLRenderTarget(FS, FS, { type: THREE.HalfFloatType, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
+  const resMat = new THREE.ShaderMaterial({ uniforms: { tAcc: { value: fRT.texture }, uTex: { value: new THREE.Vector2(1 / FS, 1 / FS) } }, vertexShader: QUAD_VS, fragmentShader: RESOLVE_FS, depthTest: false, depthWrite: false });
+  fQuad.material = resMat;
+  r.setRenderTarget(fOut); r.clear(); r.render(fScene, qCam);
+  floor.setAO(fOut.texture);
+
+  r.setRenderTarget(prevT); r.autoClear = prevAuto; r.setClearColor(prevClear, prevA);
+  depthRT.dispose(); dt.dispose(); vRT.dispose(); fRT.dispose(); depthMat.dispose(); fMat.dispose(); resMat.dispose(); quadGeo.dispose();
+  ptsScene.traverse(o => { if (o.isPoints) o.material.dispose(); });
+  onProgress(1);
+}
+
+// ---- 07_body.js ----
+function cutTriangles(g, test) {
+  const p = g.attributes.position.array, ix = g.index.array, keep = [];
+  for (let i = 0; i < ix.length; i += 3) {
+    const a = ix[i] * 3, b = ix[i + 1] * 3, c = ix[i + 2] * 3;
+    const cx = (p[a] + p[b] + p[c]) / 3, cy = (p[a + 1] + p[b + 1] + p[c + 1]) / 3, cz = (p[a + 2] + p[b + 2] + p[c + 2]) / 3;
+    if (!test(cx, cy, cz)) keep.push(ix[i], ix[i + 1], ix[i + 2]);
+  }
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(keep), 1));
+  return g;
+}
+
+const BODY = {};
+
+function buildBody(add, M) {
+  const cW = curve([[2.90, 0.094], [2.70, 0.104], [2.50, 0.114], [2.30, 0.124], [2.10, 0.133], [1.90, 0.149], [1.70, 0.166], [1.50, 0.186], [1.30, 0.206], [1.10, 0.226], [0.90, 0.246], [0.70, 0.266], [0.50, 0.285], [0.30, 0.303], [0.10, 0.317], [-0.10, 0.326], [-0.30, 0.331], [-0.62, 0.331]], 0.045);
+  const cYT = curve([[2.90, 0.152], [2.70, 0.190], [2.50, 0.236], [2.30, 0.294], [2.10, 0.368], [1.90, 0.438], [1.70, 0.494], [1.50, 0.538], [1.30, 0.574], [1.10, 0.600], [0.90, 0.623], [0.70, 0.643], [0.50, 0.655], [0.30, 0.662], [0.00, 0.666], [-0.30, 0.662], [-0.62, 0.652]], 0.045);
+  const cYB = curve([[2.90, 0.084], [2.70, 0.100], [2.50, 0.120], [2.30, 0.142], [2.10, 0.162], [1.90, 0.174], [1.70, 0.175], [1.50, 0.160], [1.30, 0.130], [1.10, 0.098], [0.90, 0.072], [0.70, 0.062], [0.40, 0.058], [-0.62, 0.058]], 0.045);
+  const cF = curve([[2.90, 0.50], [2.0, 0.47], [1.2, 0.40], [0.5, 0.36], [-0.62, 0.34]], 0.06);
+  const cNT = curve([[2.90, 2.9], [2.4, 2.8], [2.0, 2.6], [1.2, 2.85], [0.5, 3.15], [-0.62, 3.15]], 0.06);
+  const cNB = curve([[2.90, 3.0], [2.4, 2.8], [2.0, 2.6], [1.3, 3.6], [0.7, 5.5], [-0.62, 6.0]], 0.06);
+  const chSec = (x) => { const yT = cYT(x), yB = cYB(x); return symSec(cW(x), yT, yB, yB + (yT - yB) * cF(x), cNT(x), cNB(x)); };
+  const chTop = (x, z) => {
+    const S = chSec(x), n = S.nTO, t = Math.min(1, Math.abs(z) / S.zO);
+    return S.yMO + (S.yT - S.yMO) * Math.pow(Math.max(0, 1 - Math.pow(t, n)), 1 / n);
+  };
+  Object.assign(BODY, { cW, cYT, cYB, chSec, chTop });
+
+  const CK = { xc: 0.11, L: 0.44, W: 0.222, n: 4.0, taper: 0.17 };
+  const ckHW = (x) => CK.W * (1 - CK.taper * (x - CK.xc) / CK.L);
+  const ckPt = (t) => {
+    const a = t * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+    const x = CK.xc + CK.L * Math.sign(c) * Math.pow(Math.abs(c), 2 / CK.n);
+    return [x, ckHW(x) * Math.sign(s) * Math.pow(Math.abs(s), 2 / CK.n)];
+  };
+  const inCk = (x, z, m) => {
+    const u = (x - CK.xc) / (CK.L + m); if (Math.abs(u) >= 1) return false;
+    return Math.pow(Math.abs(u), CK.n) + Math.pow(Math.abs(z) / (ckHW(x) + m), CK.n) < 1;
+  };
+  BODY.ckPt = ckPt;
+
+  let chassis = loftGeo(capStations(2.90, -0.62, 176, { capA: 0.075, nCap: 12 }), 120, chSec);
+  chassis = cutTriangles(chassis, (x, y, z) => inCk(x, z, 0.006) && y > chTop(x, z) - 0.06);
+  add(chassis, M.paint);
+
+  const ckPath = [];
+  for (let k = 0; k < 72; k++) { const [x, z] = ckPt(k / 72); ckPath.push(V3(x, chTop(x, z) + 0.004, z)); }
+  const rimCurve = new THREE.CatmullRomCurve3(ckPath, true, 'centripetal');
+  add(sweepGeo(rimCurve, 220, 24, (u) => { const [a, b] = ellipseProfile(0.019, 0.0115, 3)(u); return [a, b + 0.002]; }, { hint: V3(0, 1, 0) }), M.carbon);
+  add(gridGeo(110, 8, (u, v, out) => {
+    const [x, z] = ckPt(u), yt = chTop(x, z) - 0.004, sc = 1 - 0.07 * v;
+    out.set(CK.xc + (x - CK.xc) * sc, lerp(yt, 0.30, v), z * (1 - 0.10 * v));
+  }, { closeU: true, flip: true }), M.black);
+  add(gridGeo(110, 6, (u, v, out) => {
+    const [x, z] = ckPt(u), sc = 0.93 * (1 - v);
+    out.set(CK.xc + (x - CK.xc) * sc, 0.30, z * 0.90 * (1 - v));
+  }, { closeU: true, flip: true }), M.black);
+  const hrPts = [];
+  for (let k = 0; k <= 24; k++) {
+    const t = lerp(0.335, 0.665, k / 24), [x, z] = ckPt(t);
+    const sc = 0.86;
+    hrPts.push(V3(CK.xc + (x - CK.xc) * 0.93, chTop(x, z) + 0.005, z * sc));
+  }
+  add(sweepGeo(hrPts, 90, 28, (u, v) => {
+    const e = Math.sqrt(sstep(0, 0.07, v) * sstep(1, 0.93, v)) * 0.85 + 0.15;
+    const [a, b] = ellipseProfile(0.046, 0.05, 3.2)(u);
+    return [a * e, b * e + 0.012];
+  }, { hint: V3(0, 1, 0) }), M.foam);
+
+  const sp = {
+    zO: curve([[0.64, 0.598], [0.45, 0.640], [0.20, 0.656], [-0.10, 0.648], [-0.40, 0.614], [-0.70, 0.556], [-1.00, 0.472], [-1.25, 0.388], [-1.45, 0.310], [-1.62, 0.252]], 0.045),
+    zI: curve([[0.64, 0.235], [0.0, 0.20], [-0.7, 0.14], [-1.62, 0.085]], 0.06),
+    zT: curve([[0.64, 0.43], [0.2, 0.44], [-0.4, 0.40], [-1.0, 0.31], [-1.62, 0.19]], 0.06),
+    zB: curve([[0.64, 0.40], [0.2, 0.40], [-0.6, 0.33], [-1.62, 0.17]], 0.06),
+    yT: curve([[0.64, 0.598], [0.45, 0.613], [0.20, 0.617], [-0.10, 0.602], [-0.40, 0.568], [-0.70, 0.520], [-1.00, 0.463], [-1.25, 0.415], [-1.45, 0.382], [-1.62, 0.362]], 0.045),
+    yB: curve([[0.64, 0.372], [0.45, 0.330], [0.20, 0.215], [-0.10, 0.112], [-0.40, 0.066], [-0.70, 0.057], [-1.62, 0.057]], 0.06),
+    yM: curve([[0.64, 0.49], [0.2, 0.472], [-0.4, 0.405], [-1.0, 0.315], [-1.62, 0.255]], 0.06),
+    nBO: curve([[0.64, 2.4], [0.2, 1.75], [-0.5, 1.35], [-1.62, 1.7]], 0.08)
+  };
+  const spSec = (x) => ({ zO: sp.zO(x), zI: sp.zI(x), zT: sp.zT(x), zB: sp.zB(x), yT: sp.yT(x), yB: sp.yB(x), yMO: sp.yM(x), yMI: sp.yM(x), nTO: 2.8, nTI: 2.2, nBO: sp.nBO(x), nBI: 2.4 });
+  BODY.sp = sp;
+  const SPX = 0.64, lipF = 0.652, lr = 0.010, lc = lipF - lr;
+  const spSt = [
+    { x: 0.30, sx: SPX, d: -0.03, s: 0.0 }, { x: 0.34, sx: SPX, d: -0.03, s: 0.42 }, { x: 0.40, sx: SPX, d: -0.028, s: 0.70 },
+    { x: 0.47, sx: SPX, d: -0.025, s: 0.88 }, { x: 0.54, sx: SPX, d: -0.022, s: 0.97 }, { x: 0.60, sx: SPX, d: -0.0205, s: 1.0 }
+  ];
+  const nDuct = spSt.length;
+  for (let k = 0; k <= 8; k++) { const ga = Math.PI * (1 - k / 8); spSt.push({ x: lc + lr * Math.sin(ga), sx: SPX, d: -lr + lr * Math.cos(ga) }); }
+  for (let k = 0; k <= 150; k++) spSt.push({ x: lerp(lc - 0.006, -1.56, k / 150) });
+  for (let k = 1; k <= 8; k++) { const ps = (1 - k / 8) * Math.PI / 2; spSt.push({ x: -1.56 - 0.07 * (1 - Math.cos(ps)), s: Math.sin(ps) }); }
+  const spG = loftGeo(spSt, 120, spSec);
+  gridGroups(spG, [[0, nDuct + 2, 1], [nDuct + 2, spSt.length - 1, 0]]);
+  add(spG, [M.paint, M.black], { mirror: true });
+
+  const ecW = curve([[-0.14, 0.100], [-0.30, 0.130], [-0.50, 0.170], [-0.70, 0.212], [-0.90, 0.232], [-1.10, 0.228], [-1.35, 0.200], [-1.60, 0.160], [-1.80, 0.122], [-1.95, 0.098]], 0.05);
+  const ecYT = curve([[-0.14, 0.862], [-0.30, 0.900], [-0.50, 0.898], [-0.70, 0.850], [-0.90, 0.782], [-1.10, 0.716], [-1.35, 0.636], [-1.60, 0.566], [-1.80, 0.517], [-1.95, 0.492]], 0.05);
+  const ecYB = curve([[-0.14, 0.600], [-0.50, 0.500], [-0.70, 0.400], [-0.90, 0.335], [-1.20, 0.305], [-1.95, 0.300]], 0.06);
+  const ecSec = (x) => { const yT = ecYT(x), yB = ecYB(x); return symSec(ecW(x), yT, yB, yB + (yT - yB) * 0.34, 2.35, 2.5); };
+  BODY.ecYT = ecYT;
+  const ecSt = capStations(-0.14, -1.93, 150, { capA: 0.05, nCap: 10 });
+  const lr2 = 0.008, lc2 = -1.95;
+  for (let k = 1; k <= 8; k++) { const ga = Math.PI * k / 8; ecSt.push({ x: lc2 - lr2 * Math.sin(ga), sx: -1.93, d: -lr2 + lr2 * Math.cos(ga) }); }
+  const ecDuct = ecSt.length - 3;
+  ecSt.push({ x: -1.90, sx: -1.93, d: -0.02, s: 0.92 }, { x: -1.84, sx: -1.93, d: -0.02, s: 0.6 }, { x: -1.80, sx: -1.93, d: -0.02, s: 0.0 });
+  const ecG = loftGeo(ecSt, 104, ecSec);
+  gridGroups(ecG, [[0, ecDuct, 0], [ecDuct, ecSt.length - 1, 1]]);
+  add(ecG, [M.paint, M.black]);
+
+  const abW = curve([[-0.09, 0.068], [-0.20, 0.084], [-0.35, 0.096], [-0.66, 0.085]], 0.05);
+  const abYT = curve([[-0.09, 0.925], [-0.20, 0.950], [-0.35, 0.956], [-0.66, 0.92]], 0.05);
+  const abYB = curve([[-0.09, 0.776], [-0.20, 0.748], [-0.35, 0.72], [-0.66, 0.70]], 0.05);
+  const abSec = (x) => { const yT = abYT(x), yB = abYB(x); return symSec(abW(x), yT, yB, yB + (yT - yB) * 0.42, 2.0, 2.4); };
+  const AX = -0.105, lra = 0.007, lca = -0.092 - lra;
+  const abSt = [{ x: -0.36, sx: AX, d: -0.016, s: 0.0 }, { x: -0.31, sx: AX, d: -0.016, s: 0.5 }, { x: -0.23, sx: AX, d: -0.015, s: 0.85 }, { x: -0.16, sx: AX, d: -0.0145, s: 0.97 }, { x: -0.12, sx: AX, d: -0.014, s: 1.0 }];
+  const nAD = abSt.length;
+  for (let k = 0; k <= 8; k++) { const ga = Math.PI * (1 - k / 8); abSt.push({ x: lca + lra * Math.sin(ga), sx: AX, d: -lra + lra * Math.cos(ga) }); }
+  for (let k = 0; k <= 64; k++) abSt.push({ x: lerp(lca - 0.004, -0.60, k / 64) });
+  for (let k = 1; k <= 6; k++) { const ps = (1 - k / 6) * Math.PI / 2; abSt.push({ x: -0.60 - 0.06 * (1 - Math.cos(ps)), s: Math.sin(ps) }); }
+  const abG = loftGeo(abSt, 72, abSec);
+  gridGroups(abG, [[0, nAD + 2, 1], [nAD + 2, abSt.length - 1, 0]]);
+  add(abG, [M.paint, M.black]);
+  BODY.abYT = abYT;
+
+  const finT = curve([[-0.50, 0.952], [-0.80, 0.930], [-1.10, 0.885], [-1.40, 0.828], [-1.60, 0.770]], 0.05);
+  add(plateX(-0.50, -1.60, 60, (x) => ({ z: 0, yb: ecYT(x) - 0.03, yt: finT(x), h: 0.0042 }), { capA: 0.006, capB: 0.01 }), M.paint);
+
+  const gbW = curve([[-1.50, 0.125], [-1.90, 0.112], [-2.15, 0.092], [-2.35, 0.072], [-2.50, 0.058], [-2.575, 0.052]], 0.04);
+  const gbYT = curve([[-1.50, 0.445], [-2.00, 0.442], [-2.30, 0.430], [-2.575, 0.418]], 0.04);
+  const gbYB = curve([[-1.50, 0.200], [-1.90, 0.220], [-2.10, 0.268], [-2.30, 0.308], [-2.575, 0.330]], 0.04);
+  add(loftGeo(capStations(-1.50, -2.575, 80, { capB: 0.03, nCap: 8 }), 64, (x) => {
+    const yT = gbYT(x), yB = gbYB(x); return symSec(gbW(x), yT, yB, (yT + yB) / 2, 3.4, 3.0);
+  }), M.carbon);
+  BODY.gb = { gbW, gbYT, gbYB };
+
+  const fZ = curve([[1.32, 0.30], [1.26, 0.47], [1.18, 0.62], [1.06, 0.73], [0.90, 0.785], [0.60, 0.800], [-0.80, 0.800], [-1.05, 0.776], [-1.25, 0.712], [-1.38, 0.644], [-1.48, 0.588], [-1.60, 0.556]], 0.025);
+  const fRaise = (x) => 0.062 * sstep(0.78, 1.30, x);
+  const fLip = (x) => 0.024 * sstep(1.02, 0.72, x) * sstep(-1.45, -1.08, x);
+  const fTop = (x, z) => 0.058 + fRaise(x) + fLip(x) * sstep(fZ(x) - 0.075, fZ(x) - 0.004, Math.abs(z));
+  const fThk = 0.013;
+  BODY.fZ = fZ; BODY.fTop = fTop;
+  const sheet = (zEf, topf, thk) => (u, x, out) => {
+    const zE = zEf(x), R = thk / 2;
+    if (u < 0.42) { const z = zE * Math.cos(Math.PI * u / 0.42); out[0] = z; out[1] = topf(x, z); return out; }
+    if (u < 0.5) { const yT = topf(x, -zE), th = Math.PI / 2 + Math.PI * (u - 0.42) / 0.08; out[0] = -zE + R * Math.cos(th); out[1] = yT - R + R * Math.sin(th); return out; }
+    if (u < 0.92) { const z = -zE * Math.cos(Math.PI * (u - 0.5) / 0.42); out[0] = z; out[1] = topf(x, z) - thk; return out; }
+    const yT = topf(x, zE), th = -Math.PI / 2 + Math.PI * (u - 0.92) / 0.08; out[0] = zE + R * Math.cos(th); out[1] = yT - R + R * Math.sin(th); return out;
+  };
+  add(loftCustom(capStations(1.32, -1.56, 140, { capA: 0.008, nCap: 5, mode: 'y' }), 140, sheet(fZ, fTop, fThk),
+    (x, c) => { c[0] = 0; c[1] = fTop(x, 0) - fThk / 2; }), M.carbonSatin);
+
+  const ewP = invertProfile(naca(0.05, 0.4, 0.12, 16));
+  const ewSt = capStations(0.52, -0.96, 72, { capA: 0.035, capB: 0.035, nCap: 6 });
+  const ew = gridGeo(ewP.length - 1, ewSt.length - 1, (u, v, out) => {
+    const st = ewSt[Math.round(v * (ewSt.length - 1))], x = st.x, s = st.s === undefined ? 1 : Math.max(0.03, st.s);
+    const [cx, cy] = ewP[Math.round(u * (ewP.length - 1))];
+    const zE = fZ(x), c = 0.052 * s, a = 16 * DEG, zl = zE + 0.004, yl = fTop(x, zE) + 0.028;
+    out.set(x, yl + c * (cx * Math.sin(a) + cy * Math.cos(a)), zl - c * (cx * Math.cos(a) - cy * Math.sin(a)));
+  }, { closeU: false });
+  add(orientUp(ew), M.carbon, { mirror: true });
+  for (const xf of [0.32, -0.22, -0.72]) {
+    const zf = fZ(xf) - 0.018, yb = fTop(xf, fZ(xf)) - 0.01;
+    add(plateX(xf + 0.022, xf - 0.022, 4, () => ({ z: zf, yb, yt: yb + 0.046, h: 0.0022 }), { capA: 0.006, capB: 0.006 }), M.carbon, { mirror: true });
+  }
+  for (let k = 0; k < 4; k++) {
+    const xa = 1.30 - 0.07 * k, z0 = 0.30 + 0.08 * k;
+    add(plateX(xa, 0.80, 26, (x) => ({ z: z0 + 0.09 * Math.pow(Math.max(0, xa - x), 1.4), yb: 0.033, yt: fTop(x, z0) - fThk + 0.003, h: 0.003 })), M.carbon, { mirror: true });
+  }
+  add(loftGeo(capStations(1.05, -1.40, 40, { capA: 0.02, capB: 0.02, nCap: 4 }), 40, () => symSec(0.14, 0.046, 0.027, 0.036, 8, 8)), M.plank);
+
+  const yd = (x) => 0.052 + 0.29 * Math.pow(clamp((-1.44 - x) / 0.635, 0, 1), 1.7);
+  BODY.yd = yd;
+  add(loftCustom(capStations(-1.44, -2.075, 60, { capB: 0.006, nCap: 4, mode: 'y' }), 120, sheet(() => 0.505, (x) => yd(x) + 0.006, 0.012),
+    (x, c) => { c[0] = 0; c[1] = yd(x); }), M.carbon);
+  add(plateX(-1.46, -2.075, 40, (x) => ({ z: 0.505, yb: 0.034, yt: yd(x) + 0.009, h: 0.0042 })), M.carbon, { mirror: true });
+  for (const z of [0.13, 0.26, 0.385]) add(plateX(-1.66, -2.07, 30, (x) => ({ z, yb: Math.max(0.036, yd(x) - 0.135), yt: yd(x) - 0.003, h: 0.0028 })), M.carbonSatin, { mirror: true });
+}
+
+// ---- 08_wings.js ----
+function buildWings(add, M) {
+  const PM = invertProfile(naca(0.06, 0.40, 0.11, 34));
+  const PF = invertProfile(naca(0.065, 0.42, 0.095, 30));
+  const PR = invertProfile(naca(0.08, 0.45, 0.115, 36));
+  const PB = invertProfile(naca(0.055, 0.40, 0.10, 24));
+  const PS = naca(0, 0, 0.16, 20);
+  const az = Math.abs;
+  const te = (E) => ({ x: (z) => E.xle(z) - E.chord(z) * Math.cos(E.aoa(z)), y: (z) => E.yle(z) + E.chord(z) * Math.sin(E.aoa(z)) });
+  const chain = (prev, o) => {
+    const t = te(prev);
+    return { xle: (z) => t.x(z) + o.ovl, yle: (z) => t.y(z) + o.gap + (o.rise ? o.rise(az(z)) : 0), chord: o.chord, aoa: o.aoa };
+  };
+  const nose = (zz) => 1 - sstep(0.10, 0.36, zz);
+  const tip = (zz, a = 0.80) => sstep(a, 0.957, zz);
+
+  const E1 = {
+    xle: (z) => 3.002 - 0.074 * Math.pow(sstep(0.28, 0.957, az(z)), 1.2),
+    yle: (z) => 0.072 + 0.012 * tip(az(z), 0.62),
+    chord: (z) => 0.292 - 0.034 * sstep(0.30, 0.957, az(z)),
+    aoa: (z) => (4.5 + 5.0 * sstep(0.26, 0.90, az(z)) + 3 * tip(az(z), 0.85)) * DEG
+  };
+  const E2 = chain(E1, { ovl: 0.024, gap: 0.011, rise: (zz) => 0.006 * tip(zz),
+    chord: (z) => 0.162 - 0.014 * sstep(0.5, 0.957, az(z)), aoa: (z) => (13 + 4 * sstep(0.32, 0.9, az(z)) + 4 * tip(az(z), 0.82) - 5 * nose(az(z))) * DEG });
+  const E3 = chain(E2, { ovl: 0.024, gap: 0.011, rise: (zz) => 0.006 * tip(zz) - 0.030 * nose(zz),
+    chord: (z) => 0.140 - 0.010 * sstep(0.5, 0.957, az(z)), aoa: (z) => (21 + 4 * sstep(0.32, 0.9, az(z)) + 5 * tip(az(z), 0.80) - 6 * nose(az(z))) * DEG });
+  const E4 = chain(E3, { ovl: 0.022, gap: 0.010, rise: (zz) => 0.006 * tip(zz, 0.78) - 0.028 * nose(zz),
+    chord: (z) => 0.112, aoa: (z) => (29 + 4 * sstep(0.32, 0.9, az(z)) + 5 * tip(az(z), 0.78) - 8 * nose(az(z))) * DEG });
+  const fw1 = wingGeo(PM, -0.961, 0.961, 220, E1);
+  add(fw1, M.carbon);
+  add(wingGeo(PF, 0.10, 0.961, 120, E2), M.carbon, { mirror: true });
+  add(wingGeo(PF, 0.10, 0.961, 120, E3), M.paintAccent, { mirror: true });
+  add(wingGeo(PF, 0.10, 0.961, 120, E4), M.paintAccent, { mirror: true });
+  const eTop = [], E = [E1, E2, E3, E4];
+  for (let k = 0; k <= 30; k++) {
+    const x = lerp(3.012, 2.355, k / 30); let y = 0.10;
+    for (const El of E) {
+      const z = 0.955, xl = El.xle(z), t = te(El), xt = t.x(z);
+      if (x <= xl + 0.01 && x >= xt - 0.012) { const f = clamp((xl - x) / (xl - xt), 0, 1); y = Math.max(y, lerp(El.yle(z), t.y(z), f) + 0.018); }
+    }
+    eTop.push([x, y]);
+  }
+  for (let k = 1; k < eTop.length; k++) eTop[k][1] = Math.max(eTop[k][1], eTop[k - 1][1] - 0.002);
+  const eT = curve(eTop, 0.03);
+  add(plateX(3.012, 2.355, 80, (x) => ({ z: 0.962, yb: 0.036 + 0.010 * sstep(2.55, 2.36, x), yt: eT(x), h: 0.0045 }), { capA: 0.006, capB: 0.008 }), M.paintWing, { mirror: true });
+  add(plateX(2.985, 2.55, 30, () => ({ z: 0.952, yb: 0.034, yt: 0.058, h: 0.003 })), M.carbon, { mirror: true });
+
+  const RZ = 0.497;
+  const MP = { xle: (z) => -2.160 - 0.012 * (z / RZ) ** 2, yle: (z) => 0.738 + 0.014 * (z / RZ) ** 2, chord: () => 0.252, aoa: () => 10 * DEG };
+  const FL = chain(MP, { ovl: 0.022, gap: 0.013, chord: () => 0.168, aoa: () => 36 * DEG });
+  const TIPZ = 0.478;
+  add(wingGeo(PR, -TIPZ, TIPZ, 120, MP), M.paintWing);
+  add(wingGeo(PF, -TIPZ, TIPZ, 120, FL), M.paintAccent);
+  const sp = [];
+  for (const [prof, El] of [[PR, MP], [PF, FL]]) {
+    const c = El.chord(TIPZ), a = El.aoa(TIPZ);
+    for (const [cx, cy] of prof) sp.push([El.xle(TIPZ) + c * (-cx * Math.cos(a) + cy * Math.sin(a)), El.yle(TIPZ) + c * (cx * Math.sin(a) + cy * Math.cos(a))]);
+  }
+  const xF = Math.max(...sp.map(p => p[0])), xR = Math.min(...sp.map(p => p[0]));
+  const env = [];
+  for (let k = 0; k <= 48; k++) {
+    const x = lerp(xF, xR, k / 48); let y = -1;
+    for (const p of sp) if (Math.abs(p[0] - x) < 0.008) y = Math.max(y, p[1]);
+    if (y > 0) env.push([x, y + 0.007]);
+  }
+  for (let k = 1; k < env.length; k++) env[k][1] = Math.max(env[k][1], env[k - 1][1] - 0.004);
+  const yTop = curve(env, 0.012);
+  const RA = 0.050, TH = 0.0085, ZC = 0.452, TE0 = -12 * DEG;
+  const shellSt = capStations(xF + 0.008, xR - 0.008, 76, { capA: 0.010, capB: 0.010, nCap: 7, mode: 'z' });
+  const shell = gridGeo(64, shellSt.length - 1, (u, v, out) => {
+    const st = shellSt[Math.round(v * (shellSt.length - 1))], x = st.x, s = st.sz === undefined ? 1 : st.sz;
+    const nz = Math.cos(TE0), ny = Math.sin(TE0);
+    const ez = ZC + RA * nz, ey = yTop(x) - RA + RA * ny;
+    const cz = ez - RA * nz, cy = ey - RA * ny, r = RA + TH / 2, yTopP = cy + r, zIn = cz - 0.002;
+    let z, y;
+    if (u < 0.5) { const t = lerp(TE0, Math.PI / 2, u / 0.5); z = cz + r * Math.cos(t); y = cy + r * Math.sin(t); }
+    else if (u < 0.56) { const k = (u - 0.5) / 0.06, a = k * Math.PI / 2; z = lerp(cz, zIn, Math.sin(a)); y = yTopP - (1 - Math.cos(a)) * 0.004; }
+    else if (u < 0.78) { const k = (u - 0.56) / 0.22; z = zIn; y = lerp(yTopP - 0.004, ey, k); }
+    else { const k = (u - 0.78) / 0.22; z = lerp(zIn, cz + r * Math.cos(TE0), k); y = lerp(ey, cy + Math.sin(TE0) * r, k); }
+    const zC = (zIn + cz + r) / 2, yC = (ey + yTopP) / 2;
+    out.set(x, yC + (y - yC) * s, zC + (z - zC) * s);
+  }, { closeU: true });
+  add(shell, M.paintWing, { mirror: true });
+  const shellBot = (x) => yTop(clamp(x, xR, xF)) - RA + RA * Math.sin(TE0) + 0.012;
+  const rT = curve([[-2.112, 0.700], [xF + 0.010, shellBot(xF) - 0.004], ...env.filter((_, i) => i % 6 === 3).map(([x]) => [x, shellBot(x)]), [xR - 0.004, shellBot(xR)], [-2.560, shellBot(xR) - 0.010]], 0.010);
+  const rB = curve([[-2.112, 0.620], [-2.13, 0.520], [-2.16, 0.450], [-2.22, 0.400], [-2.40, 0.385], [-2.560, 0.392]], 0.012);
+  add(plateX(-2.112, -2.560, 90, (x) => ({ z: ZC + RA * Math.cos(TE0), yb: rB(x), yt: rT(x), h: TH / 2 - 0.0009 }), { capA: 0.006, capB: 0.007 }), M.paintWing, { mirror: true });
+  add(plateX(-2.526, -2.550, 6, () => ({ z: ZC + RA * Math.cos(TE0) + TH / 2 + 0.0012, yb: 0.56, yt: 0.83, h: 0.0012 }), { capA: 0.002, capB: 0.002, nu: 16 }), M.led, { mirror: true });
+  const BW1 = { xle: () => -2.212, yle: () => 0.400, chord: () => 0.112, aoa: () => 9 * DEG };
+  const BW2 = chain(BW1, { ovl: 0.016, gap: 0.010, chord: () => 0.094, aoa: () => 26 * DEG });
+  add(wingGeo(PB, 0.06, 0.500, 60, BW1), M.carbon, { mirror: true });
+  add(wingGeo(PB, 0.06, 0.500, 60, BW2), M.carbon, { mirror: true });
+  const pyl = (z0) => {
+    const np = PS.length, nv = 24;
+    return gridGeo(np - 1, nv, (u, v, out) => {
+      const [cx, cy] = PS[Math.round(u * (np - 1))];
+      const y = lerp(0.405, 0.752, v), xl = lerp(-2.205, -2.268, v), c = lerp(0.150, 0.118, v);
+      out.set(xl - c * cx, y, z0 + c * cy);
+    }, { closeU: false });
+  };
+  add(pyl(0.068), M.carbon, { mirror: true });
+  add(loftGeo(capStations(-2.318, -2.405, 20, { capA: 0.025, capB: 0.012, nCap: 6 }), 32, (x) => {
+    const t = clamp((-2.318 - x) / 0.087, 0, 1);
+    return symSec(0.011, 0.803 + 0.03 * t, 0.765, 0.784 + 0.015 * t, 2.5, 2.4);
+  }), M.carbon);
+  BODY.rearWing = { MP, FL };
+}
+
+// ---- 09_wheels.js ----
+function tyreProfile(W, R = 0.36, Rb = 0.234, rw = 0.292) {
+  const hw = W / 2, nTop = 30, nSide = 16, nT = 4.6, aB = hw - 0.016, half = [];
+  for (let k = 0; k <= nTop; k++) {
+    const th = (Math.PI / 2) * (1 - k / nTop), c = Math.cos(th), s = Math.sin(th);
+    half.push([rw + (R - rw) * Math.pow(s, 2 / nT), hw * Math.pow(c, 2 / nT)]);
+  }
+  for (let k = 1; k <= nSide; k++) { const ps = (Math.PI / 2) * (k / nSide); half.push([rw - (rw - Rb) * Math.sin(ps), aB + (hw - aB) * Math.cos(ps)]); }
+  const pts = [];
+  for (let k = half.length - 1; k >= 1; k--) pts.push([half[k][0], -half[k][1]]);
+  for (let k = 0; k < half.length; k++) pts.push(half[k]);
+  return pts;
+}
+const mirrorProfileA = (p) => p.map(([r, a]) => [r, -a]).reverse();
+
+function buildWheels(add, M) {
+  const corners = [
+    { c: V3(1.80, 0.363, 0.8475), W: 0.305, front: true, side: 1, nut: '#ff5a1f' },
+    { c: V3(1.80, 0.363, -0.8475), W: 0.305, front: true, side: -1, nut: '#ff5a1f' },
+    { c: V3(-1.80, 0.363, 0.7975), W: 0.405, front: false, side: 1, nut: '#c9a14a' },
+    { c: V3(-1.80, 0.363, -0.7975), W: 0.405, front: false, side: -1, nut: '#c9a14a' }
+  ];
+  BODY.wheels = corners;
+  for (const C of corners) {
+    const hw = C.W / 2, aB = hw - 0.016, cam = (C.front ? 2.6 : 1.3) * DEG;
+    const mL = new THREE.Matrix4().makeTranslation(C.c.x, C.c.y, C.c.z).multiply(new THREE.Matrix4().makeRotationX(C.side > 0 ? -cam : cam));
+    const m = C.side > 0 ? mL : mL.clone().multiply(new THREE.Matrix4().makeRotationY(Math.PI));
+    const place = (g) => g.applyMatrix4(m);
+    const ty = latheGeo(tyreProfile(C.W), 220, { uvMode: 'param' });
+    const p = ty.attributes.position.array, uv = ty.attributes.uv.array;
+    for (let i = 0, j = 0; i < p.length; i += 3, j += 2) {
+      uv[j] = 1 - uv[j];
+      uv[j + 1] = (Math.hypot(p[i], p[i + 1]) - TYRE_R0) / (TYRE_R1 - TYRE_R0);
+    }
+    add(place(ty), C.front ? M.tyreF : M.tyreR);
+    const rimO = [[0.222, aB - 0.030], [0.229, aB - 0.016], [0.2375, aB - 0.008], [0.2440, aB - 0.0035], [0.2452, aB + 0.0008], [0.2428, aB + 0.0048], [0.2372, aB + 0.0060], [0.2326, aB + 0.0046], [0.2302, aB + 0.0008], [0.2292, aB - 0.0040]];
+    add(place(latheGeo(rimO, 160)), M.machined);
+    add(place(latheGeo(mirrorProfileA(rimO), 160)), M.rimMetal);
+    add(place(latheGeo([[0.2262, -(aB - 0.02)], [0.2262, aB - 0.02]], 96)), M.rimMetal);
+    const cov = latheGeo([[0.2294, aB - 0.0036], [0.2150, aB - 0.0095], [0.1900, aB - 0.0165], [0.1500, aB - 0.0235], [0.1100, aB - 0.0280], [0.0800, aB - 0.0300], [0.0665, aB - 0.0292], [0.0600, aB - 0.0245], [0.0555, aB - 0.0225]], 160);
+    const cp = cov.attributes.position.array, cu = cov.attributes.uv.array;
+    for (let i = 0, j = 0; i < cp.length; i += 3, j += 2) { cu[j] = 0.5 + cp[i] / 0.46; cu[j + 1] = 0.5 + cp[i + 1] / 0.46; }
+    add(place(cov), M.cover);
+    add(place(latheGeo([[0.0548, aB - 0.0262], [0.0548, aB - 0.0140]], 72)), C.front ? M.nut : M.nutRing);
+    add(place(latheGeo([[0.0548, aB - 0.0140], [0.0520, aB - 0.0080], [0.0480, aB - 0.0030], [0.0450, aB + 0.0008], [0.0370, aB + 0.0032], [0.0240, aB + 0.0042], [0.0140, aB + 0.0042], [0.0118, aB + 0.0012], [0.0108, aB - 0.0040], [0.0, aB - 0.0058]], 96,
+      { rMod: (ph, k) => k <= 4 ? 1 + 0.045 * Math.pow(Math.max(0, Math.cos(6 * ph)), 3) : 1 })), M.machined);
+    add(place(latheGeo([[0.0, -(hw + 0.085)], [0.075, -(hw + 0.085)], [0.205, -(hw + 0.082)], [0.2235, -(hw + 0.070)], [0.2235, -(aB - 0.030)]], 96)), M.carbon);
+    if (C.side < 0) continue;
+    if (C.front) {
+      const zc = -hw - 0.040, yc = -0.088, SX = 0.25;
+      const sec = () => symSec(0.030, yc + 0.026, yc - 0.026, yc, 2.6, 2.6, zc);
+      const st = [{ x: 0.12, sx: SX, d: -0.004, s: 0 }, { x: 0.16, sx: SX, d: -0.004, s: 0.6 }, { x: 0.22, sx: SX, d: -0.004, s: 0.95 }];
+      const nD = st.length;
+      for (let k = 0; k <= 6; k++) { const ga = Math.PI * (1 - k / 6); st.push({ x: 0.248 + 0.004 * Math.sin(ga), sx: SX, d: -0.004 + 0.004 * Math.cos(ga) }); }
+      for (let k = 0; k <= 10; k++) st.push({ x: lerp(0.246, 0.10, k / 10) });
+      for (let k = 1; k <= 4; k++) { const ps = (1 - k / 4) * Math.PI / 2; st.push({ x: 0.10 - 0.02 * (1 - Math.cos(ps)), s: Math.sin(ps) }); }
+      const g = loftGeo(st, 40, sec);
+      gridGroups(g, [[0, nD + 1, 1], [nD + 1, st.length - 1, 0]]);
+      add(g.applyMatrix4(mL), [M.carbon, M.black], { mirror: true });
+    } else {
+      const zA = -hw - 0.078, zB = -hw - 0.004;
+      for (const [x0, y0] of [[-0.150, 0.235], [-0.218, 0.172]]) {
+        add(wingGeo(invertProfile(naca(0.06, 0.4, 0.12, 16)), zA, zB, 10, { xle: () => x0, yle: () => y0, chord: () => 0.056, aoa: () => 20 * DEG }).applyMatrix4(mL), M.carbon, { mirror: true });
+      }
+      add(plateX(-0.100, -0.272, 16, () => ({ z: zA - 0.002, yb: 0.13, yt: 0.282, h: 0.003 })).applyMatrix4(mL), M.carbon, { mirror: true });
+    }
+  }
+}
+
+// ---- 10_susp.js ----
+function buildSuspension(add, M) {
+  const S = (a, b, chord, thick, mat = M.carbon, o = {}) => add(strutGeo(V3(...a), V3(...b), chord, thick, o), mat, { mirror: true });
+  const fUT = [1.792, 0.548, 0.738], fUB = [1.812, 0.192, 0.756];
+  S([2.000, 0.428, 0.128], fUT, 0.066, 0.020);
+  S([1.560, 0.474, 0.172], fUT, 0.066, 0.020);
+  S([2.065, 0.212, 0.098], fUB, 0.070, 0.021);
+  S([1.480, 0.196, 0.150], fUB, 0.070, 0.021);
+  S([1.952, 0.268, 0.122], [1.935, 0.252, 0.746], 0.056, 0.017);
+  S([1.790, 0.214, 0.722], [1.735, 0.452, 0.150], 0.034, 0.030, M.carbon, { round: true });
+  const rUT = [-1.818, 0.562, 0.662], rUB = [-1.798, 0.188, 0.686];
+  S([-1.515, 0.432, 0.118], rUT, 0.062, 0.020);
+  S([-1.985, 0.428, 0.104], rUT, 0.062, 0.020);
+  S([-1.450, 0.200, 0.140], rUB, 0.068, 0.021);
+  S([-1.955, 0.236, 0.098], rUB, 0.068, 0.021);
+  S([-1.990, 0.312, 0.100], [-1.992, 0.310, 0.668], 0.046, 0.016);
+  S([-1.778, 0.532, 0.640], [-1.684, 0.214, 0.110], 0.032, 0.029, M.carbon, { round: true });
+  S([-1.800, 0.305, 0.090], [-1.800, 0.360, 0.672], 0.050, 0.050, M.rimMetal, { round: true, nMid: 6 });
+}
+
+// ---- 11_details.js ----
+function buildDetails(add, M) {
+  const L = [V3(-0.300, 0.600, 0.236), V3(-0.272, 0.735, 0.244), V3(-0.222, 0.822, 0.247), V3(-0.120, 0.858, 0.244),
+    V3(0.050, 0.869, 0.229), V3(0.230, 0.873, 0.193), V3(0.380, 0.870, 0.136), V3(0.488, 0.865, 0.068)];
+  const loop = [...L, V3(0.534, 0.862, 0.0), ...L.slice().reverse().map(v => V3(v.x, v.y, -v.z))];
+  const haloCurve = new THREE.CatmullRomCurve3(loop, false, 'centripetal');
+  const hint = (t) => { const p = haloCurve.getPointAt(t); return p.y < 0.80 ? V3(1, 0.25, 0).normalize() : V3(0, 1, 0); };
+  add(sweepGeo(haloCurve, 260, 32, (u, v) => {
+    const [a, b] = ellipseProfile(0.047, 0.026, 3.0)(u);
+    const legs = 1 - sstep(0.08, 0.14, v) * sstep(0.92, 0.86, v);
+    return [a * (1 - 0.15 * legs), b * (1 + 0.35 * legs)];
+  }, { hint, transport: true }), M.paintHalo);
+  add(sweepGeo([V3(0.536, 0.858, 0), V3(0.592, 0.800, 0), V3(0.652, 0.722, 0), V3(0.698, 0.655, 0), V3(0.715, 0.610, 0)], 60, 24,
+    (u) => { const [a, b] = ellipseProfile(0.021, 0.034, 2.6)(u); return [a, b]; }, { hint: V3(1, 0, 0) }), M.paintHalo);
+
+  const mz = 0.505, my = 0.726, mx0 = 0.478, mx1 = 0.418;
+  add(loftGeo(capStations(mx0, mx1, 16, { capA: 0.032, capB: 0.004, nCap: 8 }), 56, (x) => {
+    const t = clamp((mx0 - x) / (mx0 - mx1), 0, 1);
+    return symSec(0.072 + 0.014 * Math.sqrt(t), my + 0.020 + 0.008 * t, my - 0.020 - 0.006 * t, my, 3.4, 3.4, mz);
+  }), M.paintBase, { mirror: true });
+  add(gridGeo(56, 6, (u, v, out) => {
+    const [z, y] = ellipseProfile(0.081 * (1 - v), 0.0255 * (1 - v), 4.2)(u);
+    out.set(mx1 - 0.0045, my + y, mz + z);
+  }, { closeU: true, flip: false }), M.mirror, { mirror: true });
+  add(strutGeo(V3(0.448, 0.705, 0.478), V3(0.470, 0.600, 0.448), 0.046, 0.012), M.carbon, { mirror: true });
+  add(strutGeo(V3(0.446, 0.718, 0.438), V3(0.472, 0.640, 0.282), 0.040, 0.011), M.carbon, { mirror: true });
+
+  const ty = BODY.abYT(-0.30);
+  add(strutGeo(V3(-0.300, ty - 0.012, 0), V3(-0.304, ty + 0.032, 0), 0.040, 0.018), M.fluoro);
+  add(wingGeo(naca(0, 0, 0.30, 14), -0.088, 0.088, 16, { xle: () => -0.282, yle: () => ty + 0.034, chord: () => 0.046, aoa: () => 0, thick: (z) => 1 - 0.3 * (z / 0.088) ** 4 }), M.fluoro);
+  add(latheGeo([[0.0, -0.034], [0.010, -0.03], [0.010, -0.004], [0.008, 0.000], [0.0, 0.000]], 24).applyMatrix4(new THREE.Matrix4().makeTranslation(-0.276, ty + 0.034, 0).multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2))), M.lens);
+
+  const pipe = (r, len, tip, mat) => {
+    const prof = [[r, -len], [r, -0.012], [r * 0.99, -0.004], [r * 0.955, 0.0], [r * 0.92, 0.0], [r * 0.885, -0.004], [r * 0.88, -0.03], [r * 0.88, -0.12], [r * 0.7, -0.126], [0.0, -0.13]];
+    const g = latheGeo(prof, 48);
+    gridGroups(g, [[0, 5, 0], [5, prof.length - 1, 1]]);
+    g.applyMatrix4(new THREE.Matrix4().makeTranslation(tip.x, tip.y, tip.z).multiply(new THREE.Matrix4().makeRotationY(-Math.PI / 2)));
+    add(g, mat);
+  };
+  pipe(0.043, 0.32, V3(-2.215, 0.505, 0), [M.titanium, M.black]);
+  pipe(0.016, 0.26, V3(-2.180, 0.574, 0.032), [M.titanium, M.black]);
+  pipe(0.016, 0.26, V3(-2.180, 0.574, -0.032), [M.titanium, M.black]);
+
+  add(loftGeo(capStations(-2.566, -2.584, 4, { capA: 0.003, capB: 0.004, nCap: 4 }), 32, () => symSec(0.038, 0.402, 0.348, 0.375, 5, 5)), M.led);
+  add(strutGeo(V3(2.80, 0.168, 0), V3(2.985, 0.166, 0), 0.008, 0.008, { round: true }), M.machined);
+}
+
+// ---- 12_car.js ----
+function buildCar(M) {
+  const car = new THREE.Group(); car.name = 'NX-25';
+  const meshes = [], used = new WeakSet();
+  const initAO = (g) => g.setAttribute('ao', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(1), 1));
+  function add(geo, mat, o = {}) {
+    if (used.has(geo)) geo = geo.clone();
+    used.add(geo);
+    initAO(geo); geo.computeBoundingSphere();
+    const mesh = new THREE.Mesh(geo, mat);
+    car.add(mesh); meshes.push(mesh);
+    if (o.mirror) {
+      const g2 = mirrorZGeo(geo); initAO(g2); g2.computeBoundingSphere();
+      const m2 = new THREE.Mesh(g2, mat); car.add(m2); meshes.push(m2);
+    }
+    return mesh;
+  }
+  buildBody(add, M);
+  buildWings(add, M);
+  buildWheels(add, M);
+  buildSuspension(add, M);
+  buildDetails(add, M);
+  return { car, meshes };
+}
+
+// ---- 20_main.js ----
+const $ = (id) => document.getElementById(id);
+function setLoad(p, msg) { $('loadBar').style.width = (clamp(p, 0, 1) * 100).toFixed(1) + '%'; if (msg) $('loadMsg').textContent = msg; }
+
+async function loadFonts() {
+  const specs = ['400 40px Michroma', '300 40px Saira', '500 40px Saira', '600 40px Saira', '700 40px Saira', '800 40px Saira',
+    'italic 800 40px Saira', 'italic 900 40px Saira', 'italic 900 40px "Saira Extra Condensed"', '800 40px "Saira Extra Condensed"'];
+  try { await Promise.race([Promise.all(specs.map(s => document.fonts.load(s))), new Promise(r => setTimeout(r, 4000))]); } catch (e) { /* fallback fonts */ }
+}
+
+const FinalShader = {
+  uniforms: { tDiffuse: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uTime: { value: 0 }, uVig: { value: 0.32 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uRes; uniform float uTime; uniform float uVig; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    void main(){
+      vec4 c = texture2D(tDiffuse, vUv);
+      vec2 q = (vUv - 0.5) * vec2(uRes.x / uRes.y, 1.0);
+      c.rgb *= 1.0 - uVig * smoothstep(0.30, 1.10, length(q));
+      float n = h(vUv * uRes + fract(uTime) * 61.0) + h(vUv * uRes * 1.37 - fract(uTime * 1.3) * 17.0) - 1.0;
+      c.rgb += n * (1.25 / 255.0);
+      gl_FragColor = c;
+    }`
+};
+
+const VIEWS = {
+  hero: { p: [6.15, 1.62, 5.85], t: [0.18, 0.34, 0.0], wide: true },
+  side: { p: [0.18, 0.62, 8.6], t: [0.18, 0.42, 0.0], wide: true },
+  front: { p: [7.4, 0.95, 1.1], t: [1.0, 0.36, 0.0], wide: true },
+  rear: { p: [-6.6, 1.15, 2.4], t: [-0.6, 0.45, 0.0], wide: true },
+  top: { p: [0.75, 9.4, 0.35], t: [0.22, 0.30, 0.0], wide: true },
+  fwing: { p: [3.95, 0.46, 1.42], t: [2.70, 0.16, 0.42] },
+  rwing: { p: [-3.55, 1.30, 1.45], t: [-2.34, 0.70, 0.12] },
+  wheel: { p: [2.42, 0.50, 2.18], t: [1.80, 0.36, 0.86] },
+  halo: { p: [1.30, 1.40, 1.30], t: [0.12, 0.80, 0.0] }
+};
+const easeIO = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+async function main() {
+  setLoad(0.02, 'Шрифты');
+  await loadFonts();
+  const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 760;
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', stencil: false });
+  } catch (e) { throw new Error('Браузер не дал контекст WebGL 2 — включите аппаратное ускорение.'); }
+
+  let pixelRatio = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+  renderer.setPixelRatio(pixelRatio);
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  $('stage').appendChild(renderer.domElement);
+  MAX_ANISO = Math.min(isMobile ? 4 : 16, renderer.capabilities.getMaxAnisotropy());
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.02, 140);
+  await nextFrame();
+
+  setLoad(0.06, 'Световая студия');
+  scene.environment = buildEnvironment(renderer);
+  scene.environmentIntensity = 1.0;
+  await nextFrame();
+
+  setLoad(0.12, 'Карбон и ливрея');
+  const tex = { carbon: makeCarbon(), masks: makeLiveryMasks(), cover: makeCoverTexture(), heat: makeHeatTint(),
+    tyreF: makeTyreTextures({ name: 'SOFT', code: 'C4', color: '#e3262e', size: '305/720 R18' }),
+    tyreR: makeTyreTextures({ name: 'SOFT', code: 'C4', color: '#e3262e', size: '405/720 R18' }) };
+  const floorNoise = makeFloorTextures();
+  const M = buildMaterials(tex);
+  await nextFrame();
+
+  setLoad(0.26, 'Геометрия кузова');
+  const { car, meshes } = buildCar(M);
+  scene.add(car);
+  const backdrop = buildBackdrop(); scene.add(backdrop);
+  const floor = new StudioFloor(renderer, floorNoise); scene.add(floor.mesh);
+  await nextFrame();
+
+  setLoad(0.42, 'Компиляция шейдеров');
+  camera.position.set(...VIEWS.hero.p); camera.lookAt(...VIEWS.hero.t);
+  renderer.compile(scene, camera);
+  await nextFrame();
+
+  setLoad(0.48, 'Запекание света');
+  await bakeAO(renderer, scene, meshes, floor, [floor.mesh, backdrop], (p) => setLoad(0.48 + 0.5 * p, `Запекание света ${Math.round(p * 100)}%`), (isMobile ? ((navigator.deviceMemory || 4) <= 4 ? 80 : 100) : 300));
+
+  const size = new THREE.Vector2();
+  const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: isMobile ? 0 : 4 });
+  const composer = new EffectComposer(renderer, rt);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.20, 0.55, 0.95);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+  const fin = new ShaderPass(FinalShader); composer.addPass(fin);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.075;
+  controls.minDistance = 0.55; controls.maxDistance = 13;
+  controls.maxPolarAngle = Math.PI / 2 - 0.035;
+  controls.zoomToCursor = true; controls.screenSpacePanning = true;
+  controls.rotateSpeed = isMobile ? 0.85 : 0.75;
+  controls.zoomSpeed = 0.9; controls.panSpeed = 0.7;
+  controls.autoRotateSpeed = 0.85;
+  controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+  controls.target.set(...VIEWS.hero.t);
+  camera.position.set(...VIEWS.hero.p).multiplyScalar(1.22);
+  const tMin = V3(-3.0, 0.05, -1.3), tMax = V3(3.3, 1.1, 1.3);
+
+  let needs = 4, tween = null, spinOn = true, userActive = false, lastInteract = -1e9;
+  const resize = () => {
+    const w = innerWidth, h = innerHeight;
+    camera.aspect = w / h;
+    const hh = Math.atan(Math.tan(15 * DEG) * 1.6);
+    camera.fov = clamp(2 * Math.atan(Math.tan(hh) / camera.aspect) / DEG, 30, 64);
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(pixelRatio); renderer.setSize(w, h);
+    composer.setPixelRatio(pixelRatio); composer.setSize(w, h);
+    renderer.getDrawingBufferSize(size);
+    floor.setSize(size.x, size.y);
+    fin.uniforms.uRes.value.copy(size);
+    needs = Math.max(needs, 2);
+  };
+  addEventListener('resize', resize); resize();
+
+  const goTo = (name, custom) => {
+    const v = custom || VIEWS[name];
+    const tt = V3(...v.t), tp = V3(...v.p);
+    if (v.wide && camera.aspect < 1) tp.sub(tt).multiplyScalar(1.22).add(tt);
+    tween = { k: 0, dur: custom ? 1.1 : 1.7, fp: camera.position.clone(), ft: controls.target.clone(), tp, tt };
+    document.querySelectorAll('[data-view]').forEach(b => {
+      const active = b.dataset.view === name;
+      b.setAttribute('aria-pressed', String(active));
+      if (active) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    });
+    lastInteract = performance.now();
+  };
+  const stepTween = (dt) => {
+    tween.k = Math.min(1, tween.k + dt / tween.dur);
+    const e = easeIO(tween.k);
+    const tg = tween.ft.clone().lerp(tween.tt, e);
+    const s0 = new THREE.Spherical().setFromVector3(tween.fp.clone().sub(tween.ft));
+    const s1 = new THREE.Spherical().setFromVector3(tween.tp.clone().sub(tween.tt));
+    let dth = s1.theta - s0.theta; while (dth > Math.PI) dth -= 2 * Math.PI; while (dth < -Math.PI) dth += 2 * Math.PI;
+    const s = new THREE.Spherical(lerp(s0.radius, s1.radius, e), lerp(s0.phi, s1.phi, e), s0.theta + dth * e);
+    controls.target.copy(tg);
+    camera.position.copy(tg).add(V3().setFromSpherical(s));
+    camera.lookAt(tg);
+    if (tween.k >= 1) tween = null;
+  };
+
+  controls.addEventListener('start', () => { userActive = true; tween = null; document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', 'false')); });
+  controls.addEventListener('end', () => { userActive = false; lastInteract = performance.now(); });
+  controls.addEventListener('change', () => { needs = Math.max(needs, 1); });
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => goTo(b.dataset.view)));
+  const spinBtn = $('btnSpin');
+  spinBtn.addEventListener('click', () => { spinOn = !spinOn; spinBtn.setAttribute('aria-pressed', String(spinOn)); lastInteract = spinOn ? -1e9 : performance.now(); needs = 2; });
+
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const focusAtClientPoint = (clientX, clientY) => {
+    const r = renderer.domElement.getBoundingClientRect();
+    ndc.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(meshes, false)[0];
+    if (!hit) return;
+    const dir = camera.position.clone().sub(hit.point).normalize();
+    const dist = clamp(camera.position.distanceTo(hit.point) * 0.42, 0.62, 1.6);
+    goTo(null, { p: hit.point.clone().addScaledVector(dir, dist).toArray(), t: hit.point.toArray() });
+  };
+
+  renderer.domElement.addEventListener('dblclick', (ev) => focusAtClientPoint(ev.clientX, ev.clientY));
+
+  // Double-tap support for touch devices
+  let lastTapTime = 0, lastTapX = 0, lastTapY = 0;
+  renderer.domElement.addEventListener('pointerup', (ev) => {
+    if (ev.pointerType !== 'touch' || !ev.isPrimary) return;
+    const now = performance.now();
+    const dist = Math.hypot(ev.clientX - lastTapX, ev.clientY - lastTapY);
+    if (now - lastTapTime < 320 && dist < 28) {
+      lastTapTime = 0;
+      focusAtClientPoint(ev.clientX, ev.clientY);
+    } else {
+      lastTapTime = now;
+      lastTapX = ev.clientX;
+      lastTapY = ev.clientY;
+    }
+  });
+
+  let perfFrames = 0, perfTime = 0, prCeil = pixelRatio, goodWin = 0, lastPrChange = 0;
+
+  // --- потеря/восстановление WebGL-контекста (мобильные при сворачивании вкладки) ---
+  let ctxLost = false;
+  const whiteAO = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+  whiteAO.needsUpdate = true;
+  const cv = renderer.domElement;
+  cv.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();                    // разрешаем браузеру восстановить контекст
+    ctxLost = true;
+    $('loader').classList.remove('done');
+    setLoad(1, 'Восстановление графики');
+  });
+  cv.addEventListener('webglcontextrestored', async () => {
+    try {
+      await nextFrame();
+      // в GPU-памяти пропали PMREM-окружение и AO-текстура пола
+      // (вершинное AO кузова хранится в атрибуте на CPU и сохраняется)
+      scene.environment = buildEnvironment(renderer);
+      floor.setAO(whiteAO);                // пол без контактной тени, но не чёрный
+      ctxLost = false;
+      perfFrames = 0; perfTime = 0; goodWin = 0;
+      resize();
+      needs = 4;
+      $('loader').classList.add('done');
+    } catch (err) {
+      console.error(err);
+      const m = $('loadMsg'); m.textContent = 'Не удалось восстановить сцену — обновите страницу.'; m.classList.add('err');
+    }
+  });
+
+  // после возврата на вкладку и поворота экрана сбрасываем замеры FPS и пересчитываем размеры
+  document.addEventListener('visibilitychange', () => { perfFrames = 0; perfTime = 0; goodWin = 0; });
+  addEventListener('orientationchange', () => setTimeout(resize, 250));  // iOS обновляет innerHeight с задержкой
+  const clock = new THREE.Clock();
+  const render = () => {
+    floor.update(scene, camera, [floor.mesh, backdrop]);
+    fin.uniforms.uTime.value = (performance.now() / 1000) % 100;
+    composer.render();
+  };
+  goTo('hero');
+  const frame = () => {
+    requestAnimationFrame(frame);
+    if (ctxLost) return;
+    const dt = Math.min(clock.getDelta(), 0.1);
+    const now = performance.now();
+    controls.autoRotate = spinOn && !userActive && !tween && now - lastInteract > 6000;
+    if (tween) { stepTween(dt); needs = Math.max(needs, 1); }
+    else if (controls.update(dt)) needs = Math.max(needs, 1);
+    const p = camera.position;
+    if (p.y < 0.06) p.y = 0.06;
+    controls.target.clamp(tMin, tMax);
+    if (needs > 0) {
+      render(); needs--;
+      perfFrames++; perfTime += dt;
+      if (perfFrames === 36) {
+        const avg = perfTime / perfFrames, t = performance.now();
+        if (avg > 0.042 && pixelRatio > 0.85) {
+          prCeil = Math.max(0.85, pixelRatio - 0.15);      // запоминаем, что прежний уровень был тяжёлым
+          pixelRatio = Math.max(0.85, pixelRatio - 0.35);
+          goodWin = 0; lastPrChange = t; resize();
+        } else if (avg > 0.055 && floor.enabled) {
+          floor.enabled = false; needs = 2;
+        } else if (avg < 0.020 && pixelRatio < prCeil - 0.01 && t - lastPrChange > 6000) {
+          if (++goodWin >= 3) {                            // три «хороших» окна подряд, затем шаг вверх
+            pixelRatio = Math.min(prCeil, pixelRatio + 0.25);
+            goodWin = 0; lastPrChange = t; resize();
+          }
+        } else goodWin = 0;
+        perfFrames = 0; perfTime = 0;
+      }
+    }
+  };
+  render();
+  $('loader').classList.add('done');
+  requestAnimationFrame(frame);
+  window.__nx = { renderer, scene, camera, controls, M, meshes, floor, bloom, composer };
+}
+
+main().catch((e) => {
+  console.error(e);
+  const m = $('loadMsg'); m.textContent = 'Не удалось запустить сцену: ' + (e && e.message ? e.message : e); m.classList.add('err');
+});
+</script>
+</body>
+</html>
