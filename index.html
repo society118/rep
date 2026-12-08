@@ -1036,13 +1036,176 @@
       transform: translateX(6px);
     }
 
+    .work-card--featured {
+      grid-template-columns: 1.25fr 1fr;
+      border-color: rgba(255, 90, 31, 0.45);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 90, 31, 0.11), transparent 48%),
+        radial-gradient(circle at 88% 82%, rgba(210, 166, 78, 0.09), transparent 44%),
+        #0b0b0d;
+      box-shadow: 0 0 56px rgba(255, 90, 31, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .work-card--featured:hover {
+      border-color: #ff5a1f;
+      box-shadow: 0 18px 64px rgba(255, 90, 31, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .work-card--featured .work-media {
+      min-height: 320px;
+      border-color: rgba(255, 90, 31, 0.25);
+    }
+
+    .work-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .work-badges .work-tag {
+      margin-bottom: 0;
+    }
+
+    .work-badge-featured {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 90, 31, 0.55);
+      background: rgba(255, 90, 31, 0.14);
+      color: #ff8a5c;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .work-badge-featured i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff5a1f;
+      box-shadow: 0 0 8px #ff5a1f;
+    }
+
+    .work-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .work-stack span {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 12px;
+      font-weight: 700;
+      color: #d4d7de;
+      letter-spacing: 0.02em;
+    }
+
+    .work-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .work-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: #ff5a1f;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: background 0.25s ease, transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+    }
+
+    .work-card--featured:hover .work-cta {
+      background: #ff6b35;
+      box-shadow: 0 8px 24px rgba(255, 90, 31, 0.35);
+    }
+
+    .idx-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 90, 31, 0.5);
+      background: rgba(255, 90, 31, 0.14);
+      color: #ff8a5c;
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+
+    .mockup--noctis {
+      background:
+        radial-gradient(ellipse at 72% 38%, rgba(255, 90, 31, 0.22) 0%, rgba(13, 19, 34, 0.72) 45%, #050608 82%);
+      color: #eceef2;
+    }
+
+    .mockup--noctis .mk-pill {
+      display: inline-block;
+      border: 1px solid rgba(255, 90, 31, 0.6);
+      background: rgba(255, 90, 31, 0.14);
+      color: #ff8a5c;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mk-f1-car {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      width: min(56%, 220px);
+      opacity: 0.92;
+      filter: drop-shadow(0 12px 24px rgba(255, 90, 31, 0.24));
+      pointer-events: none;
+    }
+
     @media (max-width: 860px) {
       .works {
         grid-template-columns: 1fr;
       }
 
-      .work-card {
+      .work-card,
+      .work-card--featured {
         grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .work-card--featured .work-media {
+        min-height: 220px;
+      }
+
+      .work-cta {
+        width: 100%;
+      }
+
+      .work-link {
+        min-height: 44px;
       }
     }
 
@@ -1417,6 +1580,22 @@
       .scene *, .scene { animation: none !important; }
     }
 
+    /* пауза анимаций сцен вне экрана */
+    .scene.is-off, .scene.is-off * { animation-play-state: paused !important; }
+
+    /* карточка NOCTIS без WebGL 2 */
+    .work-no3d { font-size: 13px; font-weight: 700; color: var(--mute); line-height: 1.5; max-width: 46ch; }
+    .work-card.is-no3d { cursor: default; }
+    .work-card.is-no3d:hover { transform: none; }
+    .work-card.is-no3d [data-3d] { display: none !important; }
+    .work-card:not(.is-no3d) [data-no3d] { display: none !important; }
+
+    /* на touch не держим will-change на десятках частиц */
+    @media (hover: none), (pointer: coarse) {
+      .scene > * { will-change: auto; }
+      .scene-px { transition: none; }
+    }
+
     #boot[hidden] { display: none; }
     .w { max-width: 100%; padding-block: .08em .16em; margin-block: -.08em -.16em; }
     h1, h2, h3 { overflow-wrap: anywhere; }
@@ -1539,11 +1718,40 @@
         </div>
       </div>
 
+      <!-- Featured -->
+      <section class="sec">
+        <div class="sec-head" data-r>
+          <span class="eyebrow">Головний проєкт</span>
+          <span class="eyebrow">3D · WebGL</span>
+        </div>
+        <div class="works">
+          <a class="work-card work-card--featured" href="./noctis-nx25/index.html" data-webgl2 data-r>
+            <div class="work-media" data-inline="noctis"></div>
+            <div class="work-body">
+              <div>
+                <div class="work-badges">
+                  <span class="work-badge-featured"><i></i>Головний проєкт</span>
+                  <span class="work-tag">01 · Formula 1 · 3D-студія</span>
+                </div>
+                <h2>NOCTIS NX-25</h2>
+                <p data-3d>Інтерактивний болід Formula 1 у студійному світлі: обертання, зум, подвійний клік/тап для фокусу на деталі. Геометрія й текстури генеруються кодом, без завантаження 3D-моделей.</p>
+                <p data-no3d>Студійна презентація боліда Formula 1. Інтерактивна 3D-сцена недоступна у цьому браузері.</p>
+                <div class="work-stack" data-3d><span>three.js</span><span>WebGL 2</span><span>Bloom</span><span>Baked AO</span></div>
+              </div>
+              <div class="work-actions">
+                <span class="work-cta" data-3d>Відкрити 3D-сцену <span>→</span></span>
+                <span class="work-no3d" data-no3d>Для 3D потрібен браузер із підтримкою WebGL 2 та апаратним прискоренням.</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
       <!-- Demo Projects List -->
       <section class="sec">
         <div class="sec-head" data-r>
           <span class="eyebrow">Демо-проєкти</span>
-          <span class="eyebrow">03 концепти</span>
+          <span class="eyebrow">04 концепти</span>
         </div>
 
         <div class="idx">
@@ -1561,11 +1769,18 @@
             <div class="idx-inline-preview" data-inline="craft"></div>
           </a>
 
-          <a class="idx-row" href="./roast-and-soul/index.html" target="_blank" rel="noopener noreferrer" data-r>
+          <a class="idx-row" href="./roast-and-soul/index.html" target="_blank" rel="noopener noreferrer" data-preview="roast" data-r>
             <span class="idx-title">ROAST &amp; SOUL Coffee</span>
             <span class="idx-meta">Спешелті-кав'ярня · 2 дні</span>
             <span class="idx-arrow">→</span>
             <div class="idx-inline-preview" data-inline="roast"></div>
+          </a>
+
+          <a class="idx-row" href="./noir-and-crema/index.html" target="_blank" rel="noopener noreferrer" data-preview="noir" data-r>
+            <span class="idx-title">NOIR &amp; CREMA Space</span>
+            <span class="idx-meta">Beauty · Barber · Coffee</span>
+            <span class="idx-arrow">→</span>
+            <div class="idx-inline-preview" data-inline="noir"></div>
           </a>
         </div>
       </section>
@@ -1599,11 +1814,31 @@
       </div>
 
       <div class="works">
+        <a class="work-card work-card--featured" href="./noctis-nx25/index.html" data-webgl2 data-r>
+          <div class="work-media" data-inline="noctis"></div>
+          <div class="work-body">
+            <div>
+              <div class="work-badges">
+                <span class="work-badge-featured"><i></i>Головний проєкт</span>
+                <span class="work-tag">01 · Formula 1 · 3D-студія</span>
+              </div>
+              <h2>NOCTIS NX-25</h2>
+              <p data-3d>Інтерактивний болід Formula 1 у студійному світлі: обертання, зум, подвійний клік/тап для фокусу на деталі. Геометрія й текстури генеруються кодом, без завантаження 3D-моделей.</p>
+              <p data-no3d>Студійна презентація боліда Formula 1. Інтерактивна 3D-сцена недоступна у цьому браузері.</p>
+              <div class="work-stack" data-3d><span>three.js</span><span>WebGL 2</span><span>Bloom</span><span>Baked AO</span></div>
+            </div>
+            <div class="work-actions">
+              <span class="work-cta" data-3d>Відкрити 3D-сцену <span>→</span></span>
+              <span class="work-no3d" data-no3d>Для 3D потрібен браузер із підтримкою WebGL 2 та апаратним прискоренням.</span>
+            </div>
+          </div>
+        </a>
+
         <a class="work-card" href="./aura-esthetics/index.html" target="_blank" rel="noopener noreferrer" data-r>
           <div class="work-media" data-inline="aura"></div>
           <div class="work-body">
             <div>
-              <div class="work-tag">01 · Косметологія · 2 дні</div>
+              <div class="work-tag">02 · Косметологія · 2 дні</div>
               <h2>AURA Esthetics</h2>
               <p>Темний glassmorphism-лендінг для клініки естетичної медицини. Інтерактивний CSS 3D-кристал, фільтрація процедур («Усі», «Догляд», «Ін'єкції», «Апаратна»), 3D-картки з показаннями, блок спеціалістів та модальний запис. Стек: HTML5, Tailwind CSS, JavaScript, CSS 3D, Lenis + Motion.</p>
             </div>
@@ -1615,7 +1850,7 @@
           <div class="work-media" data-inline="craft"></div>
           <div class="work-body">
             <div>
-              <div class="work-tag">02 · Барбершоп · 2 дні</div>
+              <div class="work-tag">03 · Барбершоп · 2 дні</div>
               <h2>BLADE &amp; CRAFT Barbershop</h2>
               <p>Брутальний темний лендінг із бронзовими акцентами для чоловічого барбершопу. Металева 3D-емблема з реакцією на курсор, 5 3D-карток послуг із прайсом, категорії барберів та модальне бронювання крісла. Стек: HTML5, Tailwind CSS, JavaScript, CSS 3D, Lenis + Motion.</p>
             </div>
@@ -1627,9 +1862,21 @@
           <div class="work-media" data-inline="roast"></div>
           <div class="work-body">
             <div>
-              <div class="work-tag">03 · Спешелті-кав'ярня · 2 дні</div>
+              <div class="work-tag">04 · Спешелті-кав'ярня · 2 дні</div>
               <h2>ROAST &amp; SOUL Specialty Coffee</h2>
               <p>Атмосферний сайт спешелті-кав'ярні свіжого обсмаження. Інтерактивна 3D-картка бариста, вкладки меню («Класика», «Авторська кава», «Альтернатива / Айс», «Десерти»), кошик та передзамовлення «Кава з собою» з вибором молока й часу. Стек: HTML5, Tailwind CSS, JavaScript, CSS 3D, Lenis + Motion.</p>
+            </div>
+            <div class="work-link">Відкрити демо <span>→</span></div>
+          </div>
+        </a>
+
+        <a class="work-card" href="./noir-and-crema/index.html" target="_blank" rel="noopener noreferrer" data-r>
+          <div class="work-media" data-inline="noir"></div>
+          <div class="work-body">
+            <div>
+              <div class="work-tag">05 · Beauty · Barber · Coffee</div>
+              <h2>NOIR &amp; CREMA Space</h2>
+              <p>Лендінг простору, що поєднує догляд, барбершоп і каву: три напрямки в одному стилі з теплою золотою палітрою.</p>
             </div>
             <div class="work-link">Відкрити демо <span>→</span></div>
           </div>
@@ -1840,6 +2087,38 @@ const PREVIEWS = {
       </div>
       <div class="mk-cube-gold" style="color:#d4a373; border-color: rgba(212,163,115,0.6);">R&amp;S</div>
     </div>
+  `,
+  noctis: `
+    <div class="mockup mockup--noctis">
+      <div class="mk-top">
+        <span class="mk-pill">NOCTIS NX-25</span>
+        <span>FORMULA 1 · WEBGL</span>
+      </div>
+      <div style="max-width:52%">
+        <div class="mk-title">Болід у студійному світлі</div>
+        <div class="mk-sub">Інтерактивна 3D-сцена: обертання, зум, фокус</div>
+      </div>
+      <svg class="mk-f1-car" viewBox="0 0 220 80" aria-hidden="true">
+        <path d="M18 52 L70 44 L112 34 L150 38 L206 46 L206 54 L18 58 Z" fill="#ff5a1f"/>
+        <rect x="6" y="30" width="28" height="7" rx="2" fill="#eceef2"/>
+        <rect x="188" y="58" width="28" height="6" rx="2" fill="#eceef2"/>
+        <circle cx="52" cy="60" r="14" fill="#111318"/><circle cx="52" cy="60" r="6" fill="#4a4e57"/>
+        <circle cx="166" cy="60" r="12" fill="#111318"/><circle cx="166" cy="60" r="5" fill="#4a4e57"/>
+      </svg>
+    </div>
+  `,
+  noir: `
+    <div class="mockup mockup--space" style="background: radial-gradient(circle at 70% 30%, rgba(212,180,131,0.26) 0%, #0b0b0d 66%);">
+      <div class="mk-top">
+        <span class="mk-pill" style="border-color: rgba(212,180,131,0.5); color:#d4b483;">NOIR &amp; CREMA</span>
+        <span>BEAUTY · BARBER · COFFEE</span>
+      </div>
+      <div>
+        <div class="mk-title">Догляд, стиль і кава</div>
+        <div class="mk-sub">Три напрямки в одному просторі</div>
+      </div>
+      <div class="mk-cube-gold" style="color:#d4b483; border-color: rgba(212,180,131,.55);">N&amp;C</div>
+    </div>
   `
 };
 
@@ -1851,14 +2130,17 @@ document.querySelectorAll('[data-inline]').forEach((el) => {
 
 // ===== Animated scenes (inspired by the UMIsushi hero) =====
 const rnd = (a, b) => a + Math.random() * (b - a);
-const dots = (n, bub) => Array.from({ length: n }, () =>
+// touch / узкий экран: меньше частиц и одна волна вместо двух
+const lite = matchMedia('(hover: none), (pointer: coarse)').matches || innerWidth <= 760;
+const cut = (n) => (lite ? Math.max(2, Math.round(n * 0.4)) : n);
+const dots = (n, bub) => Array.from({ length: cut(n) }, () =>
   `<i class="sc-dot" style="--x:${rnd(4, 94).toFixed(0)}%;--s:${rnd(5, 15).toFixed(0)}px;--t:${rnd(7, 13).toFixed(1)}s;--d:${(-rnd(0, 12)).toFixed(1)}s;--sw:${rnd(-30, 40).toFixed(0)}px;--bub:${bub}"></i>`).join('');
-const sparks = (n, c) => Array.from({ length: n }, () =>
+const sparks = (n, c) => Array.from({ length: cut(n) }, () =>
   `<i class="sc-spark" style="--x:${rnd(3, 96).toFixed(0)}%;--y:${rnd(5, 85).toFixed(0)}%;--t:${rnd(2, 5).toFixed(1)}s;--d:${(-rnd(0, 4)).toFixed(1)}s;--spark:${c}"></i>`).join('');
 const wave = (c1, c2) => {
   const p = 'M0 40 Q 150 0 300 40 T 600 40 T 900 40 T 1200 40 V 100 H 0 Z';
   return `<div class="sc-waves">
-    <div class="sc-wave" style="--t:14s;opacity:.55"><svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="${p}" fill="${c1}"/></svg></div>
+    ${lite ? '' : `<div class="sc-wave" style="--t:14s;opacity:.55"><svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="${p}" fill="${c1}"/></svg></div>`}
     <div class="sc-wave" style="--t:9s;bottom:-10%"><svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="${p}" fill="${c2}"/></svg></div>
   </div>`;
 };
@@ -1883,32 +2165,80 @@ const SCENES = {
       <div class="sc-bean sc-float" style="left:44%;top:60%;width:18px;height:24px;--t:7s;--d:-3s;--r0:0deg;--r1:40deg"></div></div>
       <i class="sc-steam" style="--x:62%"></i><i class="sc-steam" style="--x:68%;--d:-1.5s;--t:5s"></i><i class="sc-steam" style="--x:74%;--d:-3s"></i>
       ${sparks(8, '#d4a373')}${dots(6, 'rgba(212,163,115,.5)')}${wave('rgba(111,78,55,.35)', 'rgba(74,44,26,.6)')}
+    </div>`,
+  noctis: () => `<div class="scene">
+      <div class="scene-px" data-depth="16"><div class="sc-sun" style="--c1:#ffb08a;--c2:#ff5a1f;--glow:rgba(255,90,31,.32)"></div></div>
+      ${sparks(14, '#ff8a5c')}${wave('rgba(255,90,31,.10)', 'rgba(255,90,31,.20)')}
+    </div>`,
+  noir: () => `<div class="scene">
+      <div class="scene-px" data-depth="16"><div class="sc-sun" style="--c1:#ecd5ad;--c2:#8c5a32;--glow:rgba(212,180,131,.34)"></div></div>
+      <div class="scene-px" data-depth="28"><div class="sc-gem sc-float" style="left:68%;top:38%;--t:7s;--dx:10px"></div></div>
+      ${sparks(10, '#d4b483')}${wave('rgba(212,180,131,.13)', 'rgba(140,90,50,.32)')}
     </div>`
 };
 
 // Inject scenes into every preview + mouse parallax
+const sceneIO = 'IntersectionObserver' in window
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((en) => en.target.classList.toggle('is-off', !en.isIntersecting));
+    }, { rootMargin: '80px' })
+  : null;
+
 function mountScenes(root) {
   root.querySelectorAll('.mockup').forEach((mk) => {
-    if (mk.querySelector('.scene')) return;
+    if (mk.querySelector(':scope > .scene')) return;
     const key = mk.closest('[data-inline]')?.getAttribute('data-inline') || mk.dataset.scene;
-    if (SCENES[key]) mk.insertAdjacentHTML('afterbegin', SCENES[key]());
+    if (!SCENES[key]) return;
+    mk.insertAdjacentHTML('afterbegin', SCENES[key]());
+    const sc = mk.firstElementChild;
+    if (sceneIO && sc) { sc.classList.add('is-off'); sceneIO.observe(sc); }
   });
 }
 function bindParallax(host) {
-  const layers = () => host.querySelectorAll('.scene-px');
-  host.addEventListener('pointermove', (e) => {
-    const r = host.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    layers().forEach((l) => {
+  if (lite || reducedMotion || host.__px) return;   // на touch параллакс не нужен
+  host.__px = true;
+  let layers = null, raf = 0, cx = 0, cy = 0;
+  const paint = () => {
+    raf = 0;
+    const r = host.getBoundingClientRect();          // один раз за кадр, а не на каждый event
+    const x = (cx - r.left) / r.width - 0.5;
+    const y = (cy - r.top) / r.height - 0.5;
+    layers.forEach((l) => {
       const d = +l.dataset.depth || 10;
       l.style.transform = `translate3d(${(-x * d).toFixed(1)}px, ${(-y * d).toFixed(1)}px, 0)`;
     });
+  };
+  host.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    layers = layers || host.querySelectorAll('.scene-px');
+    cx = e.clientX; cy = e.clientY;
+    if (!raf) raf = requestAnimationFrame(paint);
   });
-  host.addEventListener('pointerleave', () => layers().forEach((l) => (l.style.transform = '')));
+  host.addEventListener('pointerleave', () => {
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    (layers || host.querySelectorAll('.scene-px')).forEach((l) => (l.style.transform = ''));
+  });
 }
 document.querySelectorAll('[data-inline]').forEach((el) => { mountScenes(el); bindParallax(el.closest('.work-card') || el); });
 window.mountScenes = mountScenes;
+
+const HAS_WEBGL2 = (() => {
+  try {
+    if (!window.WebGL2RenderingContext) return false;
+    const gl = document.createElement('canvas').getContext('webgl2');
+    if (!gl) return false;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();  // не держим лишний контекст
+    return true;
+  } catch { return false; }
+})();
+
+document.querySelectorAll('[data-webgl2]').forEach((card) => {
+  if (HAS_WEBGL2) return;
+  card.classList.add('is-no3d');           // CSS скрывает [data-3d], показывает [data-no3d]
+  card.removeAttribute('href');            // без перехода в сцену, которая не запустится
+  card.removeAttribute('target');
+  card.setAttribute('aria-disabled', 'true');
+});
 
 // Split headings into word masks (.w > span)
 if (!reducedMotion) document.querySelectorAll('[data-words]').forEach((el) => {
