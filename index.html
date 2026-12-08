@@ -1772,12 +1772,6 @@
             <div class="idx-inline-preview" data-inline="roast"></div>
           </a>
 
-          <a class="idx-row" href="./noir-and-crema/index.html" target="_blank" rel="noopener noreferrer" data-preview="noir" data-r>
-            <span class="idx-title">NOIR &amp; CREMA Space</span>
-            <span class="idx-meta">Beauty · Barber · Coffee</span>
-            <span class="idx-arrow">→</span>
-            <div class="idx-inline-preview" data-inline="noir"></div>
-          </a>
         </div>
       </section>
 
@@ -1838,7 +1832,7 @@
               <h2>AURA Esthetics</h2>
               <p>Темний glassmorphism-лендінг для клініки естетичної медицини. Інтерактивний CSS 3D-кристал, фільтрація процедур («Усі», «Догляд», «Ін'єкції», «Апаратна»), 3D-картки з показаннями, блок спеціалістів та модальний запис. Стек: HTML5, Tailwind CSS, JavaScript, CSS 3D, Lenis + Motion.</p>
             </div>
-            <div class="work-link">Відкрити демо <span>→</span></div>
+            <div class="work-link">Переглянути сайт <span>→</span></div>
           </div>
         </a>
 
@@ -1850,7 +1844,7 @@
               <h2>BLADE &amp; CRAFT Barbershop</h2>
               <p>Брутальний темний лендінг із бронзовими акцентами для чоловічого барбершопу. Металева 3D-емблема з реакцією на курсор, 5 3D-карток послуг із прайсом, категорії барберів та модальне бронювання крісла. Стек: HTML5, Tailwind CSS, JavaScript, CSS 3D, Lenis + Motion.</p>
             </div>
-            <div class="work-link">Відкрити демо <span>→</span></div>
+            <div class="work-link">Переглянути сайт <span>→</span></div>
           </div>
         </a>
 
@@ -1862,21 +1856,10 @@
               <h2>ROAST &amp; SOUL Specialty Coffee</h2>
               <p>Атмосферний сайт спешелті-кав'ярні свіжого обсмаження. Інтерактивна 3D-картка бариста, вкладки меню («Класика», «Авторська кава», «Альтернатива / Айс», «Десерти»), кошик та передзамовлення «Кава з собою» з вибором молока й часу. Стек: HTML5, Tailwind CSS, JavaScript, CSS 3D, Lenis + Motion.</p>
             </div>
-            <div class="work-link">Відкрити демо <span>→</span></div>
+            <div class="work-link">Переглянути сайт <span>→</span></div>
           </div>
         </a>
 
-        <a class="work-card" href="./noir-and-crema/index.html" target="_blank" rel="noopener noreferrer" data-r>
-          <div class="work-media" data-inline="noir"></div>
-          <div class="work-body">
-            <div>
-              <div class="work-tag">05 · Beauty · Barber · Coffee</div>
-              <h2>NOIR &amp; CREMA Space</h2>
-              <p>Лендінг простору, що поєднує догляд, барбершоп і каву: три напрямки в одному стилі з теплою золотою палітрою.</p>
-            </div>
-            <div class="work-link">Відкрити демо <span>→</span></div>
-          </div>
-        </a>
       </div>
 
       <div class="end" data-r>
@@ -2304,8 +2287,8 @@ function hideFloatingPreview() {
 }
 
 let currentTab;
-function applyRoute() {
-  const hash = location.hash.slice(1);
+function applyRoute(forcedTab) {
+  const hash = typeof forcedTab === 'string' ? forcedTab : location.hash.slice(1);
   const button = tabBtns.find((tab) => tab.dataset.tab === hash) || tabBtns[0];
   const nextTab = button.dataset.tab;
   if (nextTab === currentTab) return;
@@ -2326,9 +2309,12 @@ function applyRoute() {
 
 function navigate(tab) {
   const id = `#${tab}`;
-  if (location.hash !== id) history.pushState(null, '', id);
+  // In sandboxed iframes (e.g. Claude preview) pushState throws; tabs still switch without URL update
+  if (location.hash !== id) {
+    try { history.pushState(null, '', id); } catch (e) { /* ignore */ }
+  }
   const changed = currentTab !== tab;
-  applyRoute();
+  applyRoute(tab);
   if (!changed) window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
 }
 
@@ -2336,8 +2322,8 @@ tabBtns.forEach((button) => button.addEventListener('click', () => navigate(butt
 document.querySelectorAll('[data-nav]').forEach((control) => {
   control.addEventListener('click', () => navigate(control.dataset.nav));
 });
-window.addEventListener('popstate', applyRoute);
-window.addEventListener('hashchange', applyRoute);
+window.addEventListener('popstate', () => applyRoute());
+window.addEventListener('hashchange', () => applyRoute());
 applyRoute();
 
 // Custom Cursor & Floating Preview (Desktop)
