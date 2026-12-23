@@ -29,17 +29,23 @@ function route(){
   }
 }
 window.addEventListener('hashchange',route)
-find('#close').onclick = () => dialog.close()
+function exitCase(){
+  if(history.state?.caseEntry){
+    history.back()
+    return
+  }
+  history.replaceState(null,'',previous || '#projects')
+  route()
+}
+find('#close').onclick = exitCase
+dialog.oncancel = e => {
+  e.preventDefault()
+  exitCase()
+}
 dialog.onclick = e => {
   if(e.target !== dialog) return
   const r=dialog.getBoundingClientRect()
-  if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close()
-}
-dialog.onclose = () => {
-  if(current() === 'noctis'){
-    if(history.state?.caseEntry) history.back()
-    else history.replaceState(null,'',previous || '#projects')
-  }
+  if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) exitCase()
 }
 find('a[href="#noctis"]').onclick = e => {
   if(e.ctrlKey || e.metaKey || e.shiftKey) return
