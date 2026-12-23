@@ -1,0 +1,30 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ROTOR — Порошкове фарбування дисків у Дніпрі</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap line"><a href="#top" class="logo"><i></i>ROTOR</a><nav><a href=../index.html#noctis>Портфоліо</a><a href="#config">Конфігуратор</a><a href="#result">До / Після</a><a href="#service">Послуги</a></nav><button class="outline order">Залишити заявку</button></div></header>
+<main id="top">
+<section class="hero" id="config"><div class="wrap intro">
+<div class="copy"><div class="eyebrow"><b></b>СТУДІЯ ПОРОШКОВОГО ФАРБУВАННЯ</div>
+<h1>ФАРБУВАННЯ<br>ДИСКІВ<span>.</span></h1>
+<p>Відновлення та порошкове фарбування дисків у Дніпрі. Приміряйте колір у 3D та дізнайтеся вартість.</p>
+<button class="primary order">Отримати оцінку</button></div>
+<div class="model"><canvas id="wheel" width="900" height="900" aria-label="3D-диск. Обертайте мишею або стрілками клавіатури" tabindex="0"></canvas>
+<div class="hint"><svg width="32" height="24" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 17C-4 15 1 6 16 6S36 15 20 17m4-4-5 4 5 3"/></svg>Потягніть, щоб обертати</div><button id="reset" title="Початковий ракурс" aria-label="Початковий ракурс">⟲</button></div></div>
+<div class="wrap panel">
+<div><label>Колір покриття <strong id="color"></strong></label><div id="colors"></div></div>
+<div><label for="size">Діаметр диска</label><div class="select"><select id="size"></select></div></div>
+<div><label>Кількість дисків</label><div class="step"><button id="minus" aria-label="Менше">−</button><output id="qty">4</output><button id="plus" aria-label="Більше">+</button></div></div>
+<div><label>Орієнтовна ціна</label><output id="cost" aria-live="polite"></output></div>
+</div></section>
+<section class="wrap split" id="result"><div><div class="eyebrow"><b></b>ВІЗУАЛІЗАЦІЯ</div><h2>ДО ТА ПІСЛЯ<span>.</span></h2><p>Пересувайте повзунок, щоб порівняти зношений диск із вибраним покриттям. Це 3D-модель. Відтінок на екрані може відрізнятися від реального.</p><a class="outline" href="#config">Змінити колір</a></div>
+<div class="compare"><canvas id="after"></canvas><canvas id="before"></canvas><div id="divider"></div><small>До</small><small>Після</small><input id="slide" aria-label="Межа порівняння" type="range" value="50"></div></section>
+<section class="wrap split" id="service"><div><h2>ПОСЛУГИ<span>.</span></h2><p>Розрахунок включає підготовку та фарбування. Ремонт пошкоджень оцінюємо окремо за фото.</p><button class="primary order">Надіслати фото</button></div><div>
+<details open><summary>Підготовка поверхні</summary><p>Знімаємо старе покриття, очищаємо поверхню та перевіряємо стан кожного диска.</p></details>
+<details><summary>Порошкове фарбування</summary><p>Наносимо ґрунт, порошкову фарбу вибраного кольору та захисний лак із полімеризацією в печі.</p></details>
+<details><summary>Оцінка пошкоджень</summary><p>Додайте фото диска цілком та крупний план дефекту. Остаточну вартість і можливість ремонту визначає майстер після огляду.</p></details></div></section>
+</main><footer class="wrap line"><a href="#top" class="logo"><i></i>ROTOR</a><a href=../index.html#noctis>Портфоліо</a> · Демо · Ціни умовні</footer>
+<dialog><form><button type="button" id="close" aria-label="Закрити">×</button><h2>ЗАЯВКА<span>.</span></h2><p id="summary"></p>
+<label for="note">Коментар для майстра</label><textarea id="note" maxlength="400" placeholder="Наприклад, є подряпини на ободі"></textarea>
+<label for="photo">Фото диска (за бажанням)</label><input type="file" accept="image/*" id="photo"><img id="preview" alt="Фото диска" hidden>
+<p id="info">Демо. У Telegram виберіть одержувача й підтвердьте відправлення. Якщо відкриється лише текст, додайте фото вручну.</p>
+<button class="primary" type="submit">Поділитися заявкою</button><button type="button" class="outline" id="copy">Скопіювати текст</button></form></dialog>
+<script src="wheel.js"></script><script src="app.js"></script></body></html>
