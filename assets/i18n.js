@@ -7,7 +7,7 @@
       code: 'RUB',
       symbol: '₽',
       locale: 'ru-RU',
-      rate: 2.2,
+      rate: 2,
       label: 'RU · ₽',
       format(uah) {
         const raw = Number(uah) * this.rate;
@@ -32,7 +32,7 @@
       code: 'USD',
       symbol: '$',
       locale: 'en-US',
-      rate: 0.024,
+      rate: 0.025,
       label: 'EN · $',
       format(uah) {
         const raw = Number(uah) * this.rate;
