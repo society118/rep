@@ -1,30 +1,30 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ROTOR — Порошкове фарбування дисків у Дніпрі</title><link rel="stylesheet" href="style.css"></head>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ROTOR — Порошковая покраска дисков</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../assets/i18n.css"><script src="../assets/i18n.js"></script></head>
 <body>
-<header><div class="wrap line"><a href="#top" class="logo"><i></i>ROTOR</a><nav><a href=../index.html#noctis>Портфоліо</a><a href="#config">Конфігуратор</a><a href="#result">До / Після</a><a href="#service">Послуги</a></nav><button class="outline order">Залишити заявку</button></div></header>
+<header><div class="wrap line"><a href="#top" class="logo"><i></i>ROTOR</a><nav><a href="../index.html#noctis" data-i18n="nav_portfolio">Портфолио</a><a href="#config" data-i18n="nav_config">Конфигуратор</a><a href="#result" data-i18n="nav_result">До / После</a><a href="#service" data-i18n="nav_service">Услуги</a></nav><button class="outline order" data-i18n="btn_request">Оставить заявку</button></div></header>
 <main id="top">
 <section class="hero" id="config"><div class="wrap intro">
-<div class="copy"><div class="eyebrow"><b></b>СТУДІЯ ПОРОШКОВОГО ФАРБУВАННЯ</div>
-<h1>ФАРБУВАННЯ<br>ДИСКІВ<span>.</span></h1>
-<p>Відновлення та порошкове фарбування дисків у Дніпрі. Приміряйте колір у 3D та дізнайтеся вартість.</p>
-<button class="primary order">Отримати оцінку</button></div>
-<div class="model"><canvas id="wheel" width="900" height="900" aria-label="3D-диск. Обертайте мишею або стрілками клавіатури" tabindex="0"></canvas>
-<div class="hint"><svg width="32" height="24" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 17C-4 15 1 6 16 6S36 15 20 17m4-4-5 4 5 3"/></svg>Потягніть, щоб обертати</div><button id="reset" title="Початковий ракурс" aria-label="Початковий ракурс">⟲</button></div></div>
+<div class="copy"><div class="eyebrow"><b></b><span data-i18n="eyebrow">СТУДИЯ ПОРОШКОВОЙ ПОКРАСКИ</span></div>
+<h1 data-i18n-html="h1">ПОКРАСКА<br>ДИСКОВ<span>.</span></h1>
+<p data-i18n="hero_p">Восстановление и порошковая покраска дисков. Примерьте цвет в 3D и узнайте стоимость.</p>
+<button class="primary order" data-i18n="btn_estimate">Получить оценку</button></div>
+<div class="model"><canvas id="wheel" width="900" height="900" aria-label="3D-диск. Вращайте мышью или стрелками клавиатуры" data-i18n-aria="wheel_aria" tabindex="0"></canvas>
+<div class="hint"><svg width="32" height="24" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 17C-4 15 1 6 16 6S36 15 20 17m4-4-5 4 5 3"/></svg><span data-i18n="drag_hint">Потяните, чтобы вращать</span></div><button id="reset" title="Начальный ракурс" aria-label="Начальный ракурс" data-i18n-title="reset_title" data-i18n-aria="reset_title">⟲</button></div></div>
 <div class="wrap panel">
-<div><label>Колір покриття <strong id="color"></strong></label><div id="colors"></div></div>
-<div><label for="size">Діаметр диска</label><div class="select"><select id="size"></select></div></div>
-<div><label>Кількість дисків</label><div class="step"><button id="minus" aria-label="Менше">−</button><output id="qty">4</output><button id="plus" aria-label="Більше">+</button></div></div>
-<div><label>Орієнтовна ціна</label><output id="cost" aria-live="polite"></output></div>
+<div><label><span data-i18n="lbl_color">Цвет покрытия</span> <strong id="color"></strong></label><div id="colors"></div></div>
+<div><label for="size" data-i18n="lbl_size">Диаметр диска</label><div class="select"><select id="size"></select></div></div>
+<div><label data-i18n="lbl_qty">Количество дисков</label><div class="step"><button id="minus" aria-label="Меньше" data-i18n-aria="minus_aria">−</button><output id="qty">4</output><button id="plus" aria-label="Больше" data-i18n-aria="plus_aria">+</button></div></div>
+<div><label data-i18n="lbl_cost">Ориентировочная цена</label><output id="cost" aria-live="polite"></output></div>
 </div></section>
-<section class="wrap split" id="result"><div><div class="eyebrow"><b></b>ВІЗУАЛІЗАЦІЯ</div><h2>ДО ТА ПІСЛЯ<span>.</span></h2><p>Пересувайте повзунок, щоб порівняти зношений диск із вибраним покриттям. Це 3D-модель. Відтінок на екрані може відрізнятися від реального.</p><a class="outline" href="#config">Змінити колір</a></div>
-<div class="compare"><canvas id="after"></canvas><canvas id="before"></canvas><div id="divider"></div><small>До</small><small>Після</small><input id="slide" aria-label="Межа порівняння" type="range" value="50"></div></section>
-<section class="wrap split" id="service"><div><h2>ПОСЛУГИ<span>.</span></h2><p>Розрахунок включає підготовку та фарбування. Ремонт пошкоджень оцінюємо окремо за фото.</p><button class="primary order">Надіслати фото</button></div><div>
-<details open><summary>Підготовка поверхні</summary><p>Знімаємо старе покриття, очищаємо поверхню та перевіряємо стан кожного диска.</p></details>
-<details><summary>Порошкове фарбування</summary><p>Наносимо ґрунт, порошкову фарбу вибраного кольору та захисний лак із полімеризацією в печі.</p></details>
-<details><summary>Оцінка пошкоджень</summary><p>Додайте фото диска цілком та крупний план дефекту. Остаточну вартість і можливість ремонту визначає майстер після огляду.</p></details></div></section>
-</main><footer class="wrap line"><a href="#top" class="logo"><i></i>ROTOR</a><a href=../index.html#noctis>Портфоліо</a> · Демо · Ціни умовні</footer>
-<dialog><form><button type="button" id="close" aria-label="Закрити">×</button><h2>ЗАЯВКА<span>.</span></h2><p id="summary"></p>
-<label for="note">Коментар для майстра</label><textarea id="note" maxlength="400" placeholder="Наприклад, є подряпини на ободі"></textarea>
-<label for="photo">Фото диска (за бажанням)</label><input type="file" accept="image/*" id="photo"><img id="preview" alt="Фото диска" hidden>
-<p id="info">Демо. У Telegram виберіть одержувача й підтвердьте відправлення. Якщо відкриється лише текст, додайте фото вручну.</p>
-<button class="primary" type="submit">Поділитися заявкою</button><button type="button" class="outline" id="copy">Скопіювати текст</button></form></dialog>
+<section class="wrap split" id="result"><div><div class="eyebrow"><b></b><span data-i18n="vis_eyebrow">ВИЗУАЛИЗАЦИЯ</span></div><h2 data-i18n-html="res_h2">ДО И ПОСЛЕ<span>.</span></h2><p data-i18n="res_p">Передвигайте ползунок, чтобы сравнить изношенный диск с выбранным покрытием. Это 3D-модель. Оттенок на экране может отличаться от реального.</p><a class="outline" href="#config" data-i18n="btn_change_color">Изменить цвет</a></div>
+<div class="compare"><canvas id="after"></canvas><canvas id="before"></canvas><div id="divider"></div><small data-i18n="lbl_before">До</small><small data-i18n="lbl_after">После</small><input id="slide" aria-label="Граница сравнения" data-i18n-aria="slide_aria" type="range" value="50"></div></section>
+<section class="wrap split" id="service"><div><h2 data-i18n-html="srv_h2">УСЛУГИ<span>.</span></h2><p data-i18n="srv_p">Расчёт включает подготовку и покраску. Ремонт повреждений оцениваем отдельно по фото.</p><button class="primary order" data-i18n="btn_send_photo">Отправить фото</button></div><div>
+<details open><summary data-i18n="s1_q">Подготовка поверхности</summary><p data-i18n="s1_a">Снимаем старое покрытие, очищаем поверхность и проверяем состояние каждого диска.</p></details>
+<details><summary data-i18n="s2_q">Порошковая покраска</summary><p data-i18n="s2_a">Наносим грунт, порошковую краску выбранного цвета и защитный лак с полимеризацией в печи.</p></details>
+<details><summary data-i18n="s3_q">Оценка повреждений</summary><p data-i18n="s3_a">Добавьте фото диска целиком и крупный план дефекта. Итоговую стоимость и возможность ремонта определяет мастер после осмотра.</p></details></div></section>
+</main><footer class="wrap line"><a href="#top" class="logo"><i></i>ROTOR</a><span data-i18n-html="footer_note"><a href="../index.html#noctis">Портфолио</a> · Демо · Цены условные</span></footer>
+<dialog><form><button type="button" id="close" aria-label="Закрыть" data-i18n-aria="close_aria">×</button><h2 data-i18n-html="modal_h2">ЗАЯВКА<span>.</span></h2><p id="summary"></p>
+<label for="note" data-i18n="lbl_note">Комментарий для мастера</label><textarea id="note" maxlength="400" placeholder="Например, есть царапины на ободе" data-i18n-placeholder="note_ph"></textarea>
+<label for="photo" data-i18n="lbl_photo">Фото диска (по желанию)</label><input type="file" accept="image/*" id="photo"><img id="preview" alt="Фото диска" hidden>
+<p id="info" data-i18n="modal_info">Демо. В Telegram выберите получателя и подтвердите отправку. Если откроется только текст, добавьте фото вручную.</p>
+<button class="primary" type="submit" data-i18n="btn_share">Поделиться заявкой</button><button type="button" class="outline" id="copy" data-i18n="btn_copy">Скопировать текст</button></form></dialog>
 <script src="wheel.js"></script><script src="app.js"></script></body></html>

@@ -1,77 +1,75 @@
 <!doctype html>
-<html lang="uk">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AURA Esthetics — студія естетичної косметології у Дніпрі</title>
-<meta name="description" content="AURA Esthetics у Дніпрі. Догляд за обличчям, чистки, апаратна й ін’єкційна косметологія. Порівняйте ціни та тривалість процедур, оберіть фахівця для консультації.">
+<title>AURA Esthetics — студия эстетической косметологии</title>
+<meta name="description" content="AURA Esthetics. Уход за лицом, чистки, аппаратная и инъекционная косметология. Сравните цены и длительность процедур, выберите специалиста для консультации.">
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="AURA Esthetics — косметологія у Дніпрі">
-<meta property="og:description" content="Вибір процедур, спеціалістів і часу для консультації. Демо студії AURA.">
+<meta property="og:title" content="AURA Esthetics — косметология">
+<meta property="og:description" content="Выбор процедур, специалистов и времени для консультации. Демо студии AURA.">
 <meta property="og:image" content="https://portfolio-roan-zeta-77.vercel.app/aura-esthetics/media/skin.webp">
 <link rel="canonical" href="https://portfolio-roan-zeta-77.vercel.app/aura-esthetics/">
 <link rel="preload" href="media/cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/cyrillic-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="studio.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BeautySalon","name":"AURA Esthetics","description":"Демонстраційний сайт студії естетичної косметології","address":{"@type":"PostalAddress","addressLocality":"Дніпро","addressCountry":"UA"},"priceRange":"₴₴","currenciesAccepted":"UAH","openingHours":"Mo-Su 09:00-20:00","url":"https://portfolio-roan-zeta-77.vercel.app/aura-esthetics/","image":"https://portfolio-roan-zeta-77.vercel.app/aura-esthetics/media/skin.webp"}
-</script>
+<link rel="stylesheet" href="../assets/i18n.css">
+<script src="../assets/i18n.js"></script>
 <script src="studio.js" defer></script></head>
 <body id="top">
 <header><div class="wrap bar">
 <a class="logo" href="#top">AURA<small>ESTHETICS</small></a>
-<nav id="nav"><a href="#services">Послуги</a><a href="#results">До та після</a><a href="#team">Спеціалісти</a><a href="#faq">Питання</a><a href="#contacts">Контакти</a></nav>
-<a class="city" href="#contacts"><svg width="19" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Дніпро</a>
+<nav id="nav"><a href="#services" data-i18n="nav_services">Услуги</a><a href="#results" data-i18n="nav_results">До и после</a><a href="#team" data-i18n="nav_team">Специалисты</a><a href="#faq" data-i18n="nav_faq">Вопросы</a><a href="#contacts" data-i18n="nav_contacts">Контакты</a></nav>
+<a class="city" href="#contacts"><svg width="19" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span data-i18n="city">Днепр</span></a>
 <button aria-expanded="false" aria-controls="nav" aria-label="Меню" id="menu"><i></i><i></i></button>
 </div></header>
 <main>
 <section class="hero">
 <div class="gallery">
-<img id="mainImage" src="media/skin.webp" width="1536" height="1024" fetchpriority="high" alt="Макропортрет у теплому світлі">
-<div class="controls"><button id="prev" aria-label="Попередній кадр"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output id="slide">01 / 03</output><button id="next" aria-label="Наступний кадр"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<img id="mainImage" src="media/skin.webp" width="1536" height="1024" fetchpriority="high" alt="Макропортрет в тёплом свете">
+<div class="controls"><button id="prev" aria-label="Предыдущий кадр"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output id="slide">01 / 03</output><button id="next" aria-label="Следующий кадр"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div>
 <div class="wrap lead">
-<div class="kicker">Студія естетики обличчя</div>
-<h1>Естетична<br><em>косметологія</em></h1>
-<p>Підберемо догляд за станом вашої шкіри. На першій консультації обговоримо цілі, складемо план і пояснимо вартість.</p>
-<a class="button" href="#booking" data-service="Консультація">Записатися на консультацію</a>
+<div class="kicker" data-i18n="kicker">Студия эстетики лица</div>
+<h1 data-i18n-html="h1">Эстетическая<br><em>косметология</em></h1>
+<p data-i18n="hero_p">Подберём уход по состоянию вашей кожи. На первой консультации обсудим цели, составим план и объясним стоимость.</p>
+<a class="button" href="#booking" data-service="consult" data-i18n="btn_consult">Записаться на консультацию</a>
 </div>
 </section>
 <section class="wrap block" id="services">
-<div class="title"><h2>Наші <em>послуги</em></h2><p>Вартість вказана за один візит. Остаточну суму узгоджуємо до початку процедури.</p></div>
+<div class="title"><h2 data-i18n-html="srv_h2">Наши <em>услуги</em></h2><p data-i18n="srv_p">Стоимость указана за один визит. Итоговую сумму согласуем до начала процедуры.</p></div>
 <div id="catalog"></div>
 </section>
 <section class="wash" id="results"><div class="wrap block">
-<div class="title"><h2>До <em>та після</em></h2><p>Змодельовані приклади, створені за допомогою ШІ. Це не фото пацієнтів і не прогноз результату.</p></div>
-<div id="filters" role="group" aria-label="Фільтр протоколів"><button aria-pressed="true">Усі</button><button aria-pressed="false">Догляд</button><button aria-pressed="false">Чистки</button><button aria-pressed="false">Ін’єкції</button></div>
+<div class="title"><h2 data-i18n-html="res_h2">До <em>и после</em></h2><p data-i18n="res_p">Смоделированные примеры, созданные с помощью ИИ. Это не фото пациентов и не прогноз результата.</p></div>
+<div id="filters" role="group" aria-label="Фильтр протоколов"></div>
 <div class="grid" id="cases"></div></div></section>
 <section class="wrap block" id="team">
-<div class="title"><h2>Наші <em>спеціалісти</em></h2><p>Демонстраційні профілі. Портрети створені за допомогою ШІ, імена й стаж наведені для прикладу.</p></div>
+<div class="title"><h2 data-i18n-html="team_h2">Наши <em>специалисты</em></h2><p data-i18n="team_p">Демонстрационные профили. Портреты созданы с помощью ИИ, имена и стаж приведены для примера.</p></div>
 <div class="grid" id="people"></div>
-<details class="license"><summary>Ліцензія та документи</summary><p>Це портфоліо дизайнера. Дані про ліцензію клініки та документи фахівців не надані. Для перевірки медичної практики потрібні назва юридичної особи, код ЄДРПОУ та реквізити рішення МОЗ.</p></details>
+<details class="license"><summary data-i18n="lic_q">Лицензия и документы</summary><p data-i18n="lic_a">Это портфолио дизайнера. Данные о лицензии клиники и документах специалистов не предоставлены.</p></details>
 </section>
-<section class="wrap block split" id="faq"><h2>Часті <em>питання</em></h2><div>
-<details open><summary>Як обрати процедуру?</summary><p>Якщо ви ще не визначилися, оберіть консультацію. На зустрічі можна розповісти про свій звичний догляд та обговорити очікування зі спеціалістом.</p></details>
-<details><summary>Скільки коштує консультація?</summary><p>У демонстраційному прайсі перша консультація безкоштовна. Для розмови з фахівцем передбачено 30 хвилин.</p></details>
-<details><summary>Чи можна обрати конкретного спеціаліста?</summary><p>Так. Натисніть «Обрати спеціаліста» під портретом або вкажіть ім’я у додаткових параметрах форми.</p></details>
-<details><summary>Коли запис вважається підтвердженим?</summary><p>Після відповіді адміністратора з датою та часом візиту. У цій демоверсії форма лише готує текст заявки.</p></details></div></section>
+<section class="wrap block split" id="faq"><h2 data-i18n-html="faq_h2">Частые <em>вопросы</em></h2><div>
+<details open><summary data-i18n="f1_q">Как выбрать процедуру?</summary><p data-i18n="f1_a">Если вы ещё не определились, выберите консультацию. На встрече можно рассказать о привычном уходе и обсудить ожидания со специалистом.</p></details>
+<details><summary data-i18n="f2_q">Сколько стоит консультация?</summary><p data-i18n="f2_a">В демонстрационном прайсе первая консультация бесплатная. Для разговора со специалистом предусмотрено 30 минут.</p></details>
+<details><summary data-i18n="f3_q">Можно ли выбрать конкретного специалиста?</summary><p data-i18n="f3_a">Да. Нажмите «Выбрать специалиста» под портретом или укажите имя в дополнительных параметрах формы.</p></details>
+<details><summary data-i18n="f4_q">Когда запись считается подтверждённой?</summary><p data-i18n="f4_a">После ответа администратора с датой и временем визита. В этой демоверсии форма только готовит текст заявки.</p></details></div></section>
 <section class="wash" id="contacts"><div class="wrap block split">
-<div class="location"><img src="media/studio.webp" width="512" height="512" alt="Візуалізація інтер’єру AURA" loading="lazy"><h3>Дніпро, центр</h3><p>Щодня з 09:00 до 20:00</p><a class="textlink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=центр+Дніпра+Україна">Район у Google Maps ↗</a><small>Орієнтовна локація демостудії</small></div>
-<div id="booking"><h2>Запис <em>на візит</em></h2>
-<p>Підготуйте заявку для адміністратора. У демоверсії дані залишаються на вашому пристрої.</p>
+<div class="location"><img src="media/studio.webp" width="512" height="512" alt="Визуализация интерьера AURA" loading="lazy"><h3 data-i18n="loc_h">Днепр, центр</h3><p data-i18n="loc_hours">Ежедневно с 09:00 до 20:00</p><a class="textlink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=центр+Днепра+Украина" data-i18n="loc_map">Район в Google Maps ↗</a><small data-i18n="loc_note">Ориентировочная локация демостудии</small></div>
+<div id="booking"><h2 data-i18n-html="book_h2">Запись <em>на визит</em></h2>
+<p data-i18n="book_p">Подготовьте заявку для администратора. В демоверсии данные остаются на вашем устройстве.</p>
 <form id="visit">
-<label>Ваше ім’я<input name="client" autocomplete="given-name" placeholder="Ім’я" maxlength="60" required pattern=".*\S.*"></label>
-<label>Контакт у месенджері<input name="contact" placeholder="Telegram @нік або номер Viber" maxlength="70" required minlength="4" pattern=".*\S.*"></label>
-<label>Процедура<select name="service" id="service"><option>Консультація</option></select></label>
+<label><span data-i18n="lbl_name">Ваше имя</span><input name="client" autocomplete="given-name" placeholder="Имя" data-i18n-placeholder="ph_name" maxlength="60" required pattern=".*\S.*"></label>
+<label><span data-i18n="lbl_contact">Контакт в мессенджере</span><input name="contact" placeholder="Telegram @ник или номер Viber" data-i18n-placeholder="ph_contact" maxlength="70" required minlength="4" pattern=".*\S.*"></label>
+<label><span data-i18n="lbl_service">Процедура</span><select name="service" id="service"></select></label>
 <output id="quote" aria-live="polite"></output>
-<details id="extra"><summary>Спеціаліст, дата й час</summary>
-<label>Спеціаліст<select id="person" name="person"><option value="">За рекомендацією студії</option></select></label>
-<div class="times"><label>Бажана дата<input type="date" name="day" id="day"></label><label>Час<select name="time"><option value="">Будь-який</option><option>10:00</option><option>12:30</option><option>15:00</option><option>18:00</option></select></label></div></details>
-<button class="button">Підготувати заявку</button></form>
-<div hidden id="ready"><label>Текст заявки<textarea readonly rows="7" id="message"></textarea></label><p>Заявку ще не надіслано. Це демо без підключеного адміністратора.</p><button class="button" id="copy">Скопіювати заявку</button> <button id="edit" class="textlink">Змінити</button><output id="status"></output></div>
+<details id="extra"><summary data-i18n="extra_sum">Специалист, дата и время</summary>
+<label><span data-i18n="lbl_person">Специалист</span><select id="person" name="person"></select></label>
+<div class="times"><label><span data-i18n="lbl_day">Желаемая дата</span><input type="date" name="day" id="day"></label><label><span data-i18n="lbl_time">Время</span><select name="time" id="timeSelect"><option value="">Любое</option><option>10:00</option><option>12:30</option><option>15:00</option><option>18:00</option></select></label></div></details>
+<button class="button" data-i18n="btn_prepare">Подготовить заявку</button></form>
+<div hidden id="ready"><label><span data-i18n="lbl_msg">Текст заявки</span><textarea readonly rows="7" id="message"></textarea></label><p data-i18n="ready_p">Заявка ещё не отправлена. Это демо без подключённого администратора.</p><button class="button" id="copy" data-i18n="btn_copy">Скопировать заявку</button> <button id="edit" class="textlink" data-i18n="btn_edit">Изменить</button><output id="status"></output></div>
 </div></div></section>
 </main>
-<footer class="wrap"><a class="logo" href="#top">AURA<small>ESTHETICS</small></a><a href="https://portfolio-roan-zeta-77.vercel.app/#health">Портфоліо E1loy</a><a href="#top">Вгору ↑</a></footer>
+<footer class="wrap"><a class="logo" href="#top">AURA<small>ESTHETICS</small></a><a href="../index.html#health" data-i18n="footer_port">Портфолио E1loy</a><a href="#top" data-i18n="to_top">Наверх ↑</a></footer>
 </body></html>

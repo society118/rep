@@ -1,73 +1,75 @@
 <!doctype html>
-<html lang="uk">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0c0c0e">
-<title>E1loy — Сайти для бізнесу · Портфоліо</title>
-<meta name="description" content="Приклади сайтів для автосервісів, клінік, кав’ярень і барбершопів. Виберіть свою сферу, перегляньте демо та обговоріть проєкт з E1loy.">
+<title>E1loy — Сайты для бизнеса · Портфолио</title>
+<meta name="description" content="Примеры сайтов для автосервисов, клиник, кофеен и барбершопов. Выберите свою сферу, посмотрите демо и обсудите проект с E1loy.">
 <meta property="og:image" content="https://portfolio-roan-zeta-77.vercel.app/assets/nx25.webp">
 <link rel="preload" as="image" href="assets/nx25.webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/type.css">
 <link rel="stylesheet" href="assets/showcase.css">
+<link rel="stylesheet" href="assets/i18n.css">
+<script src="assets/i18n.js"></script>
 <script src="assets/showcase.js" defer></script>
 </head>
 <body id="home">
 <header><div class="wrap bar">
-<a class="logo" href="#home" aria-label="E1loy, головна"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M9 1H38L35 8H6ZM5 12H29L26 18H2ZM1 22H30L27 29H-2Z"/></svg>E1loy</a>
-<nav><a href="#projects">Проєкти</a><a href="#pricing">Вартість</a><a href="#about">Про мене</a></nav>
+<a class="logo" href="#home" aria-label="E1loy, главная" data-i18n-aria="logo_aria"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M9 1H38L35 8H6ZM5 12H29L26 18H2ZM1 22H30L27 29H-2Z"/></svg>E1loy</a>
+<nav><a href="#projects" data-i18n="nav_projects">Проекты</a><a href="#pricing" data-i18n="nav_pricing">Стоимость</a><a href="#about" data-i18n="nav_about">Обо мне</a></nav>
 <a class="tg" href="https://t.me/SmartITSchooll" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 3.8 18.6 20c-.25 1.3-1.1 1.6-2.1.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18 6.4c.4-.4-.1-.6-.6-.3L5.7 13.5.8 12c-1.1-.4-1.1-1.1.2-1.6L20.4 3c1-.4 1.7 0 1.5.8Z"/></svg>Telegram</a>
-<button id="menu" aria-expanded="false" aria-label="Меню">☰</button>
+<button id="menu" aria-expanded="false" aria-label="Меню" data-i18n-aria="menu_aria">☰</button>
 </div></header>
 <main class="wrap">
-<div id="projects"><h1>Сайти для бізнесу<span>.</span></h1>
-<div class="filters" aria-label="Сфера бізнесу">
-<a href="#projects" aria-current="true">Усі проєкти</a><a href="#auto">Авто й диски</a><a href="#health">Косметологія та стоматологія</a><a href="#coffee">Кав’ярні та HoReCa</a><a href="#local">Барбершопи й локальний сервіс</a>
+<div id="projects"><h1 data-i18n-html="h1">Сайты для бизнеса<span>.</span></h1>
+<div class="filters" aria-label="Сфера бизнеса" data-i18n-aria="filters_aria">
+<a href="#projects" aria-current="true" data-i18n="f_all">Все проекты</a><a href="#auto" data-i18n="f_auto">Авто и диски</a><a href="#health" data-i18n="f_health">Косметология и стоматология</a><a href="#coffee" data-i18n="f_coffee">Кофейни и HoReCa</a><a href="#local" data-i18n="f_local">Барбершопы и локальный сервис</a>
 </div></div>
-<section data-category="auto" aria-label="Авто й диски">
+<section data-category="auto" aria-label="Авто и диски" data-i18n-aria="f_auto">
 <article class="hero">
-<div class="shot"><img src="assets/nx25.webp" alt="Чорний болід №25 з помаранчевою смугою" width="1536" height="1024" fetchpriority="high"></div>
-<div class="heroCopy"><div class="tag">Авто й диски</div>
+<div class="shot"><img src="assets/nx25.webp" alt="Чёрный болид №25 с оранжевой полосой" data-i18n-alt="nx_alt" width="1536" height="1024" fetchpriority="high"></div>
+<div class="heroCopy"><div class="tag" data-i18n="f_auto">Авто и диски</div>
 <h2>NOCTIS <br>NX-25</h2>
-<p>Концепт для СТО, детейлінгу й шиномонтажу. Клієнт обирає покриття дисків, бачить ціну та залишає заявку на запис.</p>
-<div class="actions"><a href="#noctis" class="btn">Дивитися кейс</a><a class="talk" href="https://t.me/SmartITSchooll" data-topic="автосервісу">Обговорити під ваш бізнес</a></div>
+<p data-i18n="nx_desc">Концепт для СТО, детейлинга и шиномонтажа. Клиент выбирает покрытие дисков, видит цену и оставляет заявку на запись.</p>
+<div class="actions"><a href="#noctis" class="btn" data-i18n="btn_case">Смотреть кейс</a><a class="talk" href="https://t.me/SmartITSchooll" data-topic="auto" data-i18n="btn_talk">Обсудить под ваш бизнес</a></div>
 </div>
-<a class="viewer" href="noctis-nx25/index.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>3D-огляд</a>
+<a class="viewer" href="noctis-nx25/index.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><span data-i18n="btn_3d">3D-обзор</span></a>
 </article>
 </section>
-<section data-category="coffee"><h2 class="heading">Кав’ярні та HoReCa</h2>
-<article class="feature"><a class="cover" href="roast-and-soul/index.html"><img src="assets/coffee.webp" alt="Еспресо у чорній чашці" loading="lazy"></a>
-<div><h3>ROAST &amp; SOUL</h3><p>Меню з фільтрами, вибір молока та передзамовлення. Гість збирає кошик і вказує, коли забере каву.</p>
-<div class="actions"><a class="btn" href="roast-and-soul/index.html">Дивитися кейс</a><a class="talk" data-topic="кав’ярні" href="https://t.me/SmartITSchooll">Обговорити під ваш бізнес</a></div></div></article></section>
-<section data-category="health"><h2 class="heading">Косметологія та стоматологія</h2>
+<section data-category="coffee"><h2 class="heading" data-i18n="f_coffee">Кофейни и HoReCa</h2>
+<article class="feature"><a class="cover" href="roast-and-soul/index.html"><img src="assets/coffee.webp" alt="Эспрессо в чёрной чашке" data-i18n-alt="coffee_alt" loading="lazy"></a>
+<div><h3>ROAST &amp; SOUL</h3><p data-i18n="coffee_desc">Меню с фильтрами, выбор молока и предзаказ. Гость собирает корзину и указывает, когда заберёт кофе.</p>
+<div class="actions"><a class="btn" href="roast-and-soul/index.html" data-i18n="btn_case">Смотреть кейс</a><a class="talk" data-topic="coffee" href="https://t.me/SmartITSchooll" data-i18n="btn_talk">Обсудить под ваш бизнес</a></div></div></article></section>
+<section data-category="health"><h2 class="heading" data-i18n="f_health">Косметология и стоматология</h2>
 <div class="pair">
-<article><a class="cover" href="aura-esthetics/index.html"><img src="assets/aura.webp" alt="Догляд за шкірою" loading="lazy"></a>
-<h3>AURA Esthetics</h3><p>Каталог процедур із цінами та тривалістю. Для запису можна вибрати косметолога, дату й час.</p>
-<div class="actions"><a class="btn" href="aura-esthetics/index.html">Дивитися кейс</a><a class="talk" data-topic="косметології" href="https://t.me/SmartITSchooll">Обговорити під ваш бізнес</a></div></article>
-<article><a class="cover" href="https://dentist-sooty-seven.vercel.app/"><img src="assets/dental.webp" alt="Ілюстрація стоматологічного кабінету" loading="lazy"></a>
-<h3>Гіппократ</h3><p>Сайт стоматології у Вінниці. Пацієнт бачить прайс, графік і адресу клініки та може зателефонувати для запису.</p>
-<div class="actions"><a class="btn" href="https://dentist-sooty-seven.vercel.app/">Дивитися кейс</a><a class="talk" data-topic="стоматології" href="https://t.me/SmartITSchooll">Обговорити під ваш бізнес</a></div></article>
+<article><a class="cover" href="aura-esthetics/index.html"><img src="assets/aura.webp" alt="Уход за кожей" data-i18n-alt="aura_alt" loading="lazy"></a>
+<h3>AURA Esthetics</h3><p data-i18n="aura_desc">Каталог процедур с ценами и длительностью. Для записи можно выбрать косметолога, дату и время.</p>
+<div class="actions"><a class="btn" href="aura-esthetics/index.html" data-i18n="btn_case">Смотреть кейс</a><a class="talk" data-topic="aura" href="https://t.me/SmartITSchooll" data-i18n="btn_talk">Обсудить под ваш бизнес</a></div></article>
+<article><a class="cover" href="https://dentist-sooty-seven.vercel.app/"><img src="assets/dental.webp" alt="Иллюстрация стоматологического кабинета" data-i18n-alt="dental_alt" loading="lazy"></a>
+<h3 data-i18n="dental_title">Гиппократ</h3><p data-i18n="dental_desc">Сайт стоматологии в Виннице. Пациент видит прайс, график и адрес клиники и может позвонить для записи.</p>
+<div class="actions"><a class="btn" href="https://dentist-sooty-seven.vercel.app/" data-i18n="btn_case">Смотреть кейс</a><a class="talk" data-topic="dental" href="https://t.me/SmartITSchooll" data-i18n="btn_talk">Обсудить под ваш бизнес</a></div></article>
 </div></section>
-<section data-category="local"><h2 class="heading">Барбершопи й локальний сервіс</h2>
-<article class="feature"><a class="cover" href="blade-and-craft/index.html"><img src="assets/barber.webp" alt="Інструменти барбера" loading="lazy"></a>
-<div><h3>BLADE &amp; CRAFT</h3><p>Ціни на стрижки й комплекси, профілі майстрів та форма бронювання з вибором часу.</p>
-<div class="actions"><a href="blade-and-craft/index.html" class="btn">Дивитися кейс</a><a class="talk" data-topic="барбершопу" href="https://t.me/SmartITSchooll">Обговорити під ваш бізнес</a></div></div></article></section>
-<section id="pricing"><h2 class="heading">Вартість і процес</h2>
-<div class="pair"><div><h3>від 4 000 грн</h3><p>Базовий лендінг за 2–3 дні. Вартість 3D, інтеграцій і складних форм узгодимо до початку роботи.</p><a class="btn" href="https://t.me/SmartITSchooll">Обговорити проєкт</a></div>
-<div><details open><summary>Що входить у вартість?</summary><p>Структура сторінки, дизайн під вашу сферу, адаптація під телефон, кнопки зв’язку та запуск сайту.</p></details>
-<details><summary>Що потрібно для старту?</summary><p>Надішліть перелік послуг, ціни, контакти та кілька фото робіт. Якщо є приклад сайту, який подобається, додайте посилання.</p></details>
-<details><summary>Як отримувати заявки?</summary><p>Можемо додати дзвінок, перехід у месенджер або підключити форму до Telegram-бота. Для онлайн-запису узгодимо календар та доступні години.</p></details></div></div>
+<section data-category="local"><h2 class="heading" data-i18n="f_local">Барбершопы и локальный сервис</h2>
+<article class="feature"><a class="cover" href="blade-and-craft/index.html"><img src="assets/barber.webp" alt="Инструменты барбера" data-i18n-alt="barber_alt" loading="lazy"></a>
+<div><h3>BLADE &amp; CRAFT</h3><p data-i18n="barber_desc">Цены на стрижки и комплексы, профили мастеров и форма бронирования с выбором времени.</p>
+<div class="actions"><a href="blade-and-craft/index.html" class="btn" data-i18n="btn_case">Смотреть кейс</a><a class="talk" data-topic="barber" href="https://t.me/SmartITSchooll" data-i18n="btn_talk">Обсудить под ваш бизнес</a></div></div></article></section>
+<section id="pricing"><h2 class="heading" data-i18n="pricing_h">Стоимость и процесс</h2>
+<div class="pair"><div><h3 data-uah="4000" data-price-prefix="from">от 8 800 ₽</h3><p data-i18n="pricing_p">Базовый лендинг за 2–3 дня. Стоимость 3D, интеграций и сложных форм согласуем до начала работы.</p><a class="btn" href="https://t.me/SmartITSchooll" data-i18n="btn_discuss">Обсудить проект</a></div>
+<div><details open><summary data-i18n="faq1_q">Что входит в стоимость?</summary><p data-i18n="faq1_a">Структура страницы, дизайн под вашу сферу, адаптация под телефон, кнопки связи и запуск сайта.</p></details>
+<details><summary data-i18n="faq2_q">Что нужно для старта?</summary><p data-i18n="faq2_a">Пришлите список услуг, цены, контакты и несколько фото работ. Если есть пример сайта, который нравится, добавьте ссылку.</p></details>
+<details><summary data-i18n="faq3_q">Как получать заявки?</summary><p data-i18n="faq3_a">Можем добавить звонок, переход в мессенджер или подключить форму к Telegram-боту. Для онлайн-записи согласуем календарь и доступные часы.</p></details></div></div>
 </section>
-<section id="about"><h2 class="heading">Про мене</h2><div class="pair"><h3>Привіт, я E1loy.</h3><p>Розробляю сайти для локального бізнесу. Продумую шлях від першого перегляду до заявки, пишу код, підключаю форми та запускаю сайт.</p></div></section>
-<footer id="contacts"><a href="https://t.me/SmartITSchooll">Telegram @SmartITSchooll</a><a href="https://instagram.com/gleb0x777">Instagram</a><a href="#home">Вгору ↑</a></footer>
+<section id="about"><h2 class="heading" data-i18n="about_h">Обо мне</h2><div class="pair"><h3 data-i18n="about_t">Привет, я E1loy.</h3><p data-i18n="about_p">Разрабатываю сайты для локального бизнеса. Продумываю путь от первого просмотра до заявки, пишу код, подключаю формы и запускаю сайт.</p></div></section>
+<footer id="contacts"><a href="https://t.me/SmartITSchooll">Telegram @SmartITSchooll</a><a href="https://instagram.com/gleb0x777">Instagram</a><a href="#home" data-i18n="to_top">Наверх ↑</a></footer>
 </main>
-<dialog aria-labelledby="caseTitle"><button id="close" aria-label="Закрити">×</button>
-<div class="banner"></div><div class="inside"><div class="tag">Авто й диски · Концепт</div><h2 id="caseTitle">NOCTIS NX-25</h2>
-<p>Роздивіться болід з усіх боків у 3D. Для майстерні такий огляд можна поєднати з вибором покриття й розрахунком ціни, як у демо ROTOR.</p>
-<div class="actions"><a class="btn" href="rotor/index.html">Підібрати колір дисків</a><a class="talk" href="noctis-nx25/index.html">Відкрити 3D-болід</a></div>
-<h3>Від прайсу до запису</h3>
-<p>Демопрайс за комплект із чотирьох дисків R18. У конфігураторі можна вибрати розмір від R15 до R22 і один із шести кольорів.</p>
-<dl><div><dt>Срібло або чорний</dt><dd>5 000 грн</dd></div><div><dt>Графіт</dt><dd>5 400 грн</dd></div><div><dt>Бронза</dt><dd>5 800 грн</dd></div></dl>
-<p>Клієнт додає фото та коментар, а потім надсилає заявку в месенджері. Час візиту погоджує майстер.</p>
-<a class="talk" data-topic="автобізнесу за прикладом NOCTIS" href="https://t.me/SmartITSchooll">Розібрати задачу вашого бізнесу</a></div></dialog>
+<dialog aria-labelledby="caseTitle"><button id="close" aria-label="Закрыть" data-i18n-aria="close_aria">×</button>
+<div class="banner"></div><div class="inside"><div class="tag" data-i18n="modal_tag">Авто и диски · Концепт</div><h2 id="caseTitle">NOCTIS NX-25</h2>
+<p data-i18n="modal_p1">Рассмотрите болид со всех сторон в 3D. Для мастерской такой обзор можно объединить с выбором покрытия и расчётом цены, как в демо ROTOR.</p>
+<div class="actions"><a class="btn" href="rotor/index.html" data-i18n="modal_btn_rotor">Подобрать цвет дисков</a><a class="talk" href="noctis-nx25/index.html" data-i18n="modal_btn_3d">Открыть 3D-болид</a></div>
+<h3 data-i18n="modal_h3">От прайса к записи</h3>
+<p data-i18n="modal_p2">Демопрайс за комплект из четырёх дисков R18. В конфигураторе можно выбрать размер от R15 до R22 и один из шести цветов.</p>
+<dl><div><dt data-i18n="color_sb">Серебро или чёрный</dt><dd data-uah="5000">11 000 ₽</dd></div><div><dt data-i18n="color_gr">Графит</dt><dd data-uah="5400">11 900 ₽</dd></div><div><dt data-i18n="color_br">Бронза</dt><dd data-uah="5800">12 800 ₽</dd></div></dl>
+<p data-i18n="modal_p3">Клиент добавляет фото и комментарий, а затем отправляет заявку в мессенджер. Время визита согласовывает мастер.</p>
+<a class="talk" data-topic="noctis" href="https://t.me/SmartITSchooll" data-i18n="modal_talk">Разобрать задачу вашего бизнеса</a></div></dialog>
 </body></html>

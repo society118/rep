@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="uk" class="scroll-smooth">
+<html lang="ru" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ROAST &amp; SOUL — Спешелті-кав'ярня у Дніпрі</title>
+  <title>ROAST &amp; SOUL — Спешелти-кофейня</title>
   <link rel="stylesheet" href="../assets/fonts.css" />
   <link rel="stylesheet" href="../assets/roast-and-soul.css" />
+  <link rel="stylesheet" href="../assets/i18n.css" />
+  <script src="../assets/i18n.js"></script>
   <style>
     body { background: #EFECE6; color: #3B281E; font-family: 'Manrope', sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
     .hero-wrap { position: relative; min-height: 94svh; display: grid; align-items: end; overflow: hidden; padding: 110px 0 72px; }
@@ -147,32 +149,32 @@
 
       <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <article class="m-item matte-card rv flex flex-col justify-between rounded-3xl p-7" data-cat="classic">
-          <div><div class="flex justify-between text-xs font-extrabold uppercase tracking-wider text-salmon"><span>Класика</span><span>30 мл</span></div><h3 class="mt-3 font-display text-xl font-black">Еспресо</h3><p class="mt-2.5 text-sm text-espresso/70">Смаковий профіль: темний шоколад, фундук та легка карамель.</p></div>
-          <div class="mt-6 flex items-center justify-between flex-wrap gap-2 border-t border-espresso/10 pt-5"><span class="font-display text-lg font-black">65 грн</span><button type="button" data-add="Еспресо" data-price="65" class="rounded-full bg-oat px-4 py-2 text-xs font-extrabold transition hover:bg-salmon hover:text-white">Додати до замовлення</button></div>
+          <div><div class="flex justify-between text-xs font-extrabold uppercase tracking-wider text-salmon"><span>Классика</span><span>30 мл</span></div><h3 class="mt-3 font-display text-xl font-black">Эспрессо</h3><p class="mt-2.5 text-sm text-espresso/70">Вкусовой профиль: тёмный шоколад, фундук и лёгкая карамель.</p></div>
+          <div class="mt-6 flex items-center justify-between flex-wrap gap-2 border-t border-espresso/10 pt-5"><span class="font-display text-lg font-black" data-uah="65">140 ₽</span><button type="button" data-add="Эспрессо" data-add-id="espresso" data-price="65" class="rounded-full bg-oat px-4 py-2 text-xs font-extrabold transition hover:bg-salmon hover:text-white">Добавить в заказ</button></div>
         </article>
         <article class="m-item matte-card rv flex flex-col justify-between rounded-3xl p-7" data-cat="classic">
-          <div><div class="flex justify-between text-xs font-extrabold uppercase tracking-wider text-salmon"><span>Класика</span><span>180 мл</span></div><h3 class="mt-3 font-display text-xl font-black">Флет-вайт</h3><p class="mt-2.5 text-sm text-espresso/70">Смаковий профіль: подвійний еспресо, вершкова текстура та шоколад.</p></div>
-          <div class="mt-6 flex items-center justify-between flex-wrap gap-2 border-t border-espresso/10 pt-5"><span class="font-display text-lg font-black">95 грн</span><button type="button" data-add="Флет-вайт" data-price="95" class="rounded-full bg-oat px-4 py-2 text-xs font-extrabold transition hover:bg-salmon hover:text-white">Додати до замовлення</button></div>
+          <div><div class="flex justify-between text-xs font-extrabold uppercase tracking-wider text-salmon"><span>Классика</span><span>180 мл</span></div><h3 class="mt-3 font-display text-xl font-black">Флэт-уайт</h3><p class="mt-2.5 text-sm text-espresso/70">Вкусовой профиль: двойной эспрессо, сливочная текстура и шоколад.</p></div>
+          <div class="mt-6 flex items-center justify-between flex-wrap gap-2 border-t border-espresso/10 pt-5"><span class="font-display text-lg font-black" data-uah="95">210 ₽</span><button type="button" data-add="Флэт-уайт" data-add-id="flatwhite" data-price="95" class="rounded-full bg-oat px-4 py-2 text-xs font-extrabold transition hover:bg-salmon hover:text-white">Добавить в заказ</button></div>
         </article>
         <article class="m-item matte-card rv flex flex-col justify-between rounded-3xl p-7" data-cat="classic">
-          <div><div class="flex justify-between text-xs font-extrabold uppercase tracking-wider text-salmon"><span>Класика</span><span>250 мл</span></div><h3 class="mt-3 font-display text-xl font-black">Капучино</h3><p class="mt-2.5 text-sm text-espresso/70">Смаковий профіль: молочна солодкість, мигдаль та м'який післясмак.</p></div>
-          <div class="mt-6 flex items-center justify-between flex-wrap gap-2 border-t border-espresso/10 pt-5"><span class="font-display text-lg font-black">85 грн</span><button type="button" data-add="Капучино" data-price="85" class="rounded-full bg-oat px-4 py-2 text-xs font-extrabold transition hover:bg-salmon hover:text-white">Додати до замовлення</button></div>
+          <div><div class="flex justify-between text-xs font-extrabold uppercase tracking-wider text-salmon"><span>Классика</span><span>250 мл</span></div><h3 class="mt-3 font-display text-xl font-black">Капучино</h3><p class="mt-2.5 text-sm text-espresso/70">Вкусовой профиль: молочная сладость, миндаль и мягкое послевкусие.</p></div>
+          <div class="mt-6 flex items-center justify-between flex-wrap gap-2 border-t border-espresso/10 pt-5"><span class="font-display text-lg font-black" data-uah="85">190 ₽</span><button type="button" data-add="Капучино" data-add-id="cappuccino" data-price="85" class="rounded-full bg-oat px-4 py-2 text-xs font-extrabold transition hover:bg-salmon hover:text-white">Добавить в заказ</button></div>
         </article>
         <article class="m-item matte-card hidden flex-col justify-between rounded-3xl p-7" data-cat="signature">
-          <div><div class="flex justify-between text-xs font-extrabold uppercase tracking-wider text-salmon"><span>Авторська кава</span><span>280 мл</span></div><h3 class="mt-3 font-display text-xl font-black">Авторський раф</h3><p class="mt-2.5 text-sm text-espresso/70">Смаковий профіль: вершки, солона карамель та бурбонська ваніль.</p></div>
-          <div class="mt-6 flex items-center justify-between flex-wrap gap-2 border-t border-espresso/10 pt-5"><span class="font-display text-lg font-black">115 грн</span><button type="button" data-add="Авторський раф" data-price="115" class="rounded-full bg-oat px-4 py-2 text-xs font-extrabold transition hover:bg-salmon hover:text-white">Додати до замовлення</button></div>
+          <div><div class="flex justify-between text-xs font-extrabold uppercase tracking-wider text-salmon"><span>Авторский кофе</span><span>280 мл</span></div><h3 class="mt-3 font-display text-xl font-black">Авторский раф</h3><p class="mt-2.5 text-sm text-espresso/70">Вкусовой профиль: сливки, солёная карамель и бурбонская ваниль.</p></div>
+          <div class="mt-6 flex items-center justify-between flex-wrap gap-2 border-t border-espresso/10 pt-5"><span class="font-display text-lg font-black" data-uah="115">250 ₽</span><button type="button" data-add="Авторский раф" data-add-id="raf" data-price="115" class="rounded-full bg-oat px-4 py-2 text-xs font-extrabold transition hover:bg-salmon hover:text-white">Добавить в заказ</button></div>
         </article>
         <article class="m-item matte-card hidden flex-col justify-between rounded-3xl p-7" data-cat="alt">
-          <div><div class="flex justify-between text-xs font-extrabold uppercase tracking-wider text-salmon"><span>Айс</span><span>320 мл</span></div><h3 class="mt-3 font-display text-xl font-black">Айс-лате</h3><p class="mt-2.5 text-sm text-espresso/70">Смаковий профіль: холодний подвійний еспресо, молоко та ноти праліне.</p></div>
-          <div class="mt-6 flex items-center justify-between flex-wrap gap-2 border-t border-espresso/10 pt-5"><span class="font-display text-lg font-black">105 грн</span><button type="button" data-add="Айс-лате" data-price="105" class="rounded-full bg-oat px-4 py-2 text-xs font-extrabold transition hover:bg-salmon hover:text-white">Додати до замовлення</button></div>
+          <div><div class="flex justify-between text-xs font-extrabold uppercase tracking-wider text-salmon"><span>Айс</span><span>320 мл</span></div><h3 class="mt-3 font-display text-xl font-black">Айс-латте</h3><p class="mt-2.5 text-sm text-espresso/70">Вкусовой профиль: холодный двойной эспрессо, молоко и ноты пралине.</p></div>
+          <div class="mt-6 flex items-center justify-between flex-wrap gap-2 border-t border-espresso/10 pt-5"><span class="font-display text-lg font-black" data-uah="105">230 ₽</span><button type="button" data-add="Айс-латте" data-add-id="icelatte" data-price="105" class="rounded-full bg-oat px-4 py-2 text-xs font-extrabold transition hover:bg-salmon hover:text-white">Добавить в заказ</button></div>
         </article>
         <article class="m-item matte-card hidden flex-col justify-between rounded-3xl p-7" data-cat="alt">
-          <div><div class="flex justify-between text-xs font-extrabold uppercase tracking-wider text-salmon"><span>Альтернатива</span><span>250 мл</span></div><h3 class="mt-3 font-display text-xl font-black">V60 / Фільтр</h3><p class="mt-2.5 text-sm text-espresso/70">Смаковий профіль: жасмин, бергамот, червона смородина та персик.</p></div>
-          <div class="mt-6 flex items-center justify-between flex-wrap gap-2 border-t border-espresso/10 pt-5"><span class="font-display text-lg font-black">90 грн</span><button type="button" data-add="V60 / Фільтр" data-price="90" class="rounded-full bg-oat px-4 py-2 text-xs font-extrabold transition hover:bg-salmon hover:text-white">Додати до замовлення</button></div>
+          <div><div class="flex justify-between text-xs font-extrabold uppercase tracking-wider text-salmon"><span>Альтернатива</span><span>250 мл</span></div><h3 class="mt-3 font-display text-xl font-black">V60 / Фильтр</h3><p class="mt-2.5 text-sm text-espresso/70">Вкусовой профиль: жасмин, бергамот, красная смородина и персик.</p></div>
+          <div class="mt-6 flex items-center justify-between flex-wrap gap-2 border-t border-espresso/10 pt-5"><span class="font-display text-lg font-black" data-uah="90">200 ₽</span><button type="button" data-add="V60 / Фильтр" data-add-id="v60" data-price="90" class="rounded-full bg-oat px-4 py-2 text-xs font-extrabold transition hover:bg-salmon hover:text-white">Добавить в заказ</button></div>
         </article>
         <article class="m-item matte-card hidden flex-col justify-between rounded-3xl p-7" data-cat="desserts">
-          <div><div class="flex justify-between text-xs font-extrabold uppercase tracking-wider text-salmon"><span>Десерти</span><span>110 г</span></div><h3 class="mt-3 font-display text-xl font-black">Круасани та десерти</h3><p class="mt-2.5 text-sm text-espresso/70">Вершковий круасан, мигдальний фінансьє або чізкейк Сан-Себастьян.</p></div>
-          <div class="mt-6 flex items-center justify-between flex-wrap gap-2 border-t border-espresso/10 pt-5"><span class="font-display text-lg font-black">95 грн</span><button type="button" data-add="Круасан вершковий" data-price="95" class="rounded-full bg-oat px-4 py-2 text-xs font-extrabold transition hover:bg-salmon hover:text-white">Додати до замовлення</button></div>
+          <div><div class="flex justify-between text-xs font-extrabold uppercase tracking-wider text-salmon"><span>Десерты</span><span>110 г</span></div><h3 class="mt-3 font-display text-xl font-black">Круассаны и десерты</h3><p class="mt-2.5 text-sm text-espresso/70">Сливочный круассан, миндальный финансье или чизкейк Сан-Себастьян.</p></div>
+          <div class="mt-6 flex items-center justify-between flex-wrap gap-2 border-t border-espresso/10 pt-5"><span class="font-display text-lg font-black" data-uah="95">210 ₽</span><button type="button" data-add="Круассан сливочный" data-add-id="croissant" data-price="95" class="rounded-full bg-oat px-4 py-2 text-xs font-extrabold transition hover:bg-salmon hover:text-white">Добавить в заказ</button></div>
         </article>
       </div>
     </section>
@@ -380,19 +382,193 @@
     document.querySelectorAll('[data-jump]').forEach((a) => a.addEventListener('click', () => setTab(a.dataset.jump)));
 
     let cart = [];
+    const rsI18n = window.E1loyI18n;
+    const RS = {
+      ru: {
+        __title: 'ROAST & SOUL — Спешелти-кофейня',
+        nav: ['Меню кофе', 'Десерты', 'О зерне', 'Локации'],
+        orderBtn: 'Заказать',
+        heroP: 'Спешелти-кофе свежей обжарки и выпечка с собой без очередей',
+        heroCtas: ['Смотреть меню', 'Предзаказ'],
+        menuKicker: 'Меню бара', menuH2: 'Кофе и десерты',
+        tabs: ['Классика', 'Авторский кофе', 'Альтернатива / Айс', 'Десерты'],
+        items: [
+          ['Классика', '30 мл', 'Эспрессо', 'Вкусовой профиль: тёмный шоколад, фундук и лёгкая карамель.', 'Эспрессо'],
+          ['Классика', '180 мл', 'Флэт-уайт', 'Вкусовой профиль: двойной эспрессо, сливочная текстура и шоколад.', 'Флэт-уайт'],
+          ['Классика', '250 мл', 'Капучино', 'Вкусовой профиль: молочная сладость, миндаль и мягкое послевкусие.', 'Капучино'],
+          ['Авторский кофе', '280 мл', 'Авторский раф', 'Вкусовой профиль: сливки, солёная карамель и бурбонская ваниль.', 'Авторский раф'],
+          ['Айс', '320 мл', 'Айс-латте', 'Вкусовой профиль: холодный двойной эспрессо, молоко и ноты пралине.', 'Айс-латте'],
+          ['Альтернатива', '250 мл', 'V60 / Фильтр', 'Вкусовой профиль: жасмин, бергамот, красная смородина и персик.', 'V60 / Фильтр'],
+          ['Десерты', '110 г', 'Круассаны и десерты', 'Сливочный круассан, миндальный финансье или чизкейк Сан-Себастьян.', 'Круассан сливочный']
+        ],
+        addBtn: 'Добавить в заказ',
+        philKicker: 'О зерне', philH2: 'Наше зерно и философия',
+        phil: [
+          ['100% Спешелти арабика', 'Зерно с оценкой 85+ баллов SCA из проверенных микролотов.'],
+          ['Собственная обжарка', 'Еженедельная обжарка небольшими партиями для чистого вкуса.'],
+          ['Альтернативное молоко', 'Обычное, безлактозное, овсяное и кокосовое всегда в наличии.'],
+          ['Самовывоз без очередей', 'Оформляйте предзаказ — напиток будет ждать на стойке.']
+        ],
+        locKicker: 'Ежедневно · 08:00 – 21:00', locH2: 'Заходите на чашку кофе', locP: 'г. Днепр, центр · Wi-Fi · Pet-friendly', locBtn: 'Заказать с собой',
+        mKicker: 'Предзаказ', mH3: 'Кофе с собой', totalLbl: 'Итого:',
+        emptyCart: 'Корзина пуста — добавьте напиток или десерт из меню.',
+        milk: ['Обычное', 'Безлактозное', 'Овсяное', 'Кокосовое'],
+        time: ['Через 10 мин', 'Через 20 мин'],
+        namePh: 'Ваше имя', confirmBtn: 'Подтвердить заказ',
+        okH3: 'Заказ принят', okBtn: 'Отлично',
+        okTpl: (n, list, m, t) => `${n}, готовим (${list}, молоко: ${m}). ${t}.`
+      },
+      uk: {
+        __title: "ROAST & SOUL — Спешелті-кав'ярня у Дніпрі",
+        nav: ['Меню кави', 'Десерти', 'Про зерно', 'Локації'],
+        orderBtn: 'Замовити',
+        heroP: 'Спешелті-кава свіжого обсмаження та випічка з собою без черг у Дніпрі',
+        heroCtas: ['Дивитись меню', 'Передзамовлення'],
+        menuKicker: 'Меню бару', menuH2: 'Кава та десерти',
+        tabs: ['Класика', 'Авторська кава', 'Альтернатива / Айс', 'Десерти'],
+        items: [
+          ['Класика', '30 мл', 'Еспресо', 'Смаковий профіль: темний шоколад, фундук та легка карамель.', 'Еспресо'],
+          ['Класика', '180 мл', 'Флет-вайт', 'Смаковий профіль: подвійний еспресо, вершкова текстура та шоколад.', 'Флет-вайт'],
+          ['Класика', '250 мл', 'Капучино', "Смаковий профіль: молочна солодкість, мигдаль та м'який післясмак.", 'Капучино'],
+          ['Авторська кава', '280 мл', 'Авторський раф', 'Смаковий профіль: вершки, солона карамель та бурбонська ваніль.', 'Авторський раф'],
+          ['Айс', '320 мл', 'Айс-лате', 'Смаковий профіль: холодний подвійний еспресо, молоко та ноти праліне.', 'Айс-лате'],
+          ['Альтернатива', '250 мл', 'V60 / Фільтр', 'Смаковий профіль: жасмин, бергамот, червона смородина та персик.', 'V60 / Фільтр'],
+          ['Десерти', '110 г', 'Круасани та десерти', 'Вершковий круасан, мигдальний фінансьє або чізкейк Сан-Себастьян.', 'Круасан вершковий']
+        ],
+        addBtn: 'Додати до замовлення',
+        philKicker: 'Про зерно', philH2: 'Наше зерно та філософія',
+        phil: [
+          ['100% Спешелті арабіка', 'Зерно з оцінкою 85+ балів SCA із перевірених мікролотів.'],
+          ['Власне обсмаження', 'Щотижневе обсмаження невеликими партіями для чистого смаку.'],
+          ['Альтернативне молоко', 'Звичайне, безлактозне, вівсяне та кокосове завжди в наявності.'],
+          ['Самовивіз без черг', 'Оформлюйте передзамовлення — напій чекатиме на стійці.']
+        ],
+        locKicker: 'Щодня · 08:00 – 21:00', locH2: 'Завітайте на чашку кави', locP: 'м. Дніпро, центр · Wi-Fi · Pet-friendly', locBtn: 'Замовити з собою',
+        mKicker: 'Передзамовлення', mH3: 'Кава з собою', totalLbl: 'Разом:',
+        emptyCart: 'Кошик порожній — додайте напій або десерт із меню.',
+        milk: ['Звичайне', 'Безлактозне', 'Вівсяне', 'Кокосове'],
+        time: ['Через 10 хв', 'Через 20 хв'],
+        namePh: "Ваше ім'я", confirmBtn: 'Підтвердити замовлення',
+        okH3: 'Замовлення прийнято', okBtn: 'Чудово',
+        okTpl: (n, list, m, t) => `${n}, готуємо (${list}, молоко: ${m}). ${t}.`
+      },
+      en: {
+        __title: 'ROAST & SOUL — Specialty Coffee',
+        nav: ['Coffee menu', 'Desserts', 'About beans', 'Locations'],
+        orderBtn: 'Order',
+        heroP: 'Freshly roasted specialty coffee and takeaway pastries with no lines',
+        heroCtas: ['View menu', 'Pre-order'],
+        menuKicker: 'Bar menu', menuH2: 'Coffee & desserts',
+        tabs: ['Classics', 'Signature', 'Filter / Iced', 'Desserts'],
+        items: [
+          ['Classics', '30 ml', 'Espresso', 'Tasting notes: dark chocolate, hazelnut, and light caramel.', 'Espresso'],
+          ['Classics', '180 ml', 'Flat white', 'Tasting notes: double espresso, velvety milk, and chocolate.', 'Flat white'],
+          ['Classics', '250 ml', 'Cappuccino', 'Tasting notes: sweet milk, almond, and a smooth finish.', 'Cappuccino'],
+          ['Signature', '280 ml', 'Signature raf', 'Tasting notes: cream, salted caramel, and bourbon vanilla.', 'Signature raf'],
+          ['Iced', '320 ml', 'Iced latte', 'Tasting notes: chilled double espresso, milk, and praline.', 'Iced latte'],
+          ['Filter', '250 ml', 'V60 / Filter', 'Tasting notes: jasmine, bergamot, red currant, and peach.', 'V60 / Filter'],
+          ['Desserts', '110 g', 'Croissants & desserts', 'Butter croissant, almond financier, or San Sebastian cheesecake.', 'Butter croissant']
+        ],
+        addBtn: 'Add to order',
+        philKicker: 'About beans', philH2: 'Our beans & philosophy',
+        phil: [
+          ['100% Specialty arabica', '85+ SCA-scored beans from verified microlots.'],
+          ['In-house roasting', 'Weekly small-batch roasting for clean, bright flavor.'],
+          ['Plant-based milk', 'Whole, lactose-free, oat, and coconut milk always ready.'],
+          ['Skip-the-line pickup', 'Pre-order online and grab your drink at the counter.']
+        ],
+        locKicker: 'Daily · 08:00 – 21:00', locH2: 'Drop in for a cup', locP: 'Dnipro, city center · Wi-Fi · Pet-friendly', locBtn: 'Order takeaway',
+        mKicker: 'Pre-order', mH3: 'Coffee to go', totalLbl: 'Total:',
+        emptyCart: 'Your cart is empty — add a drink or dessert from the menu.',
+        milk: ['Regular', 'Lactose-free', 'Oat', 'Coconut'],
+        time: ['In 10 min', 'In 20 min'],
+        namePh: 'Your name', confirmBtn: 'Confirm order',
+        okH3: 'Order received', okBtn: 'Great',
+        okTpl: (n, list, m, t) => `${n}, preparing (${list}, milk: ${m}). ${t}.`
+      }
+    };
+
     const renderCart = () => {
+      const d = RS[rsI18n.lang] || RS.ru;
       document.querySelectorAll('.cart-cnt').forEach((el) => { el.textContent = cart.length; });
       const list = document.getElementById('c-list');
-      if (!cart.length) { list.innerHTML = '<div class="rounded-xl bg-oat p-3 text-xs text-espresso/65">Кошик порожній — додайте напій або десерт із меню.</div>'; document.getElementById('c-tot').textContent = '0 грн'; return; }
-      list.innerHTML = cart.map((x, i) => `<div class="flex items-center justify-between rounded-xl bg-oat px-3 py-2"><span>${x.name}</span><div class="flex items-center gap-3"><span class="font-bold text-salmon">${x.price} грн</span><button type="button" data-rm="${i}" class="text-xs text-espresso/50">✕</button></div></div>`).join('');
-      document.getElementById('c-tot').textContent = `${cart.reduce((s, x) => s + x.price, 0)} грн`;
+      if (!cart.length) {
+        list.innerHTML = `<div class="rounded-xl bg-oat p-3 text-xs text-espresso/65">${d.emptyCart}</div>`;
+        document.getElementById('c-tot').textContent = rsI18n.formatPrice(0);
+        return;
+      }
+      list.innerHTML = cart.map((x, i) => `<div class="flex items-center justify-between rounded-xl bg-oat px-3 py-2"><span>${x.name}</span><div class="flex items-center gap-3"><span class="font-bold text-salmon">${rsI18n.formatPrice(x.price)}</span><button type="button" data-rm="${i}" class="text-xs text-espresso/50">✕</button></div></div>`).join('');
+      document.getElementById('c-tot').textContent = rsI18n.formatPrice(cart.reduce((s, x) => s + x.price, 0));
       list.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => { cart.splice(Number(b.dataset.rm), 1); renderCart(); }));
     };
+
+    function applyRoastLang() {
+      const d = RS[rsI18n.lang] || RS.ru;
+      document.title = d.__title;
+      document.querySelectorAll('header nav a').forEach((a, i) => { if (d.nav[i]) a.textContent = d.nav[i]; });
+      document.querySelectorAll('#mobile-menu a').forEach((a, i) => { if (d.nav[i]) a.textContent = d.nav[i]; });
+      const ordSpan = document.querySelector('[data-open-cart] span:first-child');
+      if (ordSpan) ordSpan.textContent = d.orderBtn;
+      const heroP = document.querySelector('.hero-wrap p');
+      if (heroP) heroP.textContent = d.heroP;
+      const heroCtas = document.querySelectorAll('.hero-wrap .flex a, .hero-wrap .flex button');
+      heroCtas.forEach((el, i) => { if (d.heroCtas[i]) el.textContent = d.heroCtas[i]; });
+      const menuK = document.querySelector('#menu p.uppercase');
+      const menuH = document.querySelector('#menu h2');
+      if (menuK) menuK.textContent = d.menuKicker;
+      if (menuH) menuH.textContent = d.menuH2;
+      document.querySelectorAll('.m-tab').forEach((b, i) => { if (d.tabs[i]) b.textContent = d.tabs[i]; });
+      document.querySelectorAll('.m-item').forEach((card, i) => {
+        const it = d.items[i]; if (!it) return;
+        const spans = card.querySelectorAll('.uppercase span');
+        if (spans[0]) spans[0].textContent = it[0];
+        if (spans[1]) spans[1].textContent = it[1];
+        const h3 = card.querySelector('h3'); if (h3) h3.textContent = it[2];
+        const p = card.querySelector('p'); if (p) p.textContent = it[3];
+        const btn = card.querySelector('[data-add]');
+        if (btn) { btn.textContent = d.addBtn; btn.dataset.add = it[4]; }
+      });
+      const pk = document.querySelector('#philosophy p.uppercase');
+      const ph = document.querySelector('#philosophy h2');
+      if (pk) pk.textContent = d.philKicker;
+      if (ph) ph.textContent = d.philH2;
+      document.querySelectorAll('#philosophy .grid > div').forEach((box, i) => {
+        const p = d.phil[i]; if (!p) return;
+        const t = box.querySelector('div'); if (t) t.textContent = p[0];
+        const b = box.querySelector('p'); if (b) b.textContent = p[1];
+      });
+      const lk = document.querySelector('#locations p.uppercase');
+      const lh = document.querySelector('#locations h2');
+      const lp = document.querySelector('#locations p:not(.uppercase)');
+      const lb = document.querySelector('#locations button');
+      if (lk) lk.textContent = d.locKicker;
+      if (lh) lh.textContent = d.locH2;
+      if (lp) lp.textContent = d.locP;
+      if (lb) lb.textContent = d.locBtn;
+      const fwP = document.querySelector('#form-wrap > p');
+      const fwH = document.querySelector('#form-wrap > h3');
+      const totLbl = document.querySelector('#c-tot')?.previousElementSibling;
+      if (fwP) fwP.textContent = d.mKicker;
+      if (fwH) fwH.textContent = d.mH3;
+      if (totLbl) totLbl.textContent = d.totalLbl;
+      const milkSel = document.getElementById('milk-sel');
+      if (milkSel) Array.from(milkSel.options).forEach((o, i) => { if (d.milk[i]) o.textContent = d.milk[i]; });
+      const timeSel = document.getElementById('time-sel');
+      if (timeSel) Array.from(timeSel.options).forEach((o, i) => { if (d.time[i]) o.textContent = d.time[i]; });
+      const fn = document.getElementById('f-name'); if (fn) fn.placeholder = d.namePh;
+      const sb = document.querySelector('#order-form button[type="submit"]'); if (sb) sb.textContent = d.confirmBtn;
+      const okH = document.querySelector('#ok-wrap h3'); if (okH) okH.textContent = d.okH3;
+      const okB = document.getElementById('ok-close'); if (okB) okB.textContent = d.okBtn;
+      cart.forEach((c) => {
+        if (c.idx !== undefined && d.items[c.idx]) c.name = d.items[c.idx][4];
+      });
+      renderCart();
+    }
 
     const modal = document.getElementById('modal'), fw = document.getElementById('form-wrap'), ow = document.getElementById('ok-wrap');
     const openM = () => { document.body.classList.add('dialog-open'); fw.classList.remove('hidden'); ow.classList.add('hidden'); renderCart(); modal.classList.remove('hidden'); modal.classList.add('flex'); };
     const closeM = () => { document.body.classList.remove('dialog-open'); modal.classList.add('hidden'); modal.classList.remove('flex'); };
-    document.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => { cart.push({ name: b.dataset.add, price: Number(b.dataset.price) }); renderCart(); openM(); }));
+    document.querySelectorAll('[data-add]').forEach((b, idx) => b.addEventListener('click', () => { cart.push({ idx, name: b.dataset.add, price: Number(b.dataset.price) }); renderCart(); openM(); }));
     document.querySelectorAll('[data-open-cart]').forEach((b) => b.addEventListener('click', openM));
     document.getElementById('m-close')?.addEventListener('click', closeM);
     document.getElementById('ok-close')?.addEventListener('click', closeM);
@@ -400,10 +576,15 @@
     modal?.addEventListener('click', (e) => { if (e.target === modal) closeM(); });
     document.getElementById('order-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!cart.length) cart.push({ name: 'Флет-вайт', price: 95 });
-      document.getElementById('ok-msg').textContent = `${document.getElementById('f-name').value}, готуємо (${cart.map((c) => c.name).join(', ')}, молоко: ${document.getElementById('milk-sel').value}). ${document.getElementById('time-sel').value}.`;
+      const d = RS[rsI18n.lang] || RS.ru;
+      if (!cart.length) cart.push({ idx: 1, name: d.items[1][4], price: 95 });
+      document.getElementById('ok-msg').textContent = d.okTpl(document.getElementById('f-name').value, cart.map((c) => c.name).join(', '), document.getElementById('milk-sel').value, document.getElementById('time-sel').value);
       cart = []; renderCart(); fw.classList.add('hidden'); ow.classList.remove('hidden'); e.target.reset();
     });
+    window.addEventListener('e1loy:langchange', applyRoastLang);
+    rsI18n.mountSwitcher('body', { className: 'lang-switch--float lang-switch--coffee' });
+    rsI18n.init(null);
+    applyRoastLang();
   </script>
 </body>
 </html>

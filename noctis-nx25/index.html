@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="uk">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NOCTIS NX-25 — Formula 1 3D Студія</title>
+<title>NOCTIS NX-25 — Formula 1 3D Студия</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Saira+Extra+Condensed:ital,wght@0,800;1,800;1,900&family=Saira:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap">
@@ -295,7 +295,7 @@ body {
   }
 }
 
-/* телефон у горизонтальній орієнтації: ширина часто > 760px, тому мобільні правила не спрацьовують */
+/* телефон в горизонтали: ширина часто > 760px, поэтому мобильные правила не срабатывают */
 @media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
   .hint, .eyebrow, .specs { display: none; }
   .brand {
@@ -321,42 +321,44 @@ body {
 }
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="../assets/i18n.css">
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 
 <div id="stage"></div>
 
 <header class="brand">
-  <a class="back-link" href="../index.html#projects" aria-label="Назад до портфоліо">← Назад до портфоліо</a>
-  <div class="eyebrow">Formula 1 · <b>студія</b></div>
+  <a class="back-link" href="../index.html#projects" aria-label="Назад в портфолио">← Назад в портфолио</a>
+  <div class="eyebrow">Formula 1 · <b>студия</b></div>
   <h1 class="name">NOCTIS <span>NX-25</span></h1>
   <dl class="specs">
-    <div><dt>Довжина</dt><dd>5 630 мм</dd></div>
+    <div><dt>Длина</dt><dd>5 630 мм</dd></div>
     <div><dt>Ширина</dt><dd>2 000 мм</dd></div>
     <div><dt>База</dt><dd>3 600 мм</dd></div>
     <div><dt>Диски</dt><dd>18″</dd></div>
-    <div><dt>Маса</dt><dd>798 кг</dd></div>
+    <div><dt>Масса</dt><dd>798 кг</dd></div>
   </dl>
 </header>
 
 <div class="hint" aria-hidden="true">
-  <div>Огляд 360°<kbd>ЛКМ</kbd></div>
-  <div>Наближення<kbd>коліщатко</kbd></div>
-  <div>Зсув<kbd>ПКМ</kbd></div>
-  <div>Фокус на деталі<kbd>подвійний клік</kbd></div>
+  <div>Обзор 360°<kbd>ЛКМ</kbd></div>
+  <div>Приближение<kbd>колесо</kbd></div>
+  <div>Сдвиг<kbd>ПКМ</kbd></div>
+  <div>Фокус на детали<kbd>двойной клик</kbd></div>
 </div>
 
-<nav class="dock" id="dock" aria-label="Ракурси">
-  <button id="btnSpin" class="spin" aria-pressed="true" title="Автоматичний обліт камерою"><i></i>360°</button>
+<nav class="dock" id="dock" aria-label="Ракурсы">
+  <button id="btnSpin" class="spin" aria-pressed="true" title="Автоматический облёт камерой"><i></i>360°</button>
   <span class="sep"></span>
   <button data-view="hero" id="v-hero">3/4</button>
-  <button data-view="side" id="v-side">Профіль</button>
+  <button data-view="side" id="v-side">Профиль</button>
   <button data-view="front" id="v-front">Анфас</button>
   <button data-view="rear" id="v-rear">Корма</button>
-  <button data-view="top" id="v-top">Зверху</button>
+  <button data-view="top" id="v-top">Сверху</button>
   <span class="sep"></span>
-  <button data-view="fwing" id="v-fwing">Переднє крило</button>
-  <button data-view="rwing" id="v-rwing">Заднє крило</button>
+  <button data-view="fwing" id="v-fwing">Переднее крыло</button>
+  <button data-view="rwing" id="v-rwing">Заднее крыло</button>
   <button data-view="wheel" id="v-wheel">Колесо</button>
   <button data-view="halo" id="v-halo">Halo</button>
 </nav>
@@ -365,7 +367,7 @@ body {
   <div class="box">
     <div class="ttl">NOCTIS NX-25</div>
     <div class="bar"><i id="loadBar"></i></div>
-    <div class="msg" id="loadMsg">Підготовка студії</div>
+    <div class="msg" id="loadMsg">Подготовка студии</div>
   </div>
 </div>
 
@@ -2028,14 +2030,14 @@ const VIEWS = {
 const easeIO = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 async function main() {
-  setLoad(0.02, 'Шрифти');
+  setLoad(0.02, 'Шрифты');
   await loadFonts();
   const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 760;
 
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', stencil: false });
-  } catch (e) { throw new Error('Браузер не надав контекст WebGL 2 — увімкніть апаратне прискорення.'); }
+  } catch (e) { throw new Error('Браузер не дал контекст WebGL 2 — включите аппаратное ускорение.'); }
 
   let pixelRatio = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
   renderer.setPixelRatio(pixelRatio);
@@ -2050,12 +2052,12 @@ async function main() {
   const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.02, 140);
   await nextFrame();
 
-  setLoad(0.06, 'Світлова студія');
+  setLoad(0.06, 'Световая студия');
   scene.environment = buildEnvironment(renderer);
   scene.environmentIntensity = 1.0;
   await nextFrame();
 
-  setLoad(0.12, 'Карбон і ліврея');
+  setLoad(0.12, 'Карбон и ливрея');
   const tex = { carbon: makeCarbon(), masks: makeLiveryMasks(), cover: makeCoverTexture(), heat: makeHeatTint(),
     tyreF: makeTyreTextures({ name: 'SOFT', code: 'C4', color: '#e3262e', size: '305/720 R18' }),
     tyreR: makeTyreTextures({ name: 'SOFT', code: 'C4', color: '#e3262e', size: '405/720 R18' }) };
@@ -2063,20 +2065,20 @@ async function main() {
   const M = buildMaterials(tex);
   await nextFrame();
 
-  setLoad(0.26, 'Геометрія кузова');
+  setLoad(0.26, 'Геометрия кузова');
   const { car, meshes } = buildCar(M);
   scene.add(car);
   const backdrop = buildBackdrop(); scene.add(backdrop);
   const floor = new StudioFloor(renderer, floorNoise); scene.add(floor.mesh);
   await nextFrame();
 
-  setLoad(0.42, 'Компіляція шейдерів');
+  setLoad(0.42, 'Компиляция шейдеров');
   camera.position.set(...VIEWS.hero.p); camera.lookAt(...VIEWS.hero.t);
   renderer.compile(scene, camera);
   await nextFrame();
 
-  setLoad(0.48, 'Запікання світла');
-  await bakeAO(renderer, scene, meshes, floor, [floor.mesh, backdrop], (p) => setLoad(0.48 + 0.5 * p, `Запікання світла ${Math.round(p * 100)}%`), (isMobile ? ((navigator.deviceMemory || 4) <= 4 ? 80 : 100) : 300));
+  setLoad(0.48, 'Запекание света');
+  await bakeAO(renderer, scene, meshes, floor, [floor.mesh, backdrop], (p) => setLoad(0.48 + 0.5 * p, `Запекание света ${Math.round(p * 100)}%`), (isMobile ? ((navigator.deviceMemory || 4) <= 4 ? 80 : 100) : 300));
 
   const size = new THREE.Vector2();
   const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: isMobile ? 0 : 4 });
@@ -2181,24 +2183,24 @@ async function main() {
 
   let perfFrames = 0, perfTime = 0, prCeil = pixelRatio, goodWin = 0, lastPrChange = 0;
 
-  // --- втрата/відновлення WebGL-контексту (мобільні при згортанні вкладки) ---
+  // --- потеря/восстановление WebGL-контекста (мобильные при сворачивании вкладки) ---
   let ctxLost = false;
   const whiteAO = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
   whiteAO.needsUpdate = true;
   const cv = renderer.domElement;
   cv.addEventListener('webglcontextlost', (e) => {
-    e.preventDefault();                    // дозволяємо браузеру відновити контекст
+    e.preventDefault();                    // разрешаем браузеру восстановить контекст
     ctxLost = true;
     $('loader').classList.remove('done');
-    setLoad(1, 'Відновлення графіки');
+    setLoad(1, 'Восстановление графики');
   });
   cv.addEventListener('webglcontextrestored', async () => {
     try {
       await nextFrame();
-      // у GPU-пам'яті зникли PMREM-оточення та AO-текстура підлоги
-      // (вершинне AO кузова зберігається в атрибуті на CPU і лишається)
+      // в GPU-памяти пропали PMREM-окружение и AO-текстура пола
+      // (вершинное AO кузова хранится в атрибуте на CPU и сохраняется)
       scene.environment = buildEnvironment(renderer);
-      floor.setAO(whiteAO);                // підлога без контактної тіні, але не чорна
+      floor.setAO(whiteAO);                // пол без контактной тени, но не чёрный
       ctxLost = false;
       perfFrames = 0; perfTime = 0; goodWin = 0;
       resize();
@@ -2206,13 +2208,13 @@ async function main() {
       $('loader').classList.add('done');
     } catch (err) {
       console.error(err);
-      const m = $('loadMsg'); m.textContent = 'Не вдалося відновити сцену — оновіть сторінку.'; m.classList.add('err');
+      const m = $('loadMsg'); m.textContent = 'Не удалось восстановить сцену — обновите страницу.'; m.classList.add('err');
     }
   });
 
-  // після повернення на вкладку та повороту екрана скидаємо виміри FPS і перераховуємо розміри
+  // после возврата на вкладку и поворота экрана сбрасываем замеры FPS и пересчитываем размеры
   document.addEventListener('visibilitychange', () => { perfFrames = 0; perfTime = 0; goodWin = 0; });
-  addEventListener('orientationchange', () => setTimeout(resize, 250));  // iOS оновлює innerHeight із затримкою
+  addEventListener('orientationchange', () => setTimeout(resize, 250));  // iOS обновляет innerHeight с задержкой
   const clock = new THREE.Clock();
   const render = () => {
     floor.update(scene, camera, [floor.mesh, backdrop]);
@@ -2237,13 +2239,13 @@ async function main() {
       if (perfFrames === 36) {
         const avg = perfTime / perfFrames, t = performance.now();
         if (avg > 0.042 && pixelRatio > 0.85) {
-          prCeil = Math.max(0.85, pixelRatio - 0.15);      // запам'ятовуємо, що попередній рівень був важким
+          prCeil = Math.max(0.85, pixelRatio - 0.15);      // запоминаем, что прежний уровень был тяжёлым
           pixelRatio = Math.max(0.85, pixelRatio - 0.35);
           goodWin = 0; lastPrChange = t; resize();
         } else if (avg > 0.055 && floor.enabled) {
           floor.enabled = false; needs = 2;
         } else if (avg < 0.020 && pixelRatio < prCeil - 0.01 && t - lastPrChange > 6000) {
-          if (++goodWin >= 3) {                            // три «хороших» вікна поспіль, потім крок угору
+          if (++goodWin >= 3) {                            // три «хороших» окна подряд, затем шаг вверх
             pixelRatio = Math.min(prCeil, pixelRatio + 0.25);
             goodWin = 0; lastPrChange = t; resize();
           }
@@ -2260,8 +2262,62 @@ async function main() {
 
 main().catch((e) => {
   console.error(e);
-  const m = $('loadMsg'); m.textContent = 'Не вдалося запустити сцену: ' + (e && e.message ? e.message : e); m.classList.add('err');
+  const m = $('loadMsg'); m.textContent = 'Не удалось запустить сцену: ' + (e && e.message ? e.message : e); m.classList.add('err');
 });
+</script>
+<script>
+(() => {
+  const nxI18n = window.E1loyI18n;
+  if (!nxI18n) return;
+  const NX = {
+    ru: {
+      __title: 'NOCTIS NX-25 — Formula 1 3D Студия',
+      back: '← Назад в портфолио',
+      eyebrow: 'Formula 1 · <b>студия</b>',
+      specs: [['Длина', '5 630 мм'], ['Ширина', '2 000 мм'], ['База', '3 600 мм'], ['Диски', '18″'], ['Масса', '798 кг']],
+      hints: [['Обзор 360°', 'ЛКМ'], ['Приближение', 'колесо'], ['Сдвиг', 'ПКМ'], ['Фокус на детали', 'двойной клик']],
+      dock: { 'v-side': 'Профиль', 'v-front': 'Анфас', 'v-rear': 'Корма', 'v-top': 'Сверху', 'v-fwing': 'Переднее крыло', 'v-rwing': 'Заднее крыло', 'v-wheel': 'Колесо', 'v-halo': 'Halo' }
+    },
+    uk: {
+      __title: 'NOCTIS NX-25 — Formula 1 3D Студія',
+      back: '← Назад до портфоліо',
+      eyebrow: 'Formula 1 · <b>студія</b>',
+      specs: [['Довжина', '5 630 мм'], ['Ширина', '2 000 мм'], ['База', '3 600 мм'], ['Диски', '18″'], ['Маса', '798 кг']],
+      hints: [['Огляд 360°', 'ЛКМ'], ['Наближення', 'колесо'], ['Зсув', 'ПКМ'], ['Фокус на деталі', 'подвійний клік']],
+      dock: { 'v-side': 'Профіль', 'v-front': 'Анфас', 'v-rear': 'Корма', 'v-top': 'Зверху', 'v-fwing': 'Переднє крило', 'v-rwing': 'Заднє крило', 'v-wheel': 'Колесо', 'v-halo': 'Halo' }
+    },
+    en: {
+      __title: 'NOCTIS NX-25 — Formula 1 3D Studio',
+      back: '← Back to portfolio',
+      eyebrow: 'Formula 1 · <b>studio</b>',
+      specs: [['Length', '5,630 mm'], ['Width', '2,000 mm'], ['Wheelbase', '3,600 mm'], ['Wheels', '18″'], ['Weight', '798 kg']],
+      hints: [['360° orbit', 'LMB'], ['Zoom', 'wheel'], ['Pan', 'RMB'], ['Focus part', 'double click']],
+      dock: { 'v-side': 'Side', 'v-front': 'Front', 'v-rear': 'Rear', 'v-top': 'Top', 'v-fwing': 'Front wing', 'v-rwing': 'Rear wing', 'v-wheel': 'Wheel', 'v-halo': 'Halo' }
+    }
+  };
+  function applyNx() {
+    const d = NX[nxI18n.lang] || NX.ru;
+    document.title = d.__title;
+    const back = document.querySelector('.back-link'); if (back) back.textContent = d.back;
+    const ey = document.querySelector('.eyebrow'); if (ey) ey.innerHTML = d.eyebrow;
+    document.querySelectorAll('.specs div').forEach((row, i) => {
+      if (!d.specs[i]) return;
+      row.querySelector('dt').textContent = d.specs[i][0];
+      row.querySelector('dd').textContent = d.specs[i][1];
+    });
+    document.querySelectorAll('.hint div').forEach((row, i) => {
+      if (!d.hints[i]) return;
+      row.innerHTML = `${d.hints[i][0]}<kbd>${d.hints[i][1]}</kbd>`;
+    });
+    Object.entries(d.dock).forEach(([id, txt]) => {
+      const btn = document.getElementById(id); if (btn) btn.textContent = txt;
+    });
+  }
+  window.addEventListener('e1loy:langchange', applyNx);
+  nxI18n.mountSwitcher('body', { className: 'lang-switch--float' });
+  nxI18n.init(null);
+  applyNx();
+})();
 </script>
 </body>
 </html>

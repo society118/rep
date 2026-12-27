@@ -101,7 +101,8 @@ h1{margin:28px 0 16px;font-size:3.5vw}
 .bar{height:68px;gap:12px}
 .logo{font-size:22px}
 .logo svg{width:26px}
-.tg{margin-left:auto;font-size:14px;padding:8px 12px}
+.tg{margin-left:0;font-size:14px;padding:8px 12px}
+.lang-switch{margin-left:auto}
 #menu{display:block;font-size:21px;padding:4px}
 nav{display:none;position:absolute;top:68px;left:0;right:0;background:#19191b;z-index:4;justify-content:space-evenly;gap:0;padding:22px 0}
 .bar:has([aria-expanded=true]) nav{display:flex}
