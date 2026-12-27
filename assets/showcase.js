@@ -56,11 +56,6 @@ find('a[href="#noctis"]').onclick = e => {
 window.addEventListener('popstate',route)
 menu.onclick = () => menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'))
 find('nav').onclick = () => menu.setAttribute('aria-expanded','false')
-document.querySelectorAll('[data-topic]').forEach(a=>{
-  a.href+='?text='+encodeURIComponent('Вітаю! Хочу обговорити сайт для '+a.dataset.topic+'.')
-  a.target='_blank'
-  a.rel='noopener'
-})
 if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
   hero.onpointermove = e => {
     const r=hero.getBoundingClientRect()

@@ -1,0 +1,8 @@
+{
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/ru", "destination": "/index.html" },
+    { "source": "/ua", "destination": "/index.html" },
+    { "source": "/en", "destination": "/index.html" }
+  ]
+}
