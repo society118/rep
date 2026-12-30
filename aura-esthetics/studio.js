@@ -235,6 +235,21 @@ function renderDynamic() {
   quote()
 }
 
+let activeSlider = null
+function stopComparison(event) {
+  if (event.pointerId != null && event.pointerId !== activeSlider) return
+  activeSlider = null
+  document.body.classList.remove('comparing')
+}
+$('cases').addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0 || !event.target.matches('.compare input')) return
+  activeSlider = event.pointerId
+  document.body.classList.add('comparing')
+})
+for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+  window.addEventListener(type, stopComparison, true)
+}
+window.addEventListener('blur', stopComparison)
 $('cases').oninput = e => e.target.parentElement.style.setProperty('--x', e.target.value + '%')
 
 function quote() {

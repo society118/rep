@@ -9,6 +9,7 @@ let previous = ''
 
 const DICT = {
   ru: {
+    more_title: "Другие проекты",
     f_shop: "Строительный магазин",
     shop_alt: "Штукатурная станция FORGEX",
     shop_desc: "Покупатель сравнивает станции, рассчитывает окупаемость и оформляет пробный заказ. В панели магазина видно, как меняются остатки.",
@@ -75,6 +76,7 @@ const DICT = {
     topic_noctis: 'автобизнеса по примеру NOCTIS'
   },
   uk: {
+    more_title: "Інші проєкти",
     f_shop: "Будівельний магазин",
     shop_alt: "Штукатурна станція FORGEX",
     shop_desc: "Покупець порівнює станції, розраховує окупність і оформлює пробне замовлення. У панелі магазину видно, як змінюються залишки.",
@@ -141,6 +143,7 @@ const DICT = {
     topic_noctis: 'автобізнесу за прикладом NOCTIS'
   },
   en: {
+    more_title: "More projects",
     f_shop: "Construction supply store",
     shop_alt: "FORGEX plastering machine",
     shop_desc: "Compare machines, estimate payback and place a demo order. Open the store dashboard to see stock levels update.",
@@ -227,6 +230,29 @@ if (window.E1loyI18n) {
   window.E1loyI18n.init(DICT, { mount: 'header .bar', before: '.tg' })
 }
 
+// Use the existing case links, images and localized titles.
+function relatedWork(category) {
+  const panel = find('#more-work')
+  panel.hidden = !category
+  const list = panel.querySelector('.suggestions')
+  list.replaceChildren()
+  if (!category) return
+  const candidates = ['coffee','health','local','shop']
+    .filter(key => key !== category)
+    .flatMap(key => [...document.querySelectorAll('[data-category="' + key + '"] article')])
+  for (const article of candidates.slice(0,3)) {
+    const link = article.querySelector('.cover').cloneNode(false)
+    link.removeAttribute('class')
+    const picture = document.createElement('div')
+    picture.className = 'cover'
+    const image = article.querySelector('.cover img').cloneNode(false)
+    image.alt = ''
+    image.removeAttribute('data-i18n-alt')
+    picture.append(image)
+    link.append(picture,article.querySelector('h3').cloneNode(true))
+    list.append(link)
+  }
+}
 function route(){
   const key = current()
   const selected = groups.some(g => g.dataset.category === key)
@@ -240,6 +266,7 @@ function route(){
   dialog.close()
   previous = location.hash
   if(selected || ['projects','home',''].includes(key)){
+    relatedWork(selected ? key : null)
     groups.forEach(g => g.hidden = selected && g.dataset.category !== key)
     filters.forEach(link => {
       if(link.hash === (selected ? location.hash : '#projects')) link.setAttribute('aria-current','true')
@@ -287,8 +314,6 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
     hero.style.removeProperty('--ry')
   }
 }
-route()
-
 function syncShopLanguage() {
   const lang = document.documentElement.lang
   document.querySelectorAll('[data-category="shop"] a[href^="forgex/"]').forEach(a => {
@@ -297,3 +322,5 @@ function syncShopLanguage() {
 }
 window.addEventListener('e1loy:langchange',syncShopLanguage)
 syncShopLanguage()
+
+route()

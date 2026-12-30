@@ -1,4 +1,5 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ROTOR — Порошковая покраска дисков</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../assets/i18n.css"><script src="../assets/i18n.js"></script></head>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ROTOR — Порошковая покраска дисков</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../assets/i18n.css"><script src="../assets/i18n.js"></script><link rel="icon" href="../assets/e1loy.svg">
+</head>
 <body>
 <header><div class="wrap line"><a href="#top" class="logo"><i></i>ROTOR</a><nav><a href="../index.html#noctis" data-i18n="nav_portfolio">Портфолио</a><a href="#config" data-i18n="nav_config">Конфигуратор</a><a href="#result" data-i18n="nav_result">До / После</a><a href="#service" data-i18n="nav_service">Услуги</a></nav><button class="outline order" data-i18n="btn_request">Оставить заявку</button></div></header>
 <main id="top">
@@ -24,7 +25,7 @@
 </main><footer class="wrap line"><a href="#top" class="logo"><i></i>ROTOR</a><span data-i18n-html="footer_note"><a href="../index.html#noctis">Портфолио</a> · Демо · Цены условные</span></footer>
 <dialog><form><button type="button" id="close" aria-label="Закрыть" data-i18n-aria="close_aria">×</button><h2 data-i18n-html="modal_h2">ЗАЯВКА<span>.</span></h2><p id="summary"></p>
 <label for="note" data-i18n="lbl_note">Комментарий для мастера</label><textarea id="note" maxlength="400" placeholder="Например, есть царапины на ободе" data-i18n-placeholder="note_ph"></textarea>
-<label for="photo" data-i18n="lbl_photo">Фото диска (по желанию)</label><input type="file" accept="image/*" id="photo"><img id="preview" alt="Фото диска" hidden>
+<label for="photo" data-i18n="lbl_photo">Фото диска (по желанию)</label><div class="attachment"><input type="file" accept="image/*" id="photo" aria-describedby="fileName"><span data-i18n="choose_photo">Выбрать фото</span><output id="fileName" for="photo"></output></div><img id="preview" alt="Фото диска" hidden>
 <p id="info" data-i18n="modal_info">Демо. В Telegram выберите получателя и подтвердите отправку. Если откроется только текст, добавьте фото вручную.</p>
 <button class="primary" type="submit" data-i18n="btn_share">Поделиться заявкой</button><button type="button" class="outline" id="copy" data-i18n="btn_copy">Скопировать текст</button></form></dialog>
 <script src="wheel.js"></script><script src="app.js"></script></body></html>

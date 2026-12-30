@@ -71,7 +71,7 @@ body {
   left: calc(var(--gutter-l) + 8px);
   display: grid;
   gap: 6px;
-  max-width: min(540px, calc(100vw - var(--gutter-l) - var(--gutter-r) - 24px));
+  max-width: min(720px, calc(100vw - 265px));
 }
 .back-link {
   pointer-events: auto;
@@ -129,7 +129,7 @@ body {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
 }
-.specs div { display: flex; gap: 6px; align-items: baseline; }
+.specs div { white-space: nowrap; display: flex; gap: 6px; align-items: baseline; }
 .specs dt {
   text-transform: uppercase;
   letter-spacing: 0.18em;
@@ -319,10 +319,28 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .loader, .dock button, .back-link { transition: none; }
 }
+
+@media (min-width:761px) and (max-width:980px) {
+  .specs { gap: 6px 12px }
+  .specs dt { letter-spacing: .08em; font-size: 9px }
+  .specs dd { font-size: 14px; letter-spacing: .02em }
+}
+@media (max-width: 760px) {
+  .specs { display:grid; grid-template-columns:repeat(3,max-content); column-gap:clamp(6px,3vw,24px) }
+  .specs div { flex-direction:column; gap:0 }
+}
+@media (max-width: 1350px) {
+  body .lang-switch--float { bottom: calc(env(safe-area-inset-bottom, 0px) + 91px); right:var(--gutter-r) }
+}
+@media (max-height: 520px) {
+  body .lang-switch--float { top:calc(env(safe-area-inset-top, 0px) + 14px); bottom:auto; right:var(--gutter-r) }
+  .hint { top:calc(env(safe-area-inset-top, 0px) + 60px) }
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="stylesheet" href="../assets/i18n.css">
 <script src="../assets/i18n.js"></script>
+<link rel="icon" href="../assets/e1loy.svg">
 </head>
 <body>
 
@@ -367,7 +385,7 @@ body {
   <div class="box">
     <div class="ttl">NOCTIS NX-25</div>
     <div class="bar"><i id="loadBar"></i></div>
-    <div class="msg" id="loadMsg">Подготовка студии</div>
+    <div class="msg" id="loadMsg" data-i18n="prepare"></div>
   </div>
 </div>
 
@@ -1993,7 +2011,13 @@ function buildCar(M) {
 
 // ---- 20_main.js ----
 const $ = (id) => document.getElementById(id);
-function setLoad(p, msg) { $('loadBar').style.width = (clamp(p, 0, 1) * 100).toFixed(1) + '%'; if (msg) $('loadMsg').textContent = msg; }
+function setLoad(p, key, percent) {
+  $('loadBar').style.width = (clamp(p, 0, 1) * 100).toFixed(1) + '%';
+  const message = $('loadMsg');
+  message.dataset.i18n = key;
+  message.dataset.progress = percent == null ? '' : ' ' + percent + '%';
+  message.textContent = E1loyI18n.t(key) + message.dataset.progress;
+}
 
 async function loadFonts() {
   const specs = ['400 40px Michroma', '300 40px Saira', '500 40px Saira', '600 40px Saira', '700 40px Saira', '800 40px Saira',
@@ -2030,14 +2054,14 @@ const VIEWS = {
 const easeIO = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 async function main() {
-  setLoad(0.02, 'Шрифты');
+  setLoad(0.02, 'fonts');
   await loadFonts();
   const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 760;
 
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', stencil: false });
-  } catch (e) { throw new Error('Браузер не дал контекст WebGL 2 — включите аппаратное ускорение.'); }
+  } catch (e) { throw new Error('WebGL2'); }
 
   let pixelRatio = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
   renderer.setPixelRatio(pixelRatio);
@@ -2052,12 +2076,12 @@ async function main() {
   const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.02, 140);
   await nextFrame();
 
-  setLoad(0.06, 'Световая студия');
+  setLoad(0.06, 'lights');
   scene.environment = buildEnvironment(renderer);
   scene.environmentIntensity = 1.0;
   await nextFrame();
 
-  setLoad(0.12, 'Карбон и ливрея');
+  setLoad(0.12, 'carbon');
   const tex = { carbon: makeCarbon(), masks: makeLiveryMasks(), cover: makeCoverTexture(), heat: makeHeatTint(),
     tyreF: makeTyreTextures({ name: 'SOFT', code: 'C4', color: '#e3262e', size: '305/720 R18' }),
     tyreR: makeTyreTextures({ name: 'SOFT', code: 'C4', color: '#e3262e', size: '405/720 R18' }) };
@@ -2065,20 +2089,20 @@ async function main() {
   const M = buildMaterials(tex);
   await nextFrame();
 
-  setLoad(0.26, 'Геометрия кузова');
+  setLoad(0.26, 'bodywork');
   const { car, meshes } = buildCar(M);
   scene.add(car);
   const backdrop = buildBackdrop(); scene.add(backdrop);
   const floor = new StudioFloor(renderer, floorNoise); scene.add(floor.mesh);
   await nextFrame();
 
-  setLoad(0.42, 'Компиляция шейдеров');
+  setLoad(0.42, 'shaders');
   camera.position.set(...VIEWS.hero.p); camera.lookAt(...VIEWS.hero.t);
   renderer.compile(scene, camera);
   await nextFrame();
 
-  setLoad(0.48, 'Запекание света');
-  await bakeAO(renderer, scene, meshes, floor, [floor.mesh, backdrop], (p) => setLoad(0.48 + 0.5 * p, `Запекание света ${Math.round(p * 100)}%`), (isMobile ? ((navigator.deviceMemory || 4) <= 4 ? 80 : 100) : 300));
+  setLoad(0.48, 'bake');
+  await bakeAO(renderer, scene, meshes, floor, [floor.mesh, backdrop], (p) => setLoad(0.48 + 0.5 * p, 'bake', Math.round(p * 100)), (isMobile ? ((navigator.deviceMemory || 4) <= 4 ? 80 : 100) : 300));
 
   const size = new THREE.Vector2();
   const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: isMobile ? 0 : 4 });
@@ -2192,7 +2216,7 @@ async function main() {
     e.preventDefault();                    // разрешаем браузеру восстановить контекст
     ctxLost = true;
     $('loader').classList.remove('done');
-    setLoad(1, 'Восстановление графики');
+    setLoad(1, 'restore');
   });
   cv.addEventListener('webglcontextrestored', async () => {
     try {
@@ -2208,7 +2232,7 @@ async function main() {
       $('loader').classList.add('done');
     } catch (err) {
       console.error(err);
-      const m = $('loadMsg'); m.textContent = 'Не удалось восстановить сцену — обновите страницу.'; m.classList.add('err');
+      setLoad(1, 'resetFailed'); $('loadMsg').classList.add('err');
     }
   });
 
@@ -2262,7 +2286,7 @@ async function main() {
 
 main().catch((e) => {
   console.error(e);
-  const m = $('loadMsg'); m.textContent = 'Не удалось запустить сцену: ' + (e && e.message ? e.message : e); m.classList.add('err');
+  setLoad(1, e?.message === 'WebGL2' ? 'webgl' : 'failed'); $('loadMsg').classList.add('err');
 });
 </script>
 <script>
@@ -2271,6 +2295,19 @@ main().catch((e) => {
   if (!nxI18n) return;
   const NX = {
     ru: {
+      prepare: 'Подготовка студии',
+      fonts: 'Шрифты',
+      lights: 'Световая студия',
+      carbon: 'Карбон и ливрея',
+      bodywork: 'Геометрия кузова',
+      shaders: 'Компиляция шейдеров',
+      bake: 'Запекание света',
+      restore: 'Восстановление графики',
+      resetFailed: 'Не удалось восстановить сцену. Обновите страницу.',
+      failed: 'Не удалось запустить сцену. Обновите страницу.',
+      webgl: 'Для запуска нужен WebGL 2. Включите аппаратное ускорение.',
+      views: 'Ракурсы',
+      spin: 'Автоматический облёт камерой',
       __title: 'NOCTIS NX-25 — Formula 1 3D Студия',
       back: '← Назад в портфолио',
       eyebrow: 'Formula 1 · <b>студия</b>',
@@ -2279,6 +2316,19 @@ main().catch((e) => {
       dock: { 'v-side': 'Профиль', 'v-front': 'Анфас', 'v-rear': 'Корма', 'v-top': 'Сверху', 'v-fwing': 'Переднее крыло', 'v-rwing': 'Заднее крыло', 'v-wheel': 'Колесо', 'v-halo': 'Halo' }
     },
     uk: {
+      prepare: 'Підготовка студії',
+      fonts: 'Шрифти',
+      lights: 'Світлова студія',
+      carbon: 'Карбон і ліврея',
+      bodywork: 'Геометрія кузова',
+      shaders: 'Компіляція шейдерів',
+      bake: 'Запікання світла',
+      restore: 'Відновлення графіки',
+      resetFailed: 'Не вдалося відновити сцену. Оновіть сторінку.',
+      failed: 'Не вдалося запустити сцену. Оновіть сторінку.',
+      webgl: 'Потрібен WebGL 2. Увімкніть апаратне прискорення.',
+      views: 'Ракурси',
+      spin: 'Автоматичне обертання камери',
       __title: 'NOCTIS NX-25 — Formula 1 3D Студія',
       back: '← Назад до портфоліо',
       eyebrow: 'Formula 1 · <b>студія</b>',
@@ -2287,6 +2337,19 @@ main().catch((e) => {
       dock: { 'v-side': 'Профіль', 'v-front': 'Анфас', 'v-rear': 'Корма', 'v-top': 'Зверху', 'v-fwing': 'Переднє крило', 'v-rwing': 'Заднє крило', 'v-wheel': 'Колесо', 'v-halo': 'Halo' }
     },
     en: {
+      prepare: 'Preparing studio',
+      fonts: 'Loading fonts',
+      lights: 'Studio lighting',
+      carbon: 'Carbon and livery',
+      bodywork: 'Body geometry',
+      shaders: 'Compiling shaders',
+      bake: 'Baking lighting',
+      restore: 'Restoring graphics',
+      resetFailed: 'Could not restore the scene. Reload the page.',
+      failed: 'Could not start the scene. Reload the page.',
+      webgl: 'WebGL 2 is required. Enable hardware acceleration.',
+      views: 'Camera views',
+      spin: 'Automatic camera orbit',
       __title: 'NOCTIS NX-25 — Formula 1 3D Studio',
       back: '← Back to portfolio',
       eyebrow: 'Formula 1 · <b>studio</b>',
@@ -2297,8 +2360,11 @@ main().catch((e) => {
   };
   function applyNx() {
     const d = NX[nxI18n.lang] || NX.ru;
-    document.title = d.__title;
-    const back = document.querySelector('.back-link'); if (back) back.textContent = d.back;
+    const msg = document.getElementById('loadMsg');
+    msg.textContent = d[msg.dataset.i18n] + (msg.dataset.progress || '');
+    document.getElementById('dock').setAttribute('aria-label', d.views);
+    document.getElementById('btnSpin').title = d.spin;
+    const back = document.querySelector('.back-link'); if (back) { back.textContent = d.back; back.setAttribute("aria-label",d.back); }
     const ey = document.querySelector('.eyebrow'); if (ey) ey.innerHTML = d.eyebrow;
     document.querySelectorAll('.specs div').forEach((row, i) => {
       if (!d.specs[i]) return;
@@ -2315,8 +2381,7 @@ main().catch((e) => {
   }
   window.addEventListener('e1loy:langchange', applyNx);
   nxI18n.mountSwitcher('body', { className: 'lang-switch--float' });
-  nxI18n.init(null);
-  applyNx();
+  nxI18n.init(NX);
 })();
 </script>
 </body>

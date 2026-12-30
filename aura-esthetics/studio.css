@@ -60,10 +60,12 @@ h3{font-size:clamp(30px,2.6vw,44px);line-height:1.1}
 #filters{flex-wrap:wrap;gap:10px 27px;margin:-6px 0 30px}
 #filters button{border-bottom:1px solid transparent;padding:6px 0}
 #filters [aria-pressed=true]{color:var(--accent);border-color:currentColor}
+body.comparing,body.comparing *,.compare,.compare *{-webkit-user-select:none;user-select:none}
+.compare img{-webkit-user-drag:none}
 .compare{position:relative;overflow:hidden;aspect-ratio:1.18;--x:50%;background:#e8d8c9}
 .compare img,.compare input{position:absolute;inset:0;height:100%;width:100%;margin:0}
 .before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.compare input{opacity:0;cursor:ew-resize}
+.compare input{touch-action:none;opacity:0;cursor:ew-resize}
 .compare:focus-within{outline:2px solid var(--ink)}
 .rule{position:absolute;top:0;left:var(--x);height:100%;width:2px;background:white}
 .rule:after{content:'‹  ›';white-space:pre;position:absolute;top:50%;transform:translate(-50%,-50%);background:white;width:38px;text-align:center;border-radius:50%;font:22px/38px Arial}

@@ -21,7 +21,7 @@ const DICT={
     s3_q:'Оценка повреждений',s3_a:'Добавьте фото диска целиком и крупный план дефекта. Итоговую стоимость и возможность ремонта определяет мастер после осмотра.',
     footer_note:'<a href="../index.html#noctis">Портфолио</a> · Демо · Цены условные',
     close_aria:'Закрыть',modal_h2:'ЗАЯВКА<span>.</span>',lbl_note:'Комментарий для мастера',
-    note_ph:'Например, есть царапины на ободе',lbl_photo:'Фото диска (по желанию)',
+    note_ph:'Например, есть царапины на ободе',choose_photo:'Выбрать фото',empty_photo:'Файл не выбран',lbl_photo:'Фото диска (по желанию)',
     modal_info:'Демо. В Telegram выберите получателя и подтвердите отправку. Если откроется только текст, добавьте фото вручную.',
     btn_share:'Поделиться заявкой',btn_copy:'Скопировать текст',copied:'Скопировано',copy_prompt:'Скопируйте заявку',
     pcs:'шт.',msg_head:'Здравствуйте! Хочу уточнить стоимость покраски дисков.',
@@ -47,7 +47,7 @@ const DICT={
     s3_q:'Оцінка пошкоджень',s3_a:'Додайте фото диска цілком та крупний план дефекту. Остаточну вартість і можливість ремонту визначає майстер після огляду.',
     footer_note:'<a href="../index.html#noctis">Портфоліо</a> · Демо · Ціни умовні',
     close_aria:'Закрити',modal_h2:'ЗАЯВКА<span>.</span>',lbl_note:'Коментар для майстра',
-    note_ph:'Наприклад, є подряпини на ободі',lbl_photo:'Фото диска (за бажанням)',
+    note_ph:'Наприклад, є подряпини на ободі',choose_photo:'Вибрати фото',empty_photo:'Файл не вибрано',lbl_photo:'Фото диска (за бажанням)',
     modal_info:'Демо. У Telegram виберіть одержувача й підтвердьте відправлення. Якщо відкриється лише текст, додайте фото вручну.',
     btn_share:'Поділитися заявкою',btn_copy:'Скопіювати текст',copied:'Скопійовано',copy_prompt:'Скопіюйте заявку',
     pcs:'шт.',msg_head:'Вітаю! Хочу уточнити вартість фарбування дисків.',
@@ -73,7 +73,7 @@ const DICT={
     s3_q:'Damage assessment',s3_a:'Attach a full photo of the wheel and a close-up of any damage. Final pricing is confirmed after inspection.',
     footer_note:'<a href="../index.html#noctis">Portfolio</a> · Demo · Illustrative prices',
     close_aria:'Close',modal_h2:'REQUEST<span>.</span>',lbl_note:'Comment for technician',
-    note_ph:'For example, curb rash on the rim',lbl_photo:'Wheel photo (optional)',
+    note_ph:'For example, curb rash on the rim',choose_photo:'Choose photo',empty_photo:'No file selected',lbl_photo:'Wheel photo (optional)',
     modal_info:'Demo. In Telegram, choose a recipient and confirm sending. If only text opens, attach the photo manually.',
     btn_share:'Share request',btn_copy:'Copy text',copied:'Copied',copy_prompt:'Copy request',
     pcs:'pcs',msg_head:'Hi! I would like to confirm wheel powder coating pricing.',
@@ -120,8 +120,12 @@ colorData.forEach(([rgb],i)=>{
   b.style.background='linear-gradient(140deg, #fff8, transparent 45%, #0009),rgb('+rgb+')'
   b.onclick=()=>choose(i);$('colors').append(b)
 })
-window.addEventListener('e1loy:langchange',calculate)
+function showFileName(){
+  $('fileName').textContent=$('photo').files[0]?.name || i18n.t('empty_photo')
+}
+window.addEventListener('e1loy:langchange',()=>{calculate();showFileName()})
 i18n.init(DICT,{mount:'header .line',before:'.order'})
+showFileName()
 choose(0);render($('before'),[162,155,145],0,0,0,false,true)
 $('slide').oninput=e=>e.target.parentElement.style.setProperty('--pos',e.target.value+'%')
 wheel.onpointerdown=e=>{wheel.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,tilt]}
@@ -132,6 +136,7 @@ $('reset').onclick=()=>{yaw=-.51;tilt=-.16;roll=.1;draw()}
 document.querySelectorAll('.order').forEach(btn=>btn.onclick=()=>dialog.showModal())
 $('close').onclick=()=>dialog.close()
 $('photo').onchange=()=>{
+  showFileName()
   if(photoURL)URL.revokeObjectURL(photoURL)
   const f=$('photo').files[0];$('preview').hidden=!f
   if(f)$('preview').src=photoURL=URL.createObjectURL(f)
