@@ -9,8 +9,12 @@ let previous = ''
 
 const DICT = {
   ru: {
+    f_shop: "Интернет-магазины",
+    shop_alt: "Штукатурная станция FORGEX",
+    shop_desc: "Покупатель сравнивает станции, рассчитывает окупаемость и оформляет пробный заказ. В панели магазина видно, как меняются остатки.",
+    topic_shop: "интернет-магазина",
     __title: 'E1loy — Сайты для бизнеса · Портфолио',
-    __desc: 'Примеры сайтов для автосервисов, клиник, кофеен и барбершопов. Выберите свою сферу, посмотрите демо и обсудите проект с E1loy.',
+    __desc: 'Примеры сайтов для интернет-магазинов, автосервисов, клиник, кофеен и барбершопов. Выберите свою сферу, посмотрите демо и обсудите проект с E1loy.',
     logo_aria: 'E1loy, главная',
     menu_aria: 'Меню',
     close_aria: 'Закрыть',
@@ -71,8 +75,12 @@ const DICT = {
     topic_noctis: 'автобизнеса по примеру NOCTIS'
   },
   uk: {
+    f_shop: "Інтернет-магазини",
+    shop_alt: "Штукатурна станція FORGEX",
+    shop_desc: "Покупець порівнює станції, розраховує окупність і оформлює пробне замовлення. У панелі магазину видно, як змінюються залишки.",
+    topic_shop: "інтернет-магазину",
     __title: 'E1loy — Сайти для бізнесу · Портфоліо',
-    __desc: 'Приклади сайтів для автосервісів, клінік, кав’ярень і барбершопів. Виберіть свою сферу, перегляньте демо та обговоріть проєкт з E1loy.',
+    __desc: 'Приклади сайтів для інтернет-магазинів, автосервісів, клінік, кав’ярень і барбершопів. Виберіть свою сферу, перегляньте демо та обговоріть проєкт з E1loy.',
     logo_aria: 'E1loy, головна',
     menu_aria: 'Меню',
     close_aria: 'Закрити',
@@ -133,8 +141,12 @@ const DICT = {
     topic_noctis: 'автобізнесу за прикладом NOCTIS'
   },
   en: {
+    f_shop: "Online stores",
+    shop_alt: "FORGEX plastering machine",
+    shop_desc: "Compare machines, estimate payback and place a demo order. Open the store dashboard to see stock levels update.",
+    topic_shop: "online store",
     __title: 'E1loy — Websites for Business · Portfolio',
-    __desc: 'Website demos for auto shops, clinics, coffee shops, and barbershops. Choose your niche, explore the live demo, and discuss your project with E1loy.',
+    __desc: 'Website demos for online stores, auto shops, clinics, coffee shops, and barbershops. Choose your niche, explore the live demo, and discuss your project with E1loy.',
     logo_aria: 'E1loy, home',
     menu_aria: 'Menu',
     close_aria: 'Close',
@@ -276,3 +288,12 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
   }
 }
 route()
+
+function syncShopLanguage() {
+  const lang = document.documentElement.lang
+  document.querySelectorAll('[data-category="shop"] a[href^="forgex/"]').forEach(a => {
+    a.href = 'forgex/index.html?lang=' + encodeURIComponent(lang)
+  })
+}
+window.addEventListener('e1loy:langchange',syncShopLanguage)
+syncShopLanguage()
